@@ -105,7 +105,7 @@ export default function ContactSection() {
                         <div className="grid md:grid-cols-2 gap-6">
                             <div className="space-y-2">
                                 <label className="text-sm font-Archivo text-stone-400 ml-1">
-                                    {t("contactSection.nameLabel")} <span className="text-additional">*</span>
+                                    {t("contactSection.nameLabel")} <span className="text-red-500">*</span>
                                 </label>
                                 <input 
                                     type="text" 
@@ -123,7 +123,7 @@ export default function ContactSection() {
                             </div>
                             <div className="space-y-2">
                                 <label className="text-sm font-Archivo text-stone-400 ml-1">
-                                    {t("contactSection.emailLabel")} <span className="text-additional">*</span>
+                                    {t("contactSection.emailLabel")} <span className="text-red-500">*</span>
                                 </label>
                                 <input 
                                     type="text" 
@@ -143,7 +143,7 @@ export default function ContactSection() {
 
                         <div className="space-y-2">
                             <label className="text-sm font-Archivo text-stone-400 ml-1">
-                                {t("contactSection.messageLabel")} <span className="text-additional">*</span>
+                                {t("contactSection.messageLabel")} <span className="text-red-500">*</span>
                             </label>
                             <textarea 
                                 rows="5"

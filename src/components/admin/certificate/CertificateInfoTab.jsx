@@ -115,11 +115,10 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                 </div>
             </div>
 
-            {/* Validity Period (optional) */}
+            {/* Validity Period */}
             <div className="space-y-2">
                 <div className="flex items-center gap-2 ml-1">
                     <label className="text-sm text-stone-400 font-semibold">Validity Period</label>
-                    <span className="text-[11px] font-bold text-stone-600 bg-stone-800 px-2 py-0.5 rounded-lg">Optional</span>
                 </div>
                 <div className="grid grid-cols-2 gap-3">
                     <input
@@ -145,11 +144,10 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                 </div>
             </div>
 
-            {/* Credential ID (optional) */}
+            {/* Credential ID */}
             <div className="space-y-2">
                 <div className="flex items-center gap-2 ml-1">
                     <label className="text-sm text-stone-400 font-semibold">Credential ID</label>
-                    <span className="text-[11px] font-bold text-stone-600 bg-stone-800 px-2 py-0.5 rounded-lg">Optional</span>
                 </div>
                 <input
                     name="credentialId"

@@ -77,7 +77,7 @@ const MainHeader = ({ children }) => {
 				className={`sticky z-[60] w-full border-b transition-all duration-500 ease-in-out ${
 					isScrolled 
 					? "bg-primary/90 backdrop-blur-xl py-4 shadow-2xl border-white/10" 
-					: "bg-transparent py-7 border-transparent"
+					: "bg-transparent py-5 md:py-7 border-transparent"
 				}`}
 			>
 				<div className="container mx-auto px-5 md:px-12 lg:px-14 flex justify-between items-center">

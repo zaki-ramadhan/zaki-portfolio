@@ -30,6 +30,11 @@
   --color-zappify-darker : #09101f;
 }
 
+html, body {
+  overflow-x: hidden;
+  max-width: 100vw;
+}
+
 html {
   scroll-behavior: smooth;
 }

@@ -17,7 +17,7 @@ const ProjectListItem = ({ project, onDelete, onEdit, isEditing }) => {
                 <div className="flex-1 mr-2">
                     <h3 className={`font-bold text-lg transition-colors truncate ${isEditing ? 'text-emerald-400' : 'text-white group-hover:text-emerald-400'}`}>
                         {project.name}
-                        {isEditing && <span className="ml-2 text-xs bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full animate-pulse font-bold tracking-tight">Editing...</span>}
+                        {isEditing && <span className="ml-2 text-sm bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full animate-pulse font-bold tracking-tight">Editing...</span>}
                     </h3>
                     <p className="text-stone-500 text-sm line-clamp-1">{projectDesc}</p>
                 </div>
@@ -39,7 +39,7 @@ const ProjectListItem = ({ project, onDelete, onEdit, isEditing }) => {
                     loading="lazy"
                 />
             </div>
-            <div className="flex justify-between items-center text-xs">
+            <div className="flex justify-between items-center text-sm">
                 <span className={`px-2 py-1 rounded-full font-medium ${project.is_published ? 'bg-emerald-500/10 text-emerald-500' : 'bg-yellow-500/10 text-yellow-500'}`}>
                     {project.is_published ? 'Published' : 'Draft'}
                 </span>

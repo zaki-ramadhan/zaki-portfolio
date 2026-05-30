@@ -149,7 +149,7 @@ const Admin = () => {
         <div className="min-h-screen bg-stone-950 text-white font-Archivo px-2.5 py-4 md:p-8 selection:bg-emerald-500/30 relative">
             <AdminToasts notification={notification} onClose={() => setNotification(null)} />
             
-            <div className="max-w-6xl mx-auto">
+            <div className="max-w-7xl mx-auto">
                 <DeleteModal 
                     isOpen={!!deleteConfirm} 
                     type={deleteType} 
@@ -165,7 +165,7 @@ const Admin = () => {
                 <AdminHeader onMigrate={() => setMigrateConfirm(true)} migrating={migrating} />
 
                 {/* View Switcher */}
-                <div className="flex gap-4 mb-10 bg-black/40 p-1.5 rounded-[28px] w-fit border border-white/5 mx-auto">
+                <div className="flex gap-1 md:gap-4 mb-10 bg-black/40 p-1.5 rounded-[22px] md:rounded-[28px] w-full max-w-md md:w-fit border border-white/5 mx-auto">
                     {[
                         { id: 'projects', icon: 'solar:folder-with-files-bold', label: 'Projects' },
                         { id: 'certificates', icon: 'solar:medal-star-bold', label: 'Certificates' },
@@ -174,11 +174,11 @@ const Admin = () => {
                         <button 
                             key={view.id}
                             onClick={() => setActiveView(view.id)}
-                            className={`px-8 py-3 rounded-[22px] text-sm font-bold transition-all flex items-center gap-3 ${activeView === view.id ? 'bg-stone-800 text-white shadow-xl ring-1 ring-white/10' : 'text-stone-500 hover:text-stone-300'}`}
+                            className={`flex-1 md:flex-none px-1.5 md:px-8 py-2.5 md:py-3 rounded-[18px] md:rounded-[22px] text-sm font-bold transition-all flex items-center justify-center gap-1 md:gap-3 ${activeView === view.id ? 'bg-stone-800 text-white shadow-xl ring-1 ring-white/10' : 'text-stone-500 hover:text-stone-300'}`}
                         >
-                            <Icon icon={view.icon} width="18" />
-                            {view.label}
-                            {view.hasBadge && <span className="w-2 h-2 bg-emerald-500 rounded-full animate-pulse" />}
+                            <Icon icon={view.icon} className="text-lg md:text-xl shrink-0" />
+                            <span className="truncate">{view.label}</span>
+                            {view.hasBadge && <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-emerald-500 rounded-full animate-pulse shrink-0" />}
                         </button>
                     ))}
                 </div>

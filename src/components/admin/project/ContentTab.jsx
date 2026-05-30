@@ -120,7 +120,7 @@ const ContentTab = ({
             <div className="flex items-center justify-between p-4 bg-stone-900/50 rounded-2xl border border-white/5 group hover:border-white/10 transition-all cursor-pointer" onClick={() => onInputChange({ target: { name: 'is_published', type: 'checkbox', checked: !formData.is_published } })}>
                 <div className="flex flex-col">
                     <span className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">Visible to Public</span>
-                    <span className="text-[11px] text-stone-500 font-medium lowercase">Set this project status to published</span>
+                    <span className="text-xs text-stone-500 font-medium lowercase">Set this project status to published</span>
                 </div>
                 <div className={`w-12 h-6 rounded-full p-1 transition-all duration-300 relative ${formData.is_published ? 'bg-emerald-500 shadow-lg shadow-emerald-500/20' : 'bg-stone-800'}`}>
                     <div className={`w-4 h-4 bg-white rounded-full shadow-lg transition-transform duration-300 ${formData.is_published ? 'translate-x-6' : 'translate-x-0'}`} />

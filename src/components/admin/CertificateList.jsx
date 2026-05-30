@@ -22,7 +22,7 @@ const CertificateList = ({
                 </h2>
                 
                 <div className="flex items-center gap-3 bg-stone-900/50 p-2 rounded-xl border border-white/5">
-                    <span className="text-xs font-black text-stone-500 uppercase ml-2 tracking-wider">Show</span>
+                    <span className="text-sm font-black text-stone-500 uppercase ml-2 tracking-wider">Show</span>
                     {[6, 12, 18, 24].map(num => (
                         <button
                             key={num}
@@ -73,7 +73,7 @@ const CertificateList = ({
                                 ) : (
                                     <div className="w-full h-full flex flex-col items-center justify-center text-stone-500">
                                         <Icon icon="solar:file-bold" width="28" />
-                                        <span className="text-[11px] font-bold uppercase mt-1">
+                                        <span className="text-xs font-bold uppercase mt-1">
                                             {cert.format?.toUpperCase() || 'DOC'}
                                         </span>
                                     </div>
@@ -88,22 +88,22 @@ const CertificateList = ({
                             {/* Info */}
                             <div className="flex-1 min-w-0 space-y-1.5">
                                 <div className="flex items-center gap-2">
-                                    <span className={`px-2.5 py-0.5 rounded-lg border text-[11px] font-bold transition-colors ${
+                                    <span className={`px-2.5 py-0.5 rounded-lg border text-sm font-bold transition-all ${
                                         editingId === cert.id 
                                         ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400' 
                                         : 'bg-white/5 border-white/10 text-stone-400'
                                     }`}>
                                         {cert.category}
                                     </span>
-                                    <span className="text-xs font-semibold text-stone-600">{cert.date}</span>
+                                    <span className="text-sm font-semibold text-stone-600">{cert.date}</span>
                                 </div>
-                                <h3 className={`text-[15px] font-bold truncate leading-snug transition-colors ${
+                                <h3 className={`text-base font-bold truncate leading-snug transition-colors ${
                                     editingId === cert.id ? 'text-emerald-400' : 'text-white group-hover:text-emerald-400'
                                 }`}>
                                     {cert.title}
                                     {editingId === cert.id && <span className="ml-2 inline-block w-1.5 h-1.5 bg-emerald-500 rounded-full animate-pulse" />}
                                 </h3>
-                                <p className="text-xs text-stone-500 font-medium truncate">{cert.issuer}</p>
+                                <p className="text-sm text-stone-500 font-medium truncate">{cert.issuer}</p>
                             </div>
 
                             {/* Actions */}
