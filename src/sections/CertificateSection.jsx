@@ -1,21 +1,19 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify-icon/react";
 import { certificateData as staticCertificates } from "@utils/certificateData";
 import { collection, getDocs, query, orderBy } from "firebase/firestore";
 import { db } from "../utils/firebase";
-import MediaViewer from "@components/MediaViewer";
-
 
 export default function CertificateSection() {
     const { t } = useTranslation();
+    const navigate = useNavigate();
     const [selected, setSelected] = useState("All");
     const [certificates, setCertificates] = useState(() => {
         const cached = localStorage.getItem('portfolio_certificates');
         return cached ? JSON.parse(cached) : staticCertificates;
     });
-
-    const [viewerData, setViewerData] = useState({ isOpen: false, fileUrl: '', title: '', fileType: '' });
 
     useEffect(() => {
         const fetchCertificates = async () => {
@@ -58,25 +56,9 @@ export default function CertificateSection() {
     const getCatCount = (cat) =>
         cat === "All" ? certificates.length : certificates.filter(c => c.category === cat).length;
 
-    const openViewer = (cert) => {
-        setViewerData({
-            isOpen: true,
-            fileUrl: cert.fileUrl,
-            title: cert.title,
-            fileType: cert.fileType || (cert.fileUrl.match(/\.(jpeg|jpg|gif|png|webp)$/i) ? 'image' : 'pdf')
-        });
-    };
 
     return (
         <section id="certificates" className="container mx-auto py-4 mt-16 lg:mt-12">
-            {/* Media Viewer Modal */}
-            <MediaViewer 
-                isOpen={viewerData.isOpen}
-                onClose={() => setViewerData({ ...viewerData, isOpen: false })}
-                fileUrl={viewerData.fileUrl}
-                title={viewerData.title}
-                fileType={viewerData.fileType}
-            />
 
             {/* Heading */}
             <div className="flex items-center w-full mb-8">
@@ -222,7 +204,7 @@ export default function CertificateSection() {
                                 const isImage = cert.fileType === 'image' || cert.fileUrl.match(/\.(jpeg|jpg|gif|png|webp)$/i);
                                 return (
                                     <button
-                                        onClick={() => openViewer(cert)}
+                                        onClick={() => navigate(`/certificate/${cert.id}`)}
                                         className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-white/5 hover:bg-additional hover:text-stone-900 text-stone-300 text-xs font-bold transition-all duration-300 border border-white/5 hover:border-additional active:scale-[0.98] cursor-pointer"
                                     >
                                          <Icon icon={isImage ? "solar:gallery-bold" : "solar:file-text-bold"} width="20" />

@@ -4,6 +4,7 @@ import i18n from "./i18n";
 import Home from "./pages/Home";
 import Admin from "./pages/Admin";
 import Login from "./pages/Login";
+import CertificateDetail from "./pages/CertificateDetail";
 import ScrollToTop from "./components/ScrollToTop";
 
 import ErrorPage from "./pages/ErrorPage";
@@ -17,6 +18,7 @@ const App = () => {
             <Router basename={routerBase}>
                 <Routes>
                     <Route path="/" element={<Home />} />
+                    <Route path="/certificate/:id" element={<CertificateDetail />} />
                     <Route path="/0/admin" element={<Admin />} />
                     <Route path="/login" element={<Login />} />
                     {/* Catch-all 404 route */}
