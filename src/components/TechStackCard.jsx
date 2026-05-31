@@ -195,11 +195,11 @@ const TechStackCard = () => {
                                         <Icon icon={tech.icon} width="26" />
                                     </div>
                                     <div className="flex flex-col gap-0.5 min-w-0">
-                                        <h3 className="font-Archivo text-sm md:text-base text-stone-200 group-hover/item:text-white truncate">
+                                        <h3 className="font-Archivo text-base font-semibold text-stone-200 group-hover/item:text-white truncate">
                                             {tech.name}
                                         </h3>
                                         {hasUsage ? (
-                                            <p className="text-xs md:text-sm font-Archivo text-stone-500 truncate flex items-center gap-1">
+                                            <p className="text-sm font-medium font-Archivo text-stone-500 truncate flex items-center gap-1">
                                                 {techCount.projects > 0 && (
                                                     <span>{techCount.projects} {t("techStack.projects")}</span>
                                                 )}
@@ -211,7 +211,7 @@ const TechStackCard = () => {
                                                 )}
                                             </p>
                                         ) : (
-                                            <p className="text-xs md:text-sm font-Archivo font-light text-stone-600 truncate">
+                                            <p className="text-sm font-medium font-Archivo text-stone-600 truncate">
                                                 {t("techStack.activeStack")}
                                             </p>
                                         )}
