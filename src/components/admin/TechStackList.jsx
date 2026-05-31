@@ -38,7 +38,7 @@ const TechStackList = ({
     }, [techStacks, currentPage]);
 
     return (
-        <div className="lg:col-span-2 flex flex-col gap-6 font-Archivo animate-in fade-in duration-500">
+        <div className="lg:col-span-2 w-full min-w-0 overflow-hidden flex flex-col gap-6 font-Archivo animate-in fade-in duration-500">
             <div className="bg-stone-900/50 backdrop-blur-xl border border-white/10 rounded-3xl p-6 flex flex-col h-full">
                 {/* Header */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">

@@ -30,6 +30,12 @@ const PDFPreview = ({ file, url, width = 300, className = "" }) => {
     return (
         <div className={`relative overflow-hidden flex items-center justify-center bg-stone-950/50 min-h-[100px] ${className}`}>
             <style>{`
+                .react-pdf__Document {
+                    max-width: 100% !important;
+                    display: flex !important;
+                    justify-content: center !important;
+                    align-items: center !important;
+                }
                 .react-pdf__Page {
                     max-width: 100% !important;
                     height: auto !important;
@@ -37,6 +43,7 @@ const PDFPreview = ({ file, url, width = 300, className = "" }) => {
                 .react-pdf__Page__canvas {
                     max-width: 100% !important;
                     height: auto !important;
+                    display: block !important;
                 }
             `}</style>
             

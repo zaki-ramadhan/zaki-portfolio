@@ -15,7 +15,7 @@ const CertificateList = ({
     onItemsPerPageChange
 }) => {
     return (
-        <div className="lg:col-span-2 space-y-6">
+        <div className="lg:col-span-2 w-full min-w-0 overflow-hidden space-y-6">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2 px-2">
                 <h2 className="text-xl font-bold flex items-center gap-2 text-white">
                     Certificates <span className="text-stone-500 text-lg font-bold">({totalData})</span>
