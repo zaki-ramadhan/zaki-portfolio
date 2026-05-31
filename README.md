@@ -1,117 +1,42 @@
-# 🌐 My Portfolio
+# 🌐 Zaki's Personal Portfolio & Management System
 
-![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge)  ![HTML](https://img.shields.io/badge/HTML5-%23E34F26.svg?style=for-the-badge&logo=html5&logoColor=white)  ![CSS](https://img.shields.io/badge/CSS3-%231572B6.svg?style=for-the-badge&logo=css3&logoColor=white)  ![JavaScript](https://img.shields.io/badge/JavaScript-%23F7DF1E.svg?style=for-the-badge&logo=javascript&logoColor=black)  ![React](https://img.shields.io/badge/React-%2361DAFB.svg?style=for-the-badge&logo=react&logoColor=black)  ![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white)  
+![Status](https://img.shields.io/badge/Status-Active-brightgreen?style=for-the-badge) ![React](https://img.shields.io/badge/React-19-%2361DAFB.svg?style=for-the-badge&logo=react&logoColor=black) ![Tailwind CSS](https://img.shields.io/badge/TailwindCSS-4.0-%2338B2AC.svg?style=for-the-badge&logo=tailwind-css&logoColor=white) ![Firebase](https://img.shields.io/badge/Firebase-Firestore-%23FFCA28.svg?style=for-the-badge&logo=firebase&logoColor=black)
 
-## 🚀 About the Project  
-This is my personal **frontend portfolio** showcasing my skills, projects, and experiences. Built with **React**, **TailwindCSS**, and **modern UI principles** to create a fully responsive and interactive experience.  
+<a href="https://zaki-ramadhan.github.io/zaki-portfolio/" target="_blank"><img src="https://i.ibb.co.com/9mfwXwC7/Screenshot-2026-05-31-074648.png" alt="Screenshot-2026-05-31-074648" border="0"></a>
+<a href="https://zaki-ramadhan.github.io/zaki-portfolio/#projects" target="_blank"><img src="https://i.ibb.co.com/3ypJGmkM/Screenshot-2026-05-31-074713.png" alt="Screenshot-2026-05-31-074713" border="0"></a>
+<a href="https://zaki-ramadhan.github.io/zaki-portfolio/#certificates" target="_blank"><img src="https://i.ibb.co.com/wHQwbhk/Screenshot-2026-05-31-074732.png" alt="Screenshot-2026-05-31-074732" border="0"></a>
+<a href="https://zaki-ramadhan.github.io/zaki-portfolio/#contact" target="_blank"><img src="https://i.ibb.co.com/mVTWdFHL/Screenshot-2026-05-31-074742.png" alt="Screenshot-2026-05-31-074742" border="0"></a>
 
-## 📂 Tech Stack  
-- **Frontend:** React, HTML, CSS, JavaScript, TailwindCSS  
-- **No Backend:** This project is **fully static** and does not require a backend.  
+A modern, high-performance personal portfolio built with **React 19**, **Tailwind CSS 4**, and **Firebase**. This project features a sophisticated **Admin Dashboard** to manage projects, certificates, and messages in real-time, providing a seamless bridge between a static portfolio and a dynamic content management system.
 
-## 🖼️ Preview  
-![Portfolio Screenshot](https://i.postimg.cc/2yddkkSR/image.png)  
+## 🚀 Key Features
 
-## 🛠 Running the Project Locally  
-To run this project on your local machine, follow these steps:
+- **🏠 Dynamic Landing Page**: Beautifully designed sections including Hero, Projects, Certificates, and Contact.
+- **🔐 Admin Dashboard**: Secure administrative area to manage portfolio content dynamically without any code changes.
+- **📁 Project Management**: Effortlessly manage projects with customizable tech stacks (optimized with a 7-icon limit for visual consistency).
+- **🎓 Custom Certificate Viewer**: Advanced viewer that handles both high-resolution images and PDF documents natively.
+- **📩 Real-time Contact Form**: Powered by Firebase Firestore for instant message delivery, management, and tracking.
+- **🌍 Multi-language Support**: Full Internationalization (i18n) support for English and Indonesian languages.
+- **📱 Responsive Excellence**: Mobile-first architecture ensures a premium experience across all device scales.
 
-### Prerequisites  
-Ensure you have **Node.js** and **npm** installed. If not, download and install them from [Node.js official website](https://nodejs.org/).
+## 📂 Tech Stack
 
-### Installation  
-1. Clone the repository:
-   ```sh
-   git clone https://github.com/<your-github-username>/<your-repository-name>.git
-   ```
-2. Navigate to the project directory:
-   ```sh
-   cd <your-repository-name>
-   ```
-3. Install dependencies:
-   ```sh
-   npm install
-   ```
-4. Start the development server:
-   ```sh
-   npm run dev
-   ```
-   > **Note:** If you want to run it on a mobile device, use:
-   ```sh
-   npm run dev -- --host
-   ```
-   Ensure your device is on the same network as your development machine.
+- **Framework**: [React 19](https://react.dev/)
+- **Styling**: [Tailwind CSS 4](https://tailwindcss.com/)
+- **Routing**: [React Router 7](https://reactrouter.com/)
+- **Database**: [Firebase Firestore](https://firebase.google.com/)
+- **Internationalization**: [i18next](https://www.i18next.com/)
+- **Icons**: [Iconify](https://icon-sets.iconify.design/)
+- **Build Tool**: [Vite](https://vitejs.dev/)
 
-### Custom Vite Configuration  
-To ensure consistency when running locally and deploying, modify `package.json`:
-```json
-  "scripts": {
-    "dev": "vite --host --port 5173",
-    "build": "vite build",
-    "serve": "vite preview"
-  }
-```
+## 🚀 Deployment
 
-## 🚀 Deploying to GitHub Pages  
-To deploy the project using **GitHub Pages**, follow these steps:
+The project is optimized for deployment via **GitHub Pages**, ensuring fast load times and high availability through Vite's advanced bundling capabilities.
 
-### 1. Create a GitHub Repository  
-1. Go to [GitHub](https://github.com/) and create a new repository.
-2. Name it `<your-repository-name>` and make sure it's **public**.
-3. Copy the repository URL.
+## 📬 Connect with Me
 
-### 2. Initialize Git and Push the Project  
-In your local project directory, run:
-```sh
-git init
-git remote add origin https://github.com/<your-github-username>/<your-repository-name>.git
-git add .
-git commit -m "Initial commit"
-git push -u origin main
-```
+[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zaki-ramadhan) [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230A66C2.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/zaki-ramadhan) [![Instagram](https://img.shields.io/badge/Instagram-%23E4405F.svg?style=for-the-badge&logo=instagram&logoColor=white)](https://instagram.com/zqramadhan_)
 
-### 3. Install `gh-pages`  
-```sh
-npm install gh-pages --save-dev
-```
+---
 
-### 4. Update `package.json`  
-Add the following scripts:
-```json
-"predeploy": "npm run build",
-"deploy": "gh-pages -d dist"
-```
-Also, add this outside the `scripts` section:
-```json
-"homepage": "https://<your-github-username>.github.io/<your-repository-name>/"
-```
-
-### 5. Update `vite.config.js`  
-Modify `vite.config.js` to set the correct base path:
-```js
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-
-export default defineConfig({
-  base: '/<your-repository-name>/',
-  plugins: [react()],
-});
-```
-
-### 6. Deploy the Project  
-Run the following command:
-```sh
-npm run deploy
-```
-
-### 7. Push the Changes  
-After deploying, commit and push your changes:
-```sh
-git add .
-git commit -m "Deploy to GitHub Pages"
-git push origin main
-```
-
-## 📩 Connect with Me  
-[![GitHub](https://img.shields.io/badge/GitHub-%23121011.svg?style=for-the-badge&logo=github&logoColor=white)](https://github.com/zaki-ramadhan)  [![LinkedIn](https://img.shields.io/badge/LinkedIn-%230A66C2.svg?style=for-the-badge&logo=linkedin&logoColor=white)](https://linkedin.com/in/zaki-ramadhan)  [![Email](https://img.shields.io/badge/Email-%23D14836.svg?style=for-the-badge&logo=gmail&logoColor=white)](mailto:zakiram4dhan@gmail.com)  
-
-[![Live Demo](https://img.shields.io/badge/🚀%20Live%20Demo-Click%20Here-blue?style=for-the-badge)](https://zaki-ramadhan.github.io/zaki-portfolio/)
+Built with ❤️ by **Zaki Ramadhan**

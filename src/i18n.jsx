@@ -189,7 +189,7 @@ const resources = {
 				fallbackButton: "Buka di Tab Baru Saja",
 			},
 			contactSection: {
-				title: "Kontak",
+				title: "Yuk, Ngobrol!",
 				subtitle: "Punya proyek menarik atau sekadar ingin menyapa? Silakan hubungi saya!",
 				nameLabel: "Nama Anda",
 				namePlaceholder: "Masukkan nama lengkap Anda",
