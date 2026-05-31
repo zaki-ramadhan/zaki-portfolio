@@ -138,12 +138,15 @@ const TechStackCard = () => {
             
             {/* Layout Wrapper to bypass Card's space-y-6 */}
             <div className="flex flex-col w-full relative z-10 !mt-0">
-                <header className="flex flex-col gap-2.5">
-                    <div>
-                        <h2 className="text-2xl md:text-3xl font-Archivo text-white leading-tight">
-                            {t("techStack.title")}
-                        </h2>
-                        <p className="text-secondary text-base md:text-lg font-Archivo font-light mt-0.5">
+                <header className="flex flex-col gap-4">
+                    <div className="space-y-4">
+                        <div className="flex items-center w-full">
+                            <h2 className="heading text-nowrap text-3xl md:text-3xl lg:text-4xl ml-1">
+                                {t("techStack.title")}
+                            </h2>
+                            <span className="inline w-full grow h-[0.05rem] bg-gradient-to-r from-stone-400 from-20% to-stone-200/0 ml-4"></span>
+                        </div>
+                        <p className="text-stone-400 text-lg font-light leading-relaxed">
                             {t("techStack.subtitle")}
                         </p>
                     </div>
