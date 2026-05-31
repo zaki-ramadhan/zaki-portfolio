@@ -65,11 +65,10 @@ const TechStackList = ({
                 {/* Table list */}
                 <div className="flex-1 overflow-x-auto scrollbar-none">
                     {paginatedItems.length > 0 ? (
-                        <table className="w-full text-left border-collapse">
+                        <table className="w-full text-left border-collapse min-w-[600px]">
                             <thead>
                                 <tr className="border-b border-white/5 text-stone-400 text-sm font-bold">
-                                    <th className="pb-3 pl-4">Icon</th>
-                                    <th className="pb-3">Name</th>
+                                    <th className="pb-3 pl-4">Technology</th>
                                     <th className="pb-3">Category</th>
                                     <th className="pb-3">Matching Keys</th>
                                     <th className="pb-3 pr-4 text-right">Actions</th>
@@ -87,16 +86,16 @@ const TechStackList = ({
                                             key={tech.id} 
                                             className={`border-b border-white/5 text-stone-300 text-sm hover:bg-white/3 transition-colors ${isEditing ? 'bg-additional/5' : ''}`}
                                         >
-                                            <td className="py-3.5 pl-4">
-                                                <div 
-                                                    className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center"
-                                                    style={{ backgroundColor: getTransparentBg(tech.color) }}
-                                                >
-                                                    <Icon icon={tech.icon} width="22" />
+                                            <td className="py-3.5 pl-4 font-semibold text-stone-200">
+                                                <div className="flex items-center gap-3.5 min-w-0">
+                                                    <div 
+                                                        className="w-10 h-10 rounded-xl border border-white/10 flex items-center justify-center shrink-0"
+                                                        style={{ backgroundColor: getTransparentBg(tech.color) }}
+                                                    >
+                                                        <Icon icon={tech.icon} width="22" />
+                                                    </div>
+                                                    <span className="truncate pr-2">{tech.name}</span>
                                                 </div>
-                                            </td>
-                                            <td className="py-3.5 font-semibold text-stone-200">
-                                                {tech.name}
                                             </td>
                                             <td className="py-3.5">
                                                 <span className="px-2.5 py-1 rounded-lg text-xs font-semibold bg-white/5 border border-white/5 text-stone-400">

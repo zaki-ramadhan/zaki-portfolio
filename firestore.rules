@@ -13,5 +13,17 @@ service cloud.firestore {
       // Hanya admin yang bisa melihat atau menghapus pesan
       allow read, update, delete: if request.auth != null;
     }
+    match /certificates/{certificate} {
+      // Siapapun bisa baca untuk melihat sertifikat di portfolio
+      allow read: if true;
+      // Hanya admin yang bisa mengelola sertifikat
+      allow write: if request.auth != null;
+    }
+    match /tech_stack/{tech} {
+      // Siapapun bisa baca untuk melihat daftar tech stack di portfolio
+      allow read: if true;
+      // Hanya admin yang bisa mengelola data tech stack
+      allow write: if request.auth != null;
+    }
   }
 }

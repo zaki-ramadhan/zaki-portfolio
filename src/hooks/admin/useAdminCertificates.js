@@ -161,6 +161,7 @@ export const useAdminCertificates = (showNotify) => {
 
     return {
         certificates,
+        setCertificates,
         formData,
         setFormData,
         file,

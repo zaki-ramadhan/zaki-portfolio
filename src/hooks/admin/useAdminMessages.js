@@ -23,6 +23,7 @@ export const useAdminMessages = (showNotify) => {
 
     return {
         messages,
+        setMessages,
         fetching,
         fetchMessages
     };

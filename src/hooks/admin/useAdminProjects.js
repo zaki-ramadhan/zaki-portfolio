@@ -184,6 +184,7 @@ export const useAdminProjects = (showNotify) => {
 
     return {
         projects,
+        setProjects,
         formData,
         setFormData,
         imageFile,

@@ -198,6 +198,7 @@ export const useAdminTechStack = (showNotify) => {
 
     return {
         techStacks,
+        setTechStacks,
         loading,
         uploading,
         formData,

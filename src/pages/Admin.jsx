@@ -99,19 +99,46 @@ const Admin = () => {
     };
 
     const confirmDelete = async () => {
+        const idToDelete = deleteConfirm;
+        const typeToDelete = deleteType;
+
+        // 1. Instantly close the confirmation modal for a snappy UX
+        setDeleteConfirm(null);
+
         try {
-            const collectionName = deleteType === 'project' ? 'projects' : (deleteType === 'message' ? 'messages' : (deleteType === 'certificate' ? 'certificates' : 'tech_stack'));
-            await deleteDoc(doc(db, collectionName, deleteConfirm));
-            const displayType = deleteType === 'tech_stack' ? 'Tech stack' : (deleteType.charAt(0).toUpperCase() + deleteType.slice(1));
+            const collectionName = typeToDelete === 'project' ? 'projects' : (typeToDelete === 'message' ? 'messages' : (typeToDelete === 'certificate' ? 'certificates' : 'tech_stack'));
+            
+            // 2. Optimistically update the UI state in real-time
+            if (typeToDelete === 'project') {
+                proj.setProjects(prev => prev.filter(p => p.id !== idToDelete));
+            } else if (typeToDelete === 'message') {
+                msg.setMessages(prev => prev.filter(m => m.id !== idToDelete));
+            } else if (typeToDelete === 'certificate') {
+                cert.setCertificates(prev => prev.filter(c => c.id !== idToDelete));
+            } else if (typeToDelete === 'tech_stack') {
+                tech.setTechStacks(prev => prev.filter(t => t.id !== idToDelete));
+            }
+
+            // 3. Execute remote deletion on Firestore
+            await deleteDoc(doc(db, collectionName, idToDelete));
+
+            const displayType = typeToDelete === 'tech_stack' ? 'Tech stack' : (typeToDelete.charAt(0).toUpperCase() + typeToDelete.slice(1));
             showNotify(`${displayType} deleted successfully!`);
-            if (deleteType === 'project') proj.fetchProjects();
-            if (deleteType === 'message') msg.fetchMessages();
-            if (deleteType === 'certificate') cert.fetchCertificates();
-            if (deleteType === 'tech_stack') tech.fetchTechStacks();
-        } catch {
+
+            // 4. Silently re-fetch from Firestore to ensure clean synchronization
+            if (typeToDelete === 'project') proj.fetchProjects();
+            if (typeToDelete === 'message') msg.fetchMessages();
+            if (typeToDelete === 'certificate') cert.fetchCertificates();
+            if (typeToDelete === 'tech_stack') tech.fetchTechStacks();
+        } catch (error) {
+            console.error("Deletion error:", error);
             showNotify("Delete failed", "error");
-        } finally {
-            setDeleteConfirm(null);
+
+            // Rollback optimistic state by triggering a full re-fetch
+            if (typeToDelete === 'project') proj.fetchProjects();
+            if (typeToDelete === 'message') msg.fetchMessages();
+            if (typeToDelete === 'certificate') cert.fetchCertificates();
+            if (typeToDelete === 'tech_stack') tech.fetchTechStacks();
         }
     };
 
