@@ -157,7 +157,7 @@ const Admin = () => {
         <div className="min-h-screen bg-stone-950 text-white font-Archivo px-2.5 py-4 md:p-8 selection:bg-emerald-500/30 relative">
             <AdminToasts notification={notification} onClose={() => setNotification(null)} />
             
-            <div className="max-w-7xl mx-auto">
+            <div className="w-full max-w-7xl mx-auto overflow-hidden">
                 <DeleteModal 
                     isOpen={!!deleteConfirm} 
                     type={deleteType} 
@@ -200,7 +200,7 @@ const Admin = () => {
                 </div>
 
                 {activeView === 'projects' ? (
-                    <div className="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom duration-500">
+                    <div className="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom duration-500 w-full max-w-full min-w-0 overflow-hidden">
                         <ProjectForm 
                             formData={proj.formData}
                             onInputChange={proj.handleInputChange}
@@ -230,7 +230,7 @@ const Admin = () => {
                         />
                     </div>
                 ) : activeView === 'certificates' ? (
-                    <div className="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom duration-500">
+                    <div className="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom duration-500 w-full max-w-full min-w-0 overflow-hidden">
                         <CertificateForm 
                             formData={cert.formData}
                             onInputChange={cert.handleInputChange}
@@ -262,7 +262,7 @@ const Admin = () => {
                         />
                     </div>
                 ) : activeView === 'tech_stack' ? (
-                    <div className="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom duration-500">
+                    <div className="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom duration-500 w-full max-w-full min-w-0 overflow-hidden">
                         <TechStackForm 
                             formData={tech.formData}
                             onInputChange={tech.handleInputChange}

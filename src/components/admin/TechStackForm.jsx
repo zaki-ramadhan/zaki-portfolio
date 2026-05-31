@@ -133,7 +133,7 @@ const TechStackForm = ({
     };
 
     return (
-        <form onSubmit={handleLocalSubmit} className="bg-stone-900/50 backdrop-blur-xl p-0 overflow-hidden rounded-3xl border border-white/10 lg:sticky top-8 animate-in fade-in duration-500 h-fit">
+        <form onSubmit={handleLocalSubmit} className="w-full min-w-0 bg-stone-900/50 backdrop-blur-xl p-0 overflow-hidden rounded-3xl border border-white/10 lg:sticky top-8 animate-in fade-in duration-500 h-fit">
             {/* Header / Tabs */}
             <div className="p-6 border-b border-white/5 bg-stone-900/30">
                 <h2 className="text-xl font-semibold mb-4 text-stone-200">
