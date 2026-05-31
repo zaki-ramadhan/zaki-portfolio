@@ -96,7 +96,7 @@ export default function CertificateSection() {
             </div>
 
             {/* Grid */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-2 gap-5">
+            <div className="grid sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-5">
                 {displayCertificates.map((cert, i) => (
                     <div
                         key={cert.id || i}

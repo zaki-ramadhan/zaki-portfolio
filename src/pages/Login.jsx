@@ -46,7 +46,7 @@ const Login = () => {
                         width="24" 
                     />
                     <div className="flex flex-col">
-                        <span className="text-[10px] font-black uppercase tracking-[0.2em] opacity-40">
+                        <span className="text-xs font-black uppercase tracking-[0.2em] opacity-40">
                             {notification.type === 'error' ? 'Access Denied' : 'System Message'}
                         </span>
                         <p className="text-sm font-bold tracking-tight">{notification.message}</p>

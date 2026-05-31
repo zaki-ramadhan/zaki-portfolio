@@ -24,7 +24,7 @@ const ProjectListItem = ({ project, onDelete, onEdit, isEditing }) => {
                             {project.name}
                         </h3>
                         {!isEditing && <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${project.colors?.bgColor || 'from-stone-500 to-stone-700'} ring-4 ring-white/5`} />}
-                        {isEditing && <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md animate-pulse font-black uppercase tracking-tighter shrink-0">Editing</span>}
+                        {isEditing && <span className="text-xs bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md animate-pulse font-black uppercase tracking-tighter shrink-0">Editing</span>}
                     </div>
                     <p className="text-stone-500 text-xs font-medium line-clamp-1">{projectDesc}</p>
                 </div>

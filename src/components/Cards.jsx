@@ -4,6 +4,7 @@ import ProjectSection from '@sections/ProjectSection';
 import CertificateSection from '@sections/CertificateSection';
 import ContactSection from '@sections/ContactSection';
 import HelloCard from "./HelloCard";
+import TechStackCard from "./TechStackCard";
 
 const Cards = () => {
 	return (
@@ -30,6 +31,11 @@ const Cards = () => {
 					{/* Bottom Shadow Overlay */}
 					<div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent pointer-events-none opacity-70 group-hover:opacity-90 transition-opacity duration-700" />
 				</Card>
+			</div>
+
+			{/* Bento Row 2: Tech Stack */}
+			<div className="container mx-auto mt-16 lg:mt-12">
+				<TechStackCard />
 			</div>
 
 			<ProjectSection />

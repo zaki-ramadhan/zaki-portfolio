@@ -4,6 +4,8 @@ import { Icon } from "@iconify-icon/react";
 export const DeleteModal = ({ isOpen, onClose, onConfirm, type }) => {
     if (!isOpen) return null;
 
+    const displayType = type === 'tech_stack' ? 'tech stack' : (type || '');
+
     return (
         <div className="fixed inset-0 z-[110] flex items-center justify-center p-4">
             <div className="absolute inset-0 bg-black/60 backdrop-blur-md animate-in fade-in duration-300" onClick={onClose} />
@@ -14,14 +16,14 @@ export const DeleteModal = ({ isOpen, onClose, onConfirm, type }) => {
                     </div>
                     <h3 className="text-2xl font-bold text-center mb-2 text-white">Confirmation</h3>
                     <p className="text-stone-400 text-center text-sm mb-8 leading-relaxed">
-                        Are you sure you want to delete this {type}? This action is permanent and cannot be undone.
+                        Are you sure you want to delete this {displayType}? This action is permanent and cannot be undone.
                     </p>
                     <div className="flex flex-col w-full gap-3">
                         <button 
                             onClick={onConfirm}
                             className="w-full py-4 rounded-2xl bg-red-500 hover:bg-red-600 font-bold text-sm transition-all shadow-lg shadow-red-500/20 active:scale-95"
                         >
-                            Yes, Delete {type.charAt(0).toUpperCase() + type.slice(1)}
+                            Yes, Delete {displayType.charAt(0).toUpperCase() + displayType.slice(1)}
                         </button>
                         <button 
                             onClick={onClose}

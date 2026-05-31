@@ -133,8 +133,7 @@ export const useAdminCertificates = (showNotify) => {
             Object.keys(certToSave).forEach(k => certToSave[k] === null && delete certToSave[k]);
 
             if (formData.id) {
-                const { id, ...dataToUpdate } = certToSave;
-                await updateDoc(doc(db, "certificates", id), dataToUpdate);
+                await updateDoc(doc(db, "certificates", formData.id), certToSave);
                 showNotify("Certificate updated!");
             } else {
                 await addDoc(collection(db, "certificates"), {

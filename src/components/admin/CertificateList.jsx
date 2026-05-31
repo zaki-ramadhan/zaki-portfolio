@@ -101,16 +101,19 @@ const CertificateList = ({
 
                             {/* Info */}
                             <div className="flex-1 min-w-0 space-y-1.5">
-                                <div className="flex items-center gap-2">
-                                    <span className={`px-2.5 py-0.5 rounded-lg border text-sm font-bold transition-all ${
+                                <div className="flex items-center justify-between gap-2 w-full">
+                                    <span className={`px-2.5 py-0.5 rounded-lg border text-sm font-semibold transition-all ${
                                         editingId === cert.id 
                                         ? 'bg-emerald-500/20 border-emerald-500/30 text-emerald-400' 
                                         : 'bg-white/5 border-white/10 text-stone-400'
                                     }`}>
                                         {cert.category}
                                     </span>
-                                    <span className="text-sm font-semibold text-stone-600">{cert.date}</span>
-                                    {!editingId && <div className="w-2 h-2 rounded-full ring-4 ring-white/5 shadow-lg" style={{ backgroundColor: cert.color || '#444' }} />}
+                                    
+                                    <div className="flex items-center gap-2 ml-auto shrink-0">
+                                        <span className="text-sm font-semibold text-stone-600">{cert.date}</span>
+                                        {!editingId && <div className="w-2.5 h-2.5 rounded-full ring-4 ring-white/5 shadow-lg" style={{ backgroundColor: cert.color || '#444' }} />}
+                                    </div>
                                 </div>
                                 <h3 className={`text-base font-bold truncate leading-snug transition-colors ${
                                     editingId === cert.id ? 'text-emerald-400' : 'text-white group-hover:text-emerald-400'

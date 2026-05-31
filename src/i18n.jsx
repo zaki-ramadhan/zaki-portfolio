@@ -103,6 +103,33 @@ const resources = {
 				emailError: "Please enter a valid email address.",
 				messageError: "Message cannot be empty.",
 			},
+			techStack: {
+				title: "My Tech Stack",
+				subtitle: "Technologies and tools I frequently use",
+				tabs: {
+					all: "All",
+					frontend: "Frontend",
+					backend: "Backend",
+					mobile: "Mobile",
+					tools: "Tools"
+				},
+				usedIn: "Used in",
+				projects: "projects",
+				certs: "certs",
+				and: "and",
+				showMore: "Show All ({{count}})",
+				showLess: "Show Less",
+				activeStack: "Active Stack"
+			},
+			spotifyWidget: {
+				nowPlaying: "Now Playing",
+				offline: "Currently Offline",
+				vibe: "Coding Vibe",
+				listeningTo: "Listening to while coding:",
+				notPlaying: "Coding in Silence",
+				silenceSub: "Focusing without music",
+				browseTrack: "View Track"
+			},
 		},
 	},
 
@@ -206,6 +233,33 @@ const resources = {
 				"nameError": "Silakan masukkan nama yang valid (minimal 3 karakter).",
 				"emailError": "Silakan masukkan alamat email yang valid.",
 				"messageError": "Pesan tidak boleh kosong.",
+			},
+			techStack: {
+				title: "Teknologi Saya",
+				subtitle: "Teknologi dan tools yang sering saya gunakan",
+				tabs: {
+					all: "Semua",
+					frontend: "Frontend",
+					backend: "Backend",
+					mobile: "Mobile",
+					tools: "Tools"
+				},
+				usedIn: "Digunakan di",
+				projects: "proyek",
+				certs: "sertifikat",
+				and: "dan",
+				showMore: "Tampilkan Semua ({{count}})",
+				showLess: "Tampilkan Lebih Sedikit",
+				activeStack: "Stack Aktif"
+			},
+			spotifyWidget: {
+				nowPlaying: "Memutar Lagu",
+				offline: "Sedang Offline",
+				vibe: "Vibe Koding",
+				listeningTo: "Mendengarkan saat koding:",
+				notPlaying: "Koding dalam Hening",
+				silenceSub: "Fokus tanpa musik",
+				browseTrack: "Lihat Lagu"
 			},
 		},
 	},

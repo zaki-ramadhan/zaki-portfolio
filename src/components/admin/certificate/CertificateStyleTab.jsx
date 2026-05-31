@@ -61,10 +61,10 @@ const CertificateStyleTab = ({ formData, onInputChange, usedIcons = [], usedColo
         {/* Unified Branding Color */}
         <div className="space-y-7">
             <div className="flex justify-between items-center px-1">
-                <label className="text-sm text-stone-400 font-bold tracking-tight">Theme & Icon Color</label>
+                <label className="text-sm text-stone-400 font-semibold ml-1">Theme & Icon Color</label>
                 <div className="flex items-center gap-4">
                     <div className="flex flex-col items-end">
-                        <span className="text-[10px] font-black text-stone-500 uppercase tracking-widest mb-1">Hex Code</span>
+                        <span className="text-xs text-stone-500 font-semibold tracking-wide mb-1">Color value</span>
                         <input 
                             type="text"
                             value={formData.color}
@@ -85,8 +85,8 @@ const CertificateStyleTab = ({ formData, onInputChange, usedIcons = [], usedColo
 
             {/* Recently Used */}
             {historyColors.length > 0 && (
-                <div className="space-y-4">
-                    <span className="text-[10px] font-black text-stone-600 uppercase tracking-widest ml-1">Recently Used</span>
+                <div>
+                    <label className="text-sm text-stone-400 font-semibold ml-1 block mb-2">Recently used</label>
                     <div className="flex flex-wrap gap-2.5 px-1">
                         {historyColors.map((hex, i) => (
                             <button
@@ -103,9 +103,9 @@ const CertificateStyleTab = ({ formData, onInputChange, usedIcons = [], usedColo
             )}
 
             {/* Preset Palettes */}
-            <div className="space-y-4">
-                <span className="text-[10px] font-black text-stone-600 uppercase tracking-widest ml-1">Preset Palettes</span>
-                <div className="grid grid-cols-9 gap-2.5 px-1">
+            <div>
+                <label className="text-sm text-stone-400 font-semibold ml-1 block mb-2">Preset palettes</label>
+                <div className="grid grid-cols-6 sm:grid-cols-9 gap-2.5 px-1">
                     {PRESET_COLORS.map((hex, i) => (
                         <button
                             key={`preset-${i}`}
@@ -124,14 +124,14 @@ const CertificateStyleTab = ({ formData, onInputChange, usedIcons = [], usedColo
             <div className="space-y-4 pt-6 border-t border-white/5" ref={dropdownRef}>
                 <div className="flex justify-between items-center px-1">
                     <div className="flex flex-col">
-                        <label className="text-sm text-stone-400 font-bold">Issuer Logo / Icon</label>
-                        <span className="text-[10px] text-stone-600 font-medium">Auto-colored by theme color</span>
+                        <label className="text-sm text-stone-400 font-semibold ml-1">Logo / Ikon Penyelenggara</label>
+                        <span className="text-xs text-stone-600 font-medium ml-1">Diwarnai otomatis sesuai tema warna</span>
                     </div>
                     <a
                         href="https://icon-sets.iconify.design"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-[11px] text-additional/60 hover:text-additional transition-colors flex items-center gap-1 font-bold"
+                        className="text-xs text-additional/60 hover:text-additional transition-colors flex items-center gap-1 font-bold"
                     >
                         Browse Icons <Icon icon="solar:arrow-right-up-linear" width="12" />
                     </a>
@@ -178,7 +178,7 @@ const CertificateStyleTab = ({ formData, onInputChange, usedIcons = [], usedColo
                         {/* Suggestions Dropdown */}
                         {isMenuOpen && (
                             <div className="absolute z-50 top-[110%] left-0 w-full bg-stone-900 border border-white/10 rounded-2xl shadow-2xl py-2 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
-                                <div className="px-4 py-2 text-[10px] text-stone-600 font-black uppercase tracking-widest">Suggestions</div>
+                                <div className="px-4 py-2 text-xs text-stone-600 font-black uppercase tracking-widest">Suggestions</div>
                                 {filteredIcons.map((icon, idx) => (
                                     <button
                                         key={idx}
@@ -187,7 +187,7 @@ const CertificateStyleTab = ({ formData, onInputChange, usedIcons = [], usedColo
                                         className="w-full text-left px-4 py-3 text-sm text-stone-400 hover:bg-white/5 hover:text-white transition-colors flex items-center gap-3 cursor-pointer"
                                     >
                                         <Icon icon={icon} className="text-xl" />
-                                        <span className="font-mono text-[11px] opacity-70">{icon}</span>
+                                        <span className="font-mono text-xs opacity-70">{icon}</span>
                                     </button>
                                 ))}
                             </div>

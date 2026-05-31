@@ -19,6 +19,9 @@ import ProjectList from "../components/admin/ProjectList";
 import MessageList from "../components/admin/MessageList";
 import CertificateForm from "../components/admin/CertificateForm";
 import CertificateList from "../components/admin/CertificateList";
+import { useAdminTechStack } from "../hooks/admin/useAdminTechStack";
+import TechStackForm from "../components/admin/TechStackForm";
+import TechStackList from "../components/admin/TechStackList";
 
 const Admin = () => {
     const { user, loading } = useAuth();
@@ -46,6 +49,7 @@ const Admin = () => {
     const proj = useAdminProjects(showNotify);
     const cert = useAdminCertificates(showNotify);
     const msg = useAdminMessages(showNotify);
+    const tech = useAdminTechStack(showNotify);
 
     useEffect(() => {
         if (!loading && !user) navigate("/login");
@@ -56,6 +60,7 @@ const Admin = () => {
             if (activeView === 'projects') proj.fetchProjects();
             if (activeView === 'messages') msg.fetchMessages();
             if (activeView === 'certificates') cert.fetchCertificates();
+            if (activeView === 'tech_stack') tech.fetchTechStacks();
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user, activeView]);
@@ -95,12 +100,14 @@ const Admin = () => {
 
     const confirmDelete = async () => {
         try {
-            const collectionName = deleteType === 'project' ? 'projects' : (deleteType === 'message' ? 'messages' : 'certificates');
+            const collectionName = deleteType === 'project' ? 'projects' : (deleteType === 'message' ? 'messages' : (deleteType === 'certificate' ? 'certificates' : 'tech_stack'));
             await deleteDoc(doc(db, collectionName, deleteConfirm));
-            showNotify(`${deleteType} deleted`);
+            const displayType = deleteType === 'tech_stack' ? 'Tech stack' : (deleteType.charAt(0).toUpperCase() + deleteType.slice(1));
+            showNotify(`${displayType} deleted successfully!`);
             if (deleteType === 'project') proj.fetchProjects();
             if (deleteType === 'message') msg.fetchMessages();
             if (deleteType === 'certificate') cert.fetchCertificates();
+            if (deleteType === 'tech_stack') tech.fetchTechStacks();
         } catch {
             showNotify("Delete failed", "error");
         } finally {
@@ -171,22 +178,25 @@ const Admin = () => {
                 <AdminHeader onMigrate={() => setMigrateConfirm(true)} migrating={migrating} onLogout={() => setLogoutConfirm(true)} />
 
                 {/* View Switcher */}
-                <div className="flex gap-1 md:gap-4 mb-10 bg-black/40 p-1.5 rounded-[22px] md:rounded-[28px] w-full max-w-md md:w-fit border border-white/5 mx-auto">
-                    {[
-                        { id: 'projects', icon: 'solar:folder-with-files-bold', label: 'Projects' },
-                        { id: 'certificates', icon: 'solar:medal-star-bold', label: 'Certificates' },
-                        { id: 'messages', icon: 'solar:letter-bold', label: 'Messages', hasBadge: msg.messages.length > 0 }
-                    ].map(view => (
-                        <button 
-                            key={view.id}
-                            onClick={() => setActiveView(view.id)}
-                            className={`flex-1 md:flex-none px-1.5 md:px-8 py-2.5 md:py-3 rounded-[18px] md:rounded-[22px] text-sm font-bold transition-all flex items-center justify-center gap-1 md:gap-3 ${activeView === view.id ? 'bg-stone-800 text-white shadow-xl ring-1 ring-white/10' : 'text-stone-500 hover:text-stone-300'}`}
-                        >
-                            <Icon icon={view.icon} className="text-lg md:text-xl shrink-0" />
-                            <span className="truncate">{view.label}</span>
-                            {view.hasBadge && <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-emerald-500 rounded-full animate-pulse shrink-0" />}
-                        </button>
-                    ))}
+                <div className="flex justify-center w-full mb-10">
+                    <div className="flex flex-wrap items-center justify-center gap-2 md:gap-4 bg-black/40 p-1.5 rounded-[22px] md:rounded-[28px] w-full md:w-fit border border-white/5">
+                        {[
+                            { id: 'projects', icon: 'solar:folder-with-files-bold', label: 'Projects' },
+                            { id: 'certificates', icon: 'solar:medal-star-bold', label: 'Certificates' },
+                            { id: 'tech_stack', icon: 'solar:code-circle-bold-duotone', label: 'Tech Stack' },
+                            { id: 'messages', icon: 'solar:letter-bold', label: 'Messages', hasBadge: msg.messages.length > 0 }
+                        ].map(view => (
+                            <button 
+                                key={view.id}
+                                onClick={() => setActiveView(view.id)}
+                                className={`flex-1 md:flex-none px-3.5 md:px-8 py-2.5 md:py-3 rounded-[18px] md:rounded-[22px] text-sm font-bold transition-all flex items-center justify-center gap-1 md:gap-3 shrink-0 ${activeView === view.id ? 'bg-stone-800 text-white shadow-xl ring-1 ring-white/10' : 'text-stone-500 hover:text-stone-300'}`}
+                            >
+                                <Icon icon={view.icon} className="text-lg md:text-xl shrink-0" />
+                                <span className="truncate">{view.label}</span>
+                                {view.hasBadge && <span className="w-1.5 h-1.5 md:w-2 md:h-2 bg-emerald-500 rounded-full animate-pulse shrink-0" />}
+                            </button>
+                        ))}
+                    </div>
                 </div>
 
                 {activeView === 'projects' ? (
@@ -249,6 +259,27 @@ const Admin = () => {
                             onDelete={(id) => handleDelete(id, 'certificate')}
                             onEdit={handleCertEdit}
                             editingId={cert.formData.id}
+                        />
+                    </div>
+                ) : activeView === 'tech_stack' ? (
+                    <div className="grid lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom duration-500">
+                        <TechStackForm 
+                            formData={tech.formData}
+                            onInputChange={tech.handleInputChange}
+                            handleSubmit={tech.handleSubmit}
+                            uploading={tech.uploading}
+                            setFormData={tech.setFormData}
+                            techStacks={tech.techStacks}
+                        />
+                        <TechStackList 
+                            techStacks={tech.techStacks}
+                            onEdit={(item) => {
+                                tech.setFormData(item);
+                                window.scrollTo({ top: 0, behavior: 'smooth' });
+                            }}
+                            onDelete={(id) => handleDelete(id, 'tech_stack')}
+                            onCleanDuplicates={tech.cleanDuplicates}
+                            editingId={tech.formData.id}
                         />
                     </div>
                 ) : (

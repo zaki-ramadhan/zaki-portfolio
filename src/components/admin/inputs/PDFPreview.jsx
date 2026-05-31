@@ -29,10 +29,17 @@ const PDFPreview = ({ file, url, width = 300, className = "" }) => {
 
     return (
         <div className={`relative overflow-hidden flex items-center justify-center bg-stone-950/50 min-h-[100px] ${className}`}>
+            <style>{`
+                .react-pdf__Page__canvas {
+                    max-width: 100% !important;
+                    height: auto !important;
+                }
+            `}</style>
+            
             {loading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-stone-900/40 backdrop-blur-sm z-10">
                     <div className="w-8 h-8 border-2 border-additional/30 border-t-additional rounded-full animate-spin"></div>
-                    <span className="text-[10px] font-black text-stone-500 uppercase tracking-widest">Rendering PDF...</span>
+                    <span className="text-xs font-black text-stone-500 uppercase tracking-widest">Rendering PDF...</span>
                 </div>
             )}
 
@@ -54,13 +61,13 @@ const PDFPreview = ({ file, url, width = 300, className = "" }) => {
                     width={width}
                     renderTextLayer={false} 
                     renderAnnotationLayer={false}
-                    className="shadow-2xl"
+                    className="shadow-2xl max-w-full"
                     loading={null}
                 />
             </Document>
 
             {numPages > 1 && (
-                <div className="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg text-[10px] font-black text-white/70 border border-white/5 uppercase tracking-tighter">
+                <div className="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg text-xs font-black text-white/70 border border-white/5 uppercase tracking-tighter">
                     {numPages} Pages
                 </div>
             )}
