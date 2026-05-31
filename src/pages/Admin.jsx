@@ -2,7 +2,7 @@ import { useState, useEffect, useMemo, useCallback } from "react";
 import { useAuth } from "../utils/useAuth";
 import { useNavigate } from "react-router-dom";
 import { Icon } from "@iconify-icon/react";
-import { db } from "../utils/firebase";
+import { db, auth } from "../utils/firebase";
 import { collection, addDoc, deleteDoc, doc } from "firebase/firestore";
 
 // Hooks
@@ -13,7 +13,7 @@ import { useAdminMessages } from "../hooks/admin/useAdminMessages";
 // UI Components
 import AdminHeader from "../components/admin/AdminHeader";
 import AdminToasts from "../components/admin/ui/AdminToasts";
-import { DeleteModal, MigrateModal } from "../components/admin/ui/AdminModals";
+import { DeleteModal, MigrateModal, LogoutModal } from "../components/admin/ui/AdminModals";
 import ProjectForm from "../components/admin/ProjectForm";
 import ProjectList from "../components/admin/ProjectList";
 import MessageList from "../components/admin/MessageList";
@@ -29,6 +29,7 @@ const Admin = () => {
     const [deleteType, setDeleteType] = useState('project');
     const [migrateConfirm, setMigrateConfirm] = useState(false);
     const [migrating, setMigrating] = useState(false);
+    const [logoutConfirm, setLogoutConfirm] = useState(false);
 
     // Initial state for form logic that isn't inside hooks (like pagination)
     const [currentPage, setCurrentPage] = useState(1);
@@ -162,7 +163,12 @@ const Admin = () => {
                     onConfirm={confirmMigrate} 
                 />
 
-                <AdminHeader onMigrate={() => setMigrateConfirm(true)} migrating={migrating} />
+                <LogoutModal 
+                    isOpen={logoutConfirm} 
+                    onClose={() => setLogoutConfirm(false)} 
+                    onConfirm={() => { auth.signOut(); setLogoutConfirm(false); }} 
+                />
+                <AdminHeader onMigrate={() => setMigrateConfirm(true)} migrating={migrating} onLogout={() => setLogoutConfirm(true)} />
 
                 {/* View Switcher */}
                 <div className="flex gap-1 md:gap-4 mb-10 bg-black/40 p-1.5 rounded-[22px] md:rounded-[28px] w-full max-w-md md:w-fit border border-white/5 mx-auto">
