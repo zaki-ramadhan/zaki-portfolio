@@ -96,6 +96,7 @@ const CertificateForm = ({
                         formData={formData}
                         onInputChange={onInputChange}
                         usedIcons={certSuggestions?.icons || []}
+                        usedColors={certSuggestions?.colors || []}
                     />
                 )}
             </div>

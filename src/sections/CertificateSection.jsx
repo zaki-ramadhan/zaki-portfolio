@@ -103,13 +103,22 @@ export default function CertificateSection() {
                         className="group relative bg-stone-900/40 border border-white/5 rounded-3xl p-6 hover:border-white/15 hover:bg-stone-900/70 transition-all duration-300 overflow-hidden flex flex-col gap-5"
                         style={{ animationDelay: `${i * 60}ms` }}
                     >
-                        {/* 📸 Image Preview Background (if image) */}
-                        {cert.fileType === 'image' && cert.fileUrl && (
-                            <div className="absolute inset-x-2 top-2 h-32 rounded-2xl overflow-hidden opacity-20 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none">
-                                <img src={cert.fileUrl} className="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700" alt="" />
-                                <div className="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/40 to-transparent" />
-                            </div>
-                        )}
+                        {/* 📸 Image Preview Background (if image or PDF via Cloudinary) */}
+                        {cert.fileUrl && (() => {
+                            const isImage = cert.fileType === 'image' || cert.fileUrl.match(/\.(jpeg|jpg|gif|png|webp)$/i);
+                            const isCloudinaryPDF = cert.fileUrl.includes('cloudinary.com') && cert.fileUrl.toLowerCase().endsWith('.pdf');
+                            
+                            if (!isImage && !isCloudinaryPDF) return null;
+
+                            const previewUrl = isCloudinaryPDF ? cert.fileUrl.replace(/\.pdf$/i, '.jpg') : cert.fileUrl;
+
+                            return (
+                                <div className="absolute inset-x-2 top-2 h-32 rounded-2xl overflow-hidden opacity-20 group-hover:opacity-40 transition-opacity duration-500 pointer-events-none">
+                                    <img src={previewUrl} className="w-full h-full object-cover scale-110 group-hover:scale-100 transition-transform duration-700" alt="" />
+                                    <div className="absolute inset-0 bg-gradient-to-t from-stone-900 via-stone-900/40 to-transparent" />
+                                </div>
+                            );
+                        })()}
 
                         {/* Glow accent — top right circle */}
                         <div

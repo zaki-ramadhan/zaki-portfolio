@@ -66,18 +66,32 @@ const CertificateList = ({
                             onKeyPress={(e)=>{if(e.key==='Enter') onEdit(cert);}}
                             style={{cursor:'pointer'}}
                         >
+                            {/* Branding Indicator Bar (Pill Shape) */}
+                            <div 
+                                className="absolute left-0 top-1/4 bottom-1/4 w-1 rounded-r-full opacity-40 group-hover:opacity-100 transition-all duration-500 shadow-[0_0_15px_rgba(255,255,255,0.1)]" 
+                                style={{ backgroundColor: cert.color || '#444', boxShadow: `0 0 10px ${cert.color}44` }} 
+                            />
+
                             {/* Thumbnail */}
-                            <div className="w-[72px] h-[72px] rounded-2xl overflow-hidden bg-stone-800 flex-shrink-0 border border-white/5 relative">
-                                {cert.fileType === 'image' ? (
-                                    <img src={cert.fileUrl} className="w-full h-full object-cover" alt={cert.title} />
-                                ) : (
-                                    <div className="w-full h-full flex flex-col items-center justify-center text-stone-500">
-                                        <Icon icon="solar:file-bold" width="28" />
-                                        <span className="text-xs font-bold uppercase mt-1">
-                                            {cert.format?.toUpperCase() || 'DOC'}
-                                        </span>
-                                    </div>
-                                )}
+                            <div className="w-[72px] h-[72px] rounded-2xl overflow-hidden bg-stone-800 flex-shrink-0 border border-white/5 relative ml-2">
+                                {(() => {
+                                    const isImage = cert.fileType === 'image' || cert.fileUrl?.match(/\.(jpeg|jpg|gif|png|webp)$/i);
+                                    const isCloudinaryPDF = cert.fileUrl?.includes('cloudinary.com') && cert.fileUrl.toLowerCase().endsWith('.pdf');
+                                    
+                                    if (isImage || isCloudinaryPDF) {
+                                        const previewUrl = isCloudinaryPDF ? cert.fileUrl.replace(/\.pdf$/i, '.jpg') : cert.fileUrl;
+                                        return <img src={previewUrl} className="w-full h-full object-cover" alt={cert.title} />;
+                                    }
+
+                                    return (
+                                        <div className="w-full h-full flex flex-col items-center justify-center text-stone-500">
+                                            <Icon icon="solar:file-bold" width="28" />
+                                            <span className="text-xs font-bold uppercase mt-1">
+                                                {cert.format?.toUpperCase() || 'DOC'}
+                                            </span>
+                                        </div>
+                                    );
+                                })()}
                                 {editingId === cert.id && (
                                     <div className="absolute inset-0 bg-emerald-500/20 backdrop-blur-[1px] flex items-center justify-center">
                                         <Icon icon="solar:pen-bold" className="text-emerald-400 animate-bounce" width="22" />
@@ -96,6 +110,7 @@ const CertificateList = ({
                                         {cert.category}
                                     </span>
                                     <span className="text-sm font-semibold text-stone-600">{cert.date}</span>
+                                    {!editingId && <div className="w-2 h-2 rounded-full ring-4 ring-white/5 shadow-lg" style={{ backgroundColor: cert.color || '#444' }} />}
                                 </div>
                                 <h3 className={`text-base font-bold truncate leading-snug transition-colors ${
                                     editingId === cert.id ? 'text-emerald-400' : 'text-white group-hover:text-emerald-400'

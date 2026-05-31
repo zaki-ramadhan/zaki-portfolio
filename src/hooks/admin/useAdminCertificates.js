@@ -156,7 +156,8 @@ export const useAdminCertificates = (showNotify) => {
     const suggestions = useMemo(() => ({
         icons: Array.from(new Set(certificates.map(c => c.issuerLogo).filter(Boolean))),
         categories: Array.from(new Set(certificates.map(c => c.category).filter(Boolean))),
-        skills: Array.from(new Set(certificates.flatMap(c => c.skills || []).filter(Boolean)))
+        skills: Array.from(new Set(certificates.flatMap(c => c.skills || []).filter(Boolean))),
+        colors: Array.from(new Set(certificates.map(c => c.color).filter(Boolean)))
     }), [certificates]);
 
     return {

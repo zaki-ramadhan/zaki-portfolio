@@ -78,7 +78,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
             </div>
 
             {/* Organizer + Year */}
-            <div className="grid grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                     <label className="text-sm text-stone-400 font-semibold ml-1">Organizer</label>
                     <input
@@ -120,7 +120,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                 <div className="flex items-center gap-2 ml-1">
                     <label className="text-sm text-stone-400 font-semibold">Validity Period</label>
                 </div>
-                <div className="grid grid-cols-2 gap-3">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
                         name="validFrom"
                         type="number"

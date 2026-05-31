@@ -78,6 +78,7 @@ const resources = {
 				viewPdf: "View PDF Certificate",
 				viewImage: "View Photo Certificate",
 				empty: "No certificates in this category.",
+				showMore: "Show More",
 			},
 			mediaViewer: {
 				loading: "Loading PDF...",
@@ -181,6 +182,7 @@ const resources = {
 				viewPdf: "Lihat PDF Sertifikat",
 				viewImage: "Lihat Foto Sertifikat",
 				empty: "Tidak ada sertifikat dalam kategori ini.",
+				showMore: "Tampilkan Lebih Banyak",
 			},
 			mediaViewer: {
 				loading: "Sedang memuat PDF...",

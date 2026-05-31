@@ -10,16 +10,23 @@ const ProjectListItem = ({ project, onDelete, onEdit, isEditing }) => {
     return (
         <div className={`p-4 rounded-3xl group relative overflow-hidden transition-all border ${
             isEditing 
-            ? 'bg-emerald-500/10 border-emerald-500/50 shadow-2xl shadow-emerald-500/10' 
-            : 'bg-stone-900/30 border-white/5 hover:bg-stone-900/50 hover:border-white/10'
+            ? 'bg-emerald-500/10 border-emerald-500/40 shadow-2xl shadow-emerald-500/10' 
+            : 'bg-stone-900/40 border-white/5 hover:bg-stone-900/60 hover:border-white/10'
         } cursor-pointer`} onClick={() => onEdit(project)}>
-            <div className="flex justify-between items-start mb-4">
-                <div className="flex-1 mr-2">
-                    <h3 className={`font-bold text-lg transition-colors truncate ${isEditing ? 'text-emerald-400' : 'text-white group-hover:text-emerald-400'}`}>
-                        {project.name}
-                        {isEditing && <span className="ml-2 text-sm bg-emerald-500/20 text-emerald-400 px-3 py-1 rounded-full animate-pulse font-bold tracking-tight">Editing...</span>}
-                    </h3>
-                    <p className="text-stone-500 text-sm line-clamp-1">{projectDesc}</p>
+            
+            {/* Branding Indicator Bar (Pill Shape) */}
+            <div className={`absolute left-0 top-1/4 bottom-1/4 w-1 bg-gradient-to-b ${project.colors?.bgColor || 'from-stone-700 to-stone-900'} opacity-40 group-hover:opacity-100 transition-all duration-500 rounded-r-full shadow-[0_0_10px_rgba(0,0,0,0.5)]`} />
+
+            <div className="flex justify-between items-start mb-4 pl-2">
+                <div className="flex-1 mr-2 min-w-0">
+                    <div className="flex items-center gap-2 mb-0.5">
+                        <h3 className={`font-bold text-lg transition-colors truncate ${isEditing ? 'text-emerald-400' : 'text-white group-hover:text-emerald-400'}`}>
+                            {project.name}
+                        </h3>
+                        {!isEditing && <div className={`w-2 h-2 rounded-full bg-gradient-to-br ${project.colors?.bgColor || 'from-stone-500 to-stone-700'} ring-4 ring-white/5`} />}
+                        {isEditing && <span className="text-[10px] bg-emerald-500/20 text-emerald-400 px-2 py-0.5 rounded-md animate-pulse font-black uppercase tracking-tighter shrink-0">Editing</span>}
+                    </div>
+                    <p className="text-stone-500 text-xs font-medium line-clamp-1">{projectDesc}</p>
                 </div>
                 <div className="flex gap-2">
 
