@@ -65,6 +65,7 @@ const Login = () => {
                             type="email"
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
+                            autoComplete="username"
                             className="w-full bg-stone-800/50 border border-white/5 rounded-2xl p-4 text-white placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-additional transition-all"
                             placeholder="admin@zaki.com"
                             required
@@ -76,6 +77,7 @@ const Login = () => {
                             type="password"
                             value={password}
                             onChange={(e) => setPassword(e.target.value)}
+                            autoComplete="current-password"
                             className="w-full bg-stone-800/50 border border-white/5 rounded-2xl p-4 text-white placeholder-stone-500 focus:outline-none focus:ring-1 focus:ring-additional transition-all"
                             placeholder="••••••••"
                             required
