@@ -19,7 +19,7 @@ const SingleProjectCard = ({ project, is_image, className }) => {
   return (
     <div
       key={project.id}
-      className={`project-card relative h-80 lg:h-100 bg-radial-[at_100%_-40%] ${bgColor} to-60% ${
+      className={`project-card relative h-80 lg:h-100 w-full min-w-0 bg-radial-[at_100%_-40%] ${bgColor} to-60% ${
         !is_image ? "p-7 sm:p-10" : ""
       } ${className} rounded-4xl flex flex-col border border-additional/10 overflow-hidden`}
     >
@@ -101,7 +101,7 @@ const ProjectCard = ({ is_image, className, projects = [], isLoading = false }) 
             
             {projects.length > 0 ? (
                 projects.map((project) => (
-                    <div key={project.id || project.name} className="animate-in fade-in slide-in-from-bottom-4 duration-500">
+                    <div key={project.id || project.name} className="min-w-0 overflow-hidden animate-in fade-in slide-in-from-bottom-4 duration-500">
                         <SingleProjectCard
                             project={project}
                             is_image={is_image}

@@ -5,7 +5,7 @@ import { useTranslation } from "react-i18next";
 import ListSocialMedia from "./ListSocialMedia";
 
 const HelloCard = () => {
-    const { t } = useTranslation();
+    const { t, i18n } = useTranslation();
 
     const title = useMemo(() => t("helloCard.title"), [t]);
     const subtitle = useMemo(() => t("helloCard.subtitle"), [t]);
@@ -22,10 +22,18 @@ const HelloCard = () => {
                 <Badge />
                 {socmeds}
             </header>
-            <h1 className="text-5xl sm:w-50 md:w-150 -mt-2 md:mt-0 font-Archivo font-light leading-14">
+            <h1
+                className="text-5xl sm:w-50 md:w-150 -mt-2 md:mt-0 font-Archivo font-light leading-14"
+                style={{ hyphens: 'auto', overflowWrap: 'break-word' }}
+                lang={i18n.language}
+            >
                 {title}
             </h1>
-            <p className="text-secondary text-base md:text-lg w-10/12 lg:w-9/12 font-light">
+            <p
+                className="text-secondary text-base md:text-lg w-10/12 lg:w-9/12 font-light"
+                style={{ hyphens: 'auto', overflowWrap: 'break-word' }}
+                lang={i18n.language}
+            >
                 {subtitle}
             </p>
         </Card>
