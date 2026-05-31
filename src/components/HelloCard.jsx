@@ -25,7 +25,7 @@ const HelloCard = () => {
             <h1 className="text-5xl sm:w-50 md:w-150 -mt-2 md:mt-0 font-Archivo font-light leading-14">
                 {title}
             </h1>
-            <p className="text-secondary text-base md:text-lg w-10/12 lg:w-9/12 font-light">
+            <p className="text-stone-400 text-base md:text-lg w-10/12 lg:w-9/12 font-light">
                 {subtitle}
             </p>
         </Card>

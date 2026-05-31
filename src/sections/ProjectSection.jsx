@@ -109,7 +109,7 @@ export default function ProjectSection() {
 		>
 			<div className="w-full flex flex-col space-y-6 mb-8">
 				<div className="flex items-center w-full">
-                    <h1 className="heading text-nowrap text-2xl md:text-3xl lg:text-4xl ml-1">
+                    <h1 className="heading text-nowrap text-3xl md:text-3xl lg:text-4xl ml-1">
                         {t("projectSection.title")}
                     </h1>
                     <span className="inline w-full grow h-[0.05rem] bg-gradient-to-r from-stone-400 from-20% to-stone-200/0 ml-4"></span>

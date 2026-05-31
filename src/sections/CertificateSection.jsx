@@ -62,7 +62,7 @@ export default function CertificateSection() {
 
             {/* Heading */}
             <div className="flex items-center w-full mb-8">
-                <h2 className="heading text-nowrap text-2xl md:text-3xl lg:text-4xl ml-1">
+                <h2 className="heading text-nowrap text-3xl md:text-3xl lg:text-4xl ml-1">
                     {t("certificateSection.title")}
                 </h2>
                 <span className="inline w-full grow h-[0.05rem] bg-gradient-to-r from-stone-400 from-20% to-stone-200/0 ml-4" />
@@ -147,10 +147,15 @@ export default function CertificateSection() {
 
                         {/* Title & issuer */}
                         <div className="flex flex-col gap-1.5 relative z-10">
+                             {cert.credentialId && (
+                                 <p className="text-xs font-mono text-stone-400 tracking-wider truncate mb-1">
+                                     ID: {cert.credentialId}
+                                 </p>
+                             )}
                              <h3 className="font-semibold text-white text-[17px] leading-snug group-hover:text-additional transition-colors duration-300 line-clamp-2">
                                  {cert.title}
                              </h3>
-                             <div className="flex items-center gap-2 text-stone-500 text-[15px] font-medium">
+                             <div className="flex items-center gap-2 text-stone-400 text-[15px] font-medium">
                                  <Icon icon="solar:buildings-broken" width="16" />
                                  <span>{cert.issuer}</span>
                              </div>
@@ -161,7 +166,7 @@ export default function CertificateSection() {
                             {cert.skills?.map(skill => (
                                  <span
                                      key={skill}
-                                     className="text-xs px-2.5 py-1 rounded-lg bg-white/5 text-stone-400 font-medium border border-white/5"
+                                     className="text-xs px-2.5 py-1 rounded-lg bg-white/5 text-stone-300 font-medium border border-white/5"
                                  >
                                      {skill}
                                  </span>
@@ -171,7 +176,7 @@ export default function CertificateSection() {
         {/* Footer: date + verify link */}
                         <div className="flex flex-col gap-3 pt-4 border-t border-white/5 relative z-10">
                             <div className="flex items-center justify-between">
-                                 <div className="flex items-center gap-2 text-stone-500 text-sm font-bold uppercase tracking-wider">
+                                 <div className="flex items-center gap-2 text-stone-400 text-sm font-bold uppercase tracking-wider">
                                     <Icon icon="solar:calendar-minimalistic-broken" width="16" />
                                     <span>
                                         {cert.validFrom && cert.validUntil
@@ -193,11 +198,6 @@ export default function CertificateSection() {
                                      </a>
                                 )}
                             </div>
-                            {cert.credentialId && (
-                                 <p className="text-xs font-mono text-stone-400 tracking-wider truncate">
-                                     ID: {cert.credentialId}
-                                 </p>
-                            )}
                             
                             {/* 📂 Main File Link (Image or Document) */}
                             {cert.fileUrl && (() => {
@@ -205,7 +205,7 @@ export default function CertificateSection() {
                                 return (
                                     <button
                                         onClick={() => navigate(`/certificate/${cert.id}`)}
-                                        className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-white/5 hover:bg-additional hover:text-stone-900 text-stone-300 text-xs font-bold transition-all duration-300 border border-white/5 hover:border-additional active:scale-[0.98] cursor-pointer"
+                                        className="w-full flex items-center justify-center gap-2 py-3 rounded-2xl bg-white/5 hover:bg-additional hover:text-stone-900 text-white text-xs font-bold transition-all duration-300 border border-white/5 hover:border-additional active:scale-[0.98] cursor-pointer"
                                     >
                                          <Icon icon={isImage ? "solar:gallery-bold" : "solar:file-text-bold"} width="20" />
                                          <span className="text-sm font-bold">{isImage ? t("certificateSection.viewImage") : t("certificateSection.viewPdf")}</span>

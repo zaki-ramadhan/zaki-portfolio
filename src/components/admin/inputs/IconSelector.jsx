@@ -79,20 +79,25 @@ export const IconSelector = ({ techInput, setTechInput, techColor, setTechColor,
                                 onChange={(e) => setTechInput(e.target.value)} 
                                 onFocus={() => setIsMenuOpen(filteredIcons.length > 0)}
                                 onKeyDown={(e) => {
-                                    if (e.key === 'Enter' && techInput.includes(':')) {
+                                    if (e.key === 'Enter' && techInput.includes(':') && currentTechs.length < 7) {
                                         e.preventDefault();
                                         handleAddTech(techInput, techColor);
                                         setIsMenuOpen(false);
                                     }
                                 }}
-                                placeholder="Type icon (e.g. logos:react)" 
-                                className="w-full bg-stone-900 rounded-xl p-3.5 pr-11 border border-white/10 outline-none focus:border-additional/40 focus:ring-4 focus:ring-additional/5 transition-all text-sm" 
+                                disabled={currentTechs.length >= 7}
+                                placeholder={currentTechs.length >= 7 ? "Maximum 7 icons reached" : "Type icon (e.g. logos:react)"}
+                                className={`w-full bg-stone-900 rounded-xl p-3.5 pr-11 border outline-none focus:ring-4 transition-all text-sm ${
+                                    currentTechs.length >= 7 
+                                    ? 'border-white/5 opacity-50 cursor-not-allowed' 
+                                    : 'border-white/10 focus:border-additional/40 focus:ring-additional/5'
+                                }`} 
                             />
                             <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-500 group-focus-within:text-additional transition-colors">
-                                <Icon icon="solar:mask-h-linear" width="20" />
+                                <Icon icon={currentTechs.length >= 7 ? "solar:lock-bold" : "solar:mask-h-linear"} width="20" />
                             </div>
                             
-                            {isMenuOpen && (
+                            {isMenuOpen && currentTechs.length < 7 && (
                                 <div className="absolute z-50 top-[110%] left-0 w-full bg-stone-900 border border-white/10 rounded-2xl shadow-2xl py-2 overflow-hidden animate-in fade-in slide-in-from-top-2 duration-200">
                                     <div className="px-3 py-1 text-[11px] text-stone-600 font-bold">Suggestions</div>
                                     {filteredIcons.map((icon, idx) => (
@@ -114,13 +119,20 @@ export const IconSelector = ({ techInput, setTechInput, techColor, setTechColor,
                         </div>
                         <button 
                             type="button" 
-                            disabled={!techInput?.includes(':')}
+                            disabled={!techInput?.includes(':') || currentTechs.length >= 7}
                             onClick={() => handleAddTech(techInput, techColor)} 
-                            className="bg-additional/10 text-additional hover:bg-additional/20 px-6 rounded-xl transition-all font-bold text-sm border border-additional/10 active:scale-95 cursor-pointer disabled:opacity-30 disabled:grayscale disabled:cursor-not-allowed"
+                            className="bg-additional/10 text-additional hover:bg-additional/20 px-6 rounded-xl transition-all font-bold text-sm border border-additional/10 active:scale-95 cursor-pointer disabled:opacity-30 disabled:grayscale disabled:cursor-not-allowed whitespace-nowrap"
                         >
-                            Add
+                            {currentTechs.length >= 7 ? 'Full' : 'Add'}
                         </button>
                     </div>
+
+                    {currentTechs.length >= 7 && (
+                        <div className="bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl flex items-center gap-3 text-amber-500 text-xs font-bold animate-in zoom-in duration-300">
+                            <Icon icon="solar:info-circle-bold" width="16" />
+                            <span>You can only add up to 7 icons per project. Remove one to add a new one.</span>
+                        </div>
+                    )}
 
                     <div className="flex flex-wrap gap-2.5 px-1 py-2">
                         {SOLID_COLORS.map((color, idx) => (

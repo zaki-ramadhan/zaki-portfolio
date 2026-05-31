@@ -58,35 +58,35 @@ export default function ContactSection() {
                 {/* Left Side: Text & Info */}
                 <div className="lg:basis-1/3 flex flex-col space-y-6">
                     <div className="flex items-center w-full">
-                        <h1 className="heading text-nowrap text-2xl md:text-3xl lg:text-4xl ml-1">
+                        <h1 className="heading text-nowrap text-3xl md:text-3xl lg:text-4xl ml-1">
                             {t("contactSection.title")}
                         </h1>
                         <span className="inline w-full grow h-[0.05rem] bg-gradient-to-r from-stone-400 from-20% to-stone-200/0 ml-4"></span>
                     </div>
-                    <p className="text-secondary text-lg font-light leading-relaxed">
+                    <p className="text-stone-400 text-lg font-light leading-relaxed">
                         {t("contactSection.subtitle")}
                     </p>
                     
                     <div className="flex flex-col space-y-4 pt-4">
-                        <div className="flex items-center gap-4 text-secondary group">
+                        <div className="flex items-center gap-4 text-stone-300 group">
                             <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-additional/30 transition-all duration-300">
                                 <Icon icon="solar:letter-broken" className="group-hover:text-additional transition-colors" width="24" />
                             </div>
                             <a href="mailto:zakiram4dhan@gmail.com" className="font-Archivo hover:text-white transition-colors">zakiram4dhan@gmail.com</a>
                         </div>
-                        <div className="flex items-center gap-4 text-secondary group">
+                        <div className="flex items-center gap-4 text-stone-300 group">
                             <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-additional/30 transition-all duration-300">
                                 <Icon icon="basil:instagram-outline" className="group-hover:text-additional transition-colors" width="24" />
                             </div>
                             <a href="https://www.instagram.com/zqramadhan_" target="_blank" rel="noreferrer" className="font-Archivo hover:text-white transition-colors">@zqramadhan_</a>
                         </div>
-                        <div className="flex items-center gap-4 text-secondary group">
+                        <div className="flex items-center gap-4 text-stone-300 group">
                             <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-additional/30 transition-all duration-300">
                                 <Icon icon="mdi:github" className="group-hover:text-additional transition-colors" width="24" />
                             </div>
                             <a href="https://github.com/zaki-ramadhan" target="_blank" rel="noreferrer" className="font-Archivo hover:text-white transition-colors">zaki-ramadhan</a>
                         </div>
-                        <div className="flex items-center gap-4 text-secondary group">
+                        <div className="flex items-center gap-4 text-stone-300 group">
                             <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-additional/30 transition-all duration-300">
                                 <Icon icon="la:linkedin-in" className="group-hover:text-additional transition-colors" width="24" />
                             </div>
