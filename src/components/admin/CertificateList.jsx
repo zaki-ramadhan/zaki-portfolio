@@ -1,5 +1,16 @@
 /* eslint-disable react/prop-types */
+import { useState, useMemo } from "react";
 import { Icon } from "@iconify-icon/react";
+import ListControls from "./ui/ListControls";
+
+const SORT_OPTIONS = [
+    { value: "date-desc",     label: "Newest First" },
+    { value: "date-asc",      label: "Oldest First" },
+    { value: "name-asc",      label: "Name A→Z" },
+    { value: "name-desc",     label: "Name Z→A" },
+    { value: "category-asc",  label: "Category A→Z" },
+    { value: "category-desc", label: "Category Z→A" },
+];
 
 const CertificateList = ({ 
     certificates, 
@@ -14,25 +25,74 @@ const CertificateList = ({
     itemsPerPage,
     onItemsPerPageChange
 }) => {
+    const [search, setSearch] = useState("");
+    const [sort, setSort]     = useState("date-desc");
+
+    const handleSearch = (val) => { setSearch(val); onPageChange(1); };
+    const handleSort   = (val) => { setSort(val);   onPageChange(1); };
+
+    const processed = useMemo(() => {
+        const q = search.trim().toLowerCase();
+        let result = q
+            ? certificates.filter(c =>
+                c.title?.toLowerCase().includes(q)    ||
+                c.issuer?.toLowerCase().includes(q)   ||
+                c.category?.toLowerCase().includes(q) ||
+                (c.skills || []).some(s => s.toLowerCase().includes(q))
+              )
+            : [...certificates];
+
+        result.sort((a, b) => {
+            switch (sort) {
+                case "name-asc":      return (a.title || "").localeCompare(b.title || "");
+                case "name-desc":     return (b.title || "").localeCompare(a.title || "");
+                case "category-asc":  return (a.category || "").localeCompare(b.category || "");
+                case "category-desc": return (b.category || "").localeCompare(a.category || "");
+                case "date-asc":      return (a.date || 0) - (b.date || 0);
+                case "date-desc":
+                default:              return (b.date || 0) - (a.date || 0);
+            }
+        });
+        return result;
+    }, [certificates, search, sort]);
+
+    const start     = (currentPage - 1) * itemsPerPage;
+    const paginated = processed.slice(start, start + itemsPerPage);
+    const pageCount = Math.ceil(processed.length / itemsPerPage);
+
     return (
         <div className="lg:col-span-2 w-full min-w-0 overflow-hidden space-y-6">
-            <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-2 px-2">
-                <h2 className="text-xl font-bold flex items-center gap-2 text-white">
-                    Certificates <span className="text-stone-500 text-lg font-bold">({totalData})</span>
-                </h2>
-                
-                <div className="flex items-center gap-3 bg-stone-900/50 p-2 rounded-xl border border-white/5">
-                    <span className="text-sm font-black text-stone-500 uppercase ml-2 tracking-wider">Show</span>
-                    {[6, 12, 18, 24].map(num => (
-                        <button
-                            key={num}
-                            onClick={() => onItemsPerPageChange(num)}
-                            className={`px-3 py-1 rounded-lg text-sm font-black transition-all ${itemsPerPage === num ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'text-stone-500 hover:text-stone-300'}`}
-                        >
-                            {num}
-                        </button>
-                    ))}
+            <div className="flex flex-col gap-3 mb-2 px-2">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                    <h2 className="text-xl font-bold flex items-center gap-2 text-white">
+                        Certificates{" "}
+                        <span className="text-stone-500 text-lg font-bold">
+                            ({search ? `${processed.length}/${totalData}` : totalData})
+                        </span>
+                    </h2>
+                    
+                    <div className="flex items-center gap-3 bg-stone-900/50 p-2 rounded-xl border border-white/5">
+                        <span className="text-sm font-black text-stone-500 uppercase ml-2 tracking-wider">Show</span>
+                        {[6, 12, 18, 24].map(num => (
+                            <button
+                                key={num}
+                                onClick={() => onItemsPerPageChange(num)}
+                                className={`px-3 py-1 rounded-lg text-sm font-black transition-all ${itemsPerPage === num ? 'bg-emerald-500 text-white shadow-lg shadow-emerald-500/20' : 'text-stone-500 hover:text-stone-300'}`}
+                            >
+                                {num}
+                            </button>
+                        ))}
+                    </div>
                 </div>
+
+                <ListControls
+                    search={search}
+                    onSearch={handleSearch}
+                    sort={sort}
+                    onSort={handleSort}
+                    sortOptions={SORT_OPTIONS}
+                    placeholder="Search by title, issuer, category, skill…"
+                />
             </div>
 
             {fetching ? (
@@ -40,19 +100,19 @@ const CertificateList = ({
                     <div className="w-12 h-12 border-4 border-additional/20 border-t-additional rounded-full animate-spin"></div>
                     <p className="text-sm font-bold text-stone-500 animate-pulse">Fetching credentials...</p>
                 </div>
-            ) : certificates.length === 0 ? (
+            ) : paginated.length === 0 ? (
                 <div className="py-24 flex flex-col items-center justify-center text-stone-600 gap-4 bg-stone-900/10 rounded-[40px] border border-dashed border-white/5">
                     <div className="w-20 h-20 rounded-full bg-stone-800/30 flex items-center justify-center border border-dashed border-white/5">
-                        <Icon icon="solar:folder-error-bold" width="40" />
+                        <Icon icon={search ? "solar:magnifer-broken" : "solar:folder-error-bold"} width="40" />
                     </div>
                     <div className="text-center">
-                        <p className="text-lg font-bold text-stone-400">No Certificates Found</p>
-                        <p className="text-sm">Start adding your achievements to show them off.</p>
+                        <p className="text-lg font-bold text-stone-400">{search ? "No Results" : "No Certificates Found"}</p>
+                        <p className="text-sm">{search ? `No certificate matches "${search}"` : "Start adding your achievements to show them off."}</p>
                     </div>
                 </div>
             ) : (
                 <div className="grid sm:grid-cols-2 gap-4">
-                    {certificates.map((cert) => (
+                    {paginated.map((cert) => (
                         <div 
                             key={cert.id} 
                             className={`group relative p-4 rounded-[28px] border transition-all duration-500 flex gap-4 items-center ${
@@ -66,9 +126,9 @@ const CertificateList = ({
                             onKeyPress={(e)=>{if(e.key==='Enter') onEdit(cert);}}
                             style={{cursor:'pointer'}}
                         >
-                            {/* Branding Indicator Bar (Pill Shape) */}
+                            {/* Branding Indicator Bar */}
                             <div 
-                                className="absolute left-0 top-1/4 bottom-1/4 w-1 rounded-r-full opacity-40 group-hover:opacity-100 transition-all duration-500 shadow-[0_0_15px_rgba(255,255,255,0.1)]" 
+                                className="absolute left-0 top-1/4 bottom-1/4 w-1 rounded-r-full opacity-40 group-hover:opacity-100 transition-all duration-500" 
                                 style={{ backgroundColor: cert.color || '#444', boxShadow: `0 0 10px ${cert.color}44` }} 
                             />
 
@@ -139,10 +199,10 @@ const CertificateList = ({
             )}
 
             {/* Pagination */}
-            {totalPages > 1 && (
+            {pageCount > 1 && (
                 <div className="flex flex-col sm:flex-row items-center justify-between pt-6 border-t border-white/5 gap-4">
                     <p className="text-base text-stone-500 font-extrabold tracking-wide">
-                        Page <span className="text-emerald-400 mx-1">{currentPage}</span> / <span className="text-white mx-1">{totalPages}</span>
+                        Page <span className="text-emerald-400 mx-1">{currentPage}</span> / <span className="text-white mx-1">{pageCount}</span>
                     </p>
                     
                     <div className="flex items-center gap-2">
@@ -156,11 +216,11 @@ const CertificateList = ({
                         
                         <div className="flex items-center gap-1 px-4 bg-stone-950/50 rounded-xl border border-white/5 h-10">
                             <span className="text-white font-black text-sm">{currentPage}</span>
-                            <span className="text-stone-600 font-bold text-xs">/ {totalPages}</span>
+                            <span className="text-stone-600 font-bold text-xs">/ {pageCount}</span>
                         </div>
 
                         <button 
-                            disabled={currentPage === totalPages}
+                            disabled={currentPage === pageCount}
                             onClick={() => onPageChange(currentPage + 1)}
                             className="w-10 h-10 rounded-xl bg-stone-900 border border-white/5 flex items-center justify-center text-stone-400 hover:text-white hover:border-white/10 disabled:opacity-30 disabled:cursor-not-allowed transition-all"
                         >

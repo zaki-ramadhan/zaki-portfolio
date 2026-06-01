@@ -1,5 +1,15 @@
 import { useState, useMemo } from "react";
 import { Icon } from "@iconify-icon/react";
+import ListControls from "./ui/ListControls";
+
+const SORT_OPTIONS = [
+    { value: "date-desc",     label: "Newest First" },
+    { value: "date-asc",      label: "Oldest First" },
+    { value: "name-asc",      label: "Name A→Z" },
+    { value: "name-desc",     label: "Name Z→A" },
+    { value: "category-asc",  label: "Category A→Z" },
+    { value: "category-desc", label: "Category Z→A" },
+];
 
 const TechStackList = ({
     techStacks = [],
@@ -8,19 +18,17 @@ const TechStackList = ({
     onCleanDuplicates,
     editingId = null
 }) => {
+    const [search, setSearch] = useState("");
+    const [sort, setSort]     = useState("date-desc");
     const [currentPage, setCurrentPage] = useState(1);
     const itemsPerPage = 8;
 
     const getTransparentBg = (color) => {
         if (!color) return "rgba(196, 177, 172, 0.12)";
-        if (color.startsWith("#")) return `${color}1A`; // 10% opacity in hex
-        if (color.startsWith("rgba")) {
-            return color.replace(/[\d.]+\)$/g, '0.12)');
-        }
+        if (color.startsWith("#")) return `${color}1A`;
+        if (color.startsWith("rgba")) return color.replace(/[\d.]+\)$/g, '0.12)');
         return color;
     };
-
-    const totalPages = Math.ceil(techStacks.length / itemsPerPage);
 
     const hasDuplicates = useMemo(() => {
         const seen = new Set();
@@ -32,34 +40,78 @@ const TechStackList = ({
         return false;
     }, [techStacks]);
 
+    const processed = useMemo(() => {
+        const q = search.trim().toLowerCase();
+        let result = q
+            ? techStacks.filter(t =>
+                t.name?.toLowerCase().includes(q)     ||
+                t.category?.toLowerCase().includes(q) ||
+                (Array.isArray(t.searchKeys)
+                    ? t.searchKeys.some(k => k.toLowerCase().includes(q))
+                    : t.searchKeys?.toLowerCase().includes(q))
+              )
+            : [...techStacks];
+
+        result.sort((a, b) => {
+            switch (sort) {
+                case "name-asc":      return (a.name || "").localeCompare(b.name || "");
+                case "name-desc":     return (b.name || "").localeCompare(a.name || "");
+                case "category-asc":  return (a.category || "").localeCompare(b.category || "");
+                case "category-desc": return (b.category || "").localeCompare(a.category || "");
+                case "date-asc":      return new Date(a.createdAt || 0) - new Date(b.createdAt || 0);
+                case "date-desc":
+                default:              return new Date(b.createdAt || 0) - new Date(a.createdAt || 0);
+            }
+        });
+        return result;
+    }, [techStacks, search, sort]);
+
+    const handleSearch = (val) => { setSearch(val); setCurrentPage(1); };
+    const handleSort   = (val) => { setSort(val);   setCurrentPage(1); };
+
+    const totalPages   = Math.ceil(processed.length / itemsPerPage);
     const paginatedItems = useMemo(() => {
         const start = (currentPage - 1) * itemsPerPage;
-        return techStacks.slice(start, start + itemsPerPage);
-    }, [techStacks, currentPage]);
+        return processed.slice(start, start + itemsPerPage);
+    }, [processed, currentPage]);
 
     return (
         <div className="lg:col-span-2 w-full min-w-0 overflow-hidden flex flex-col gap-6 font-Archivo animate-in fade-in duration-500">
             <div className="bg-stone-900/50 backdrop-blur-xl border border-white/10 rounded-3xl p-6 flex flex-col h-full">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 mb-6">
-                    <div>
-                        <h2 className="text-xl font-bold text-stone-200">
-                            Tech Stacks Catalog ({techStacks.length})
-                        </h2>
-                        <p className="text-stone-500 text-xs mt-1">
-                            List of active technologies displayed on the portfolio.
-                        </p>
+                <div className="flex flex-col gap-4 mb-6">
+                    <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                        <div>
+                            <h2 className="text-xl font-bold text-stone-200">
+                                Tech Stacks Catalog{" "}
+                                <span className="text-stone-500 font-bold">
+                                    ({search ? `${processed.length}/${techStacks.length}` : techStacks.length})
+                                </span>
+                            </h2>
+                            <p className="text-stone-500 text-xs mt-1">
+                                List of active technologies displayed on the portfolio.
+                            </p>
+                        </div>
+                        {hasDuplicates && onCleanDuplicates && (
+                            <button
+                                type="button"
+                                onClick={onCleanDuplicates}
+                                className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 transition-all cursor-pointer active:scale-95 self-start sm:self-auto"
+                            >
+                                <Icon icon="solar:magic-stick-3-bold" width="14" />
+                                Clean Duplicates
+                            </button>
+                        )}
                     </div>
-                    {hasDuplicates && onCleanDuplicates && (
-                        <button
-                            type="button"
-                            onClick={onCleanDuplicates}
-                            className="flex items-center gap-2 px-4 py-2 rounded-xl text-xs font-bold bg-amber-500/10 hover:bg-amber-500/20 text-amber-400 border border-amber-500/20 transition-all cursor-pointer active:scale-95 self-start sm:self-auto"
-                        >
-                            <Icon icon="solar:magic-stick-3-bold" width="14" />
-                            Clean Duplicates
-                        </button>
-                    )}
+
+                    <ListControls
+                        search={search}
+                        onSearch={handleSearch}
+                        sort={sort}
+                        onSort={handleSort}
+                        sortOptions={SORT_OPTIONS}
+                        placeholder="Search by name, category, key…"
+                    />
                 </div>
 
                 {/* Table list */}
@@ -132,8 +184,10 @@ const TechStackList = ({
                         </table>
                     ) : (
                         <div className="flex flex-col items-center justify-center py-20 text-stone-500 opacity-40">
-                            <Icon icon="solar:code-circle-broken" width="48" />
-                            <p className="mt-3">No technologies defined in catalog.</p>
+                            <Icon icon={search ? "solar:magnifer-broken" : "solar:code-circle-broken"} width="48" />
+                            <p className="mt-3">
+                                {search ? `No tech stack matches "${search}"` : "No technologies defined in catalog."}
+                            </p>
                         </div>
                     )}
                 </div>

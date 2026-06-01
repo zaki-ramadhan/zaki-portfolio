@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useCallback } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { useAuth } from "../utils/useAuth";
 import { useNavigate } from "react-router-dom";
 import { Icon } from "@iconify-icon/react";
@@ -163,15 +163,8 @@ const Admin = () => {
         }
     };
 
-    const paginatedProjects = useMemo(() => {
-        const start = (currentPage - 1) * itemsPerPage;
-        return proj.projects.slice(start, start + itemsPerPage);
-    }, [proj.projects, currentPage, itemsPerPage]);
-
-    const paginatedCertificates = useMemo(() => {
-        const start = (certCurrentPage - 1) * certItemsPerPage;
-        return cert.certificates.slice(start, start + certItemsPerPage);
-    }, [cert.certificates, certCurrentPage, certItemsPerPage]);
+    // Pagination slicing is now handled inside ProjectList / CertificateList
+    // (they also own search + sort state internally).
 
     if (loading) return (
         <div className="min-h-screen bg-stone-950 flex flex-col items-center justify-center text-white gap-4 font-Archivo">
@@ -244,7 +237,7 @@ const Admin = () => {
                             setTechColor={proj.setTechColor}
                         />
                         <ProjectList 
-                            projects={paginatedProjects}
+                            projects={proj.projects}
                             totalData={proj.projects.length}
                             currentPage={currentPage}
                             totalPages={Math.ceil(proj.projects.length / itemsPerPage)}
@@ -275,7 +268,7 @@ const Admin = () => {
                             setTechColor={cert.setTechColor}
                         />
                         <CertificateList 
-                            certificates={paginatedCertificates}
+                            certificates={cert.certificates}
                             fetching={cert.fetching}
                             totalData={cert.certificates.length}
                             currentPage={certCurrentPage}
