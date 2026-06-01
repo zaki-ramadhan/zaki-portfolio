@@ -263,7 +263,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                                                         <Icon icon="solar:history-linear" width="16" className="opacity-40" />
                                                         <span className="font-semibold">{skill}</span>
                                                     </div>
-                                                    {formData.skills.includes(skill) && (
+                                                    {(formData.skills || []).includes(skill) && (
                                                         <Icon icon="solar:check-read-linear" width="18" className="text-emerald-500" />
                                                     )}
                                                 </button>
