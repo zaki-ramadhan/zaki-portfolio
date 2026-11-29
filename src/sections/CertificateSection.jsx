@@ -1,15 +1,18 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify-icon/react";
 import { fetchCertificates, getCachedCertificates } from "../utils/portfolioService";
 import CertificateCard from "../components/CertificateCard";
 import ShowMoreButton from "../components/ShowMoreButton";
 import AnimatedContent from "../components/animations/AnimatedContent";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 export default function CertificateSection() {
     const { t } = useTranslation();
+    const isMobile = useIsMobile();
     const [selected, setSelected] = useState("All");
     const [certificates, setCertificates] = useState(() => getCachedCertificates());
+    const scrollRef = useRef(null);
 
     useEffect(() => {
         let cancelled = false;
@@ -36,6 +39,12 @@ export default function CertificateSection() {
     const [visibleCount, setVisibleCount] = useState(6);
 
     const filtered = certificates.filter(c => selected === "All" || c.category === selected);
+
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollLeft = 0;
+        }
+    }, [selected]);
 
     const displayCertificates = filtered.slice(0, visibleCount);
     const hasMore = filtered.length > visibleCount;
@@ -79,13 +88,22 @@ export default function CertificateSection() {
             </div>
 
             {/* Grid */}
-            <div className="grid sm:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-4">
-                {displayCertificates.map((cert, i) => (
-                    <CertificateCard key={cert.id || i} cert={cert} index={i} />
+            <div
+                ref={scrollRef}
+                className={`grid ${
+                    filtered.length > 2
+                        ? "grid-flow-col grid-rows-2 auto-cols-[84%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+                        : "grid-cols-1"
+                } gap-4 md:grid-flow-row md:grid-rows-none md:grid-cols-2 xl:grid-cols-3 md:overflow-visible md:pb-0`}
+            >
+                {(isMobile ? filtered : displayCertificates).map((cert, i) => (
+                    <div key={cert.id || i} className="snap-start min-w-0 flex">
+                        <CertificateCard cert={cert} index={i} />
+                    </div>
                 ))}
             </div>
 
-            {hasMore && (
+            {!isMobile && hasMore && (
                 <ShowMoreButton
                     className="mt-12 mb-4"
                     label={t("certificateSection.showMore") || "Show More"}

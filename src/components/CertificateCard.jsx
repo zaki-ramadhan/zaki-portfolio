@@ -49,7 +49,7 @@ const CertificateCard = ({ cert, index }) => {
                 <div className="flex flex-col gap-3 flex-1 p-4 relative z-10">
                     <div className="flex flex-col gap-1.5">
                         {cert.credentialId && (
-                            <p className="text-xs font-mono text-stone-400 truncate">ID: {cert.credentialId}</p>
+                            <p className="text-sm font-mono text-stone-400 truncate">ID: {cert.credentialId}</p>
                         )}
                         <h3 className="font-medium text-white text-[17px] leading-snug line-clamp-2">{cert.title}</h3>
                         <p className="text-stone-400 text-[15px] font-medium truncate">
@@ -62,14 +62,14 @@ const CertificateCard = ({ cert, index }) => {
                             {visibleSkills.map((skill) => (
                                 <span
                                     key={skill}
-                                    className="text-xs px-2 py-0.5 rounded-lg bg-white/5 text-stone-300 font-medium border border-white/5"
+                                    className="text-sm px-2 py-0.5 rounded-lg bg-white/5 text-stone-300 font-medium border border-white/5 whitespace-nowrap"
                                 >
                                     {skill}
                                 </span>
                             ))}
                             {extraSkillsCount > 0 && (
                                 <span
-                                    className="text-xs px-2 py-0.5 rounded-lg bg-white/5 text-stone-400 font-medium border border-white/5"
+                                    className="text-sm px-2 py-0.5 rounded-lg bg-white/5 text-stone-400 font-medium border border-white/5"
                                 >
                                     +{extraSkillsCount}
                                 </span>
@@ -87,7 +87,7 @@ const CertificateCard = ({ cert, index }) => {
                                 target="_blank"
                                 rel="noopener noreferrer"
                                 aria-label="Verify this credential on the issuer's platform"
-                                className="flex items-center gap-1.5 text-xs font-medium text-additional hover:opacity-80 transition-opacity"
+                                className="flex items-center gap-1.5 text-sm font-medium text-additional hover:opacity-80 transition-opacity"
                             >
                                 <Icon icon="solar:verified-check-bold" width="15" />
                                 <span className="text-sm">{t("certificateSection.verify")}</span>
@@ -103,7 +103,7 @@ const CertificateCard = ({ cert, index }) => {
                     onClick={() => navigate(`/certificate/${cert.id}`)}
                     className="relative overflow-hidden group/btn w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-stone-900/75 hover:bg-stone-800/90 text-white text-sm font-medium transition-colors duration-300 border border-white/10 active:scale-[0.99] cursor-pointer shrink-0"
                 >
-                    <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12" />
+                    <span className="pointer-events-none absolute inset-0 animate-shiny-sweep md:animate-none md:-translate-x-full md:group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12" />
                     <Icon icon={isImage ? "solar:gallery-bold" : "solar:file-text-bold"} width="20" className="relative z-10" />
                     <span className="text-sm font-medium relative z-10">
                         {isImage ? t("certificateSection.viewImage") : t("certificateSection.viewPdf")}

@@ -80,7 +80,7 @@ const AboutSection = () => {
                             <BorderHighlight groupClass="group-hover/about:opacity-100" size={240} />
                             <DotGridReveal groupClass="group-hover/about:opacity-100" />
                             <div className="relative z-10 p-6 pb-5 space-y-2">
-                                <span className="text-xs font-medium text-additional">
+                                <span className="text-sm font-medium text-additional">
                                     {t("aboutSection.bioLabel")}
                                 </span>
                                 <p className="text-sm sm:text-base text-stone-300 leading-relaxed font-light">
@@ -104,11 +104,11 @@ const AboutSection = () => {
                                         <h3 className="font-Archivo text-sm font-medium text-white truncate">
                                             {t("aboutSection.education.major")}
                                         </h3>
-                                        <p className="text-xs text-stone-300 truncate">
+                                        <p className="text-sm text-stone-300 truncate">
                                             {t("aboutSection.education.school")} | {t("aboutSection.education.year")}
                                         </p>
                                     </div>
-                                    <span className="text-xs font-medium text-additional shrink-0">
+                                    <span className="text-sm font-medium text-additional shrink-0">
                                         {t("aboutSection.education.gpa")}
                                     </span>
                                 </div>
@@ -117,16 +117,22 @@ const AboutSection = () => {
                     </FadeContent>
 
                     {/* Right: Editorial Stacked Experience Cards */}
-                    <div className="lg:col-span-7 flex flex-col gap-3.5">
+                    <div
+                        className={`lg:col-span-7 grid ${
+                            items.length > 1
+                                ? "grid-flow-col grid-rows-1 auto-cols-[86%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+                                : "grid-cols-1"
+                        } gap-3.5 md:flex md:flex-col md:overflow-visible md:pb-0`}
+                    >
                         {items.map((item, index) => {
                             const isEven = index % 2 === 0;
                             const baseDelay = index * 0.1;
 
                             return (
-                                <AnimatedContent key={item.id} delay={baseDelay} distance={22}>
+                                <AnimatedContent key={item.id} delay={baseDelay} distance={22} className="snap-start h-full md:h-auto min-w-0">
                                     <div
                                         onMouseMove={handleSpotlightMove}
-                                        className={`group/exp relative overflow-hidden min-h-44 sm:min-h-48 p-5 sm:p-6 rounded-3xl border transition-colors duration-300 flex flex-col justify-between gap-6 ${
+                                        className={`group/exp relative overflow-hidden h-full md:h-auto min-h-44 sm:min-h-48 p-5 sm:p-6 rounded-3xl border transition-colors duration-300 flex flex-col justify-between gap-6 ${
                                             isEven
                                                 ? "bg-additional/[0.07] border-additional/25 hover:border-additional/40 hover:bg-additional/[0.11]"
                                                 : "bg-stone-900/45 border-white/10 hover:border-white/20 hover:bg-stone-900/65"
@@ -160,20 +166,20 @@ const AboutSection = () => {
                                                     }}
                                                 />
                                                 {item.org ? (
-                                                    <p className="text-xs sm:text-sm text-additional/90 font-normal">
+                                                    <p className="text-sm text-additional/90 font-normal">
                                                         {item.org}
                                                     </p>
                                                 ) : (
                                                     <span />
                                                 )}
                                                 <div className="space-y-2">
-                                                    <span className="block text-xs sm:text-sm text-stone-400 font-light">
+                                                    <span className="block text-sm text-stone-400 font-light">
                                                         {item.period}
                                                     </span>
                                                     {item.certificateId && validCertIds.has(item.certificateId) && (
                                                         <Link
                                                             to={`/certificate/${item.certificateId}`}
-                                                            className="inline-flex items-center gap-1.5 text-xs text-additional hover:text-white transition-colors group/cert"
+                                                            className="inline-flex items-center gap-1.5 text-sm text-additional hover:text-white transition-colors group/cert"
                                                         >
                                                             <Icon icon="solar:diploma-verified-bold" width="14" />
                                                             <span>{t("aboutSection.viewCertificate")}</span>
@@ -191,7 +197,7 @@ const AboutSection = () => {
                                                         delay={baseDelay + 0.16 + i * 0.07}
                                                         duration={0.4}
                                                     >
-                                                        <li className="relative text-xs sm:text-sm text-stone-300 leading-relaxed font-light">
+                                                        <li className="relative text-sm text-stone-300 leading-relaxed font-light">
                                                             <span
                                                                 aria-hidden="true"
                                                                 className="absolute -left-[20.5px] top-1.5 w-2 h-2 rounded-full border border-additional/80 bg-stone-950"

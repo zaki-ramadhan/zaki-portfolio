@@ -34,13 +34,13 @@ const RollingRole = ({ className = "text-secondary text-base" }) => {
 	const roleIndex = roleList.length > 1 ? currentTick % roleList.length : 0;
 
 	return (
-		<div className="h-6 overflow-hidden">
+		<div className="h-6 overflow-hidden w-full min-w-0">
 			<div
-				className="flex flex-col transition-transform duration-500 ease-in-out"
+				className="flex flex-col transition-transform duration-500 ease-in-out min-w-0"
 				style={{ transform: `translateY(-${roleIndex * 24}px)` }}
 			>
 				{roleList.map((role, idx) => (
-					<span key={idx} className={`${className} leading-6 h-6 whitespace-nowrap block`}>
+					<span key={idx} className={`${className} leading-6 h-6 whitespace-nowrap truncate block`}>
 						{role}
 					</span>
 				))}

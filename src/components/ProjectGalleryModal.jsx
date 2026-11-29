@@ -90,19 +90,19 @@ const ProjectGalleryModal = ({ project, onClose }) => {
                 }`}
             >
                 {/* Header */}
-                <div className="sticky top-0 z-20 flex items-center justify-between px-5 sm:px-6 py-4 bg-stone-950/90 backdrop-blur-xl border-b border-white/10">
-                    <div className="flex items-center gap-3 min-w-0">
-                        <h3 className="text-lg sm:text-xl font-medium text-white truncate">{projectTitle}</h3>
+                <div className="sticky top-0 z-20 flex items-start sm:items-center justify-between gap-3 px-5 sm:px-6 py-4 bg-stone-950/90 backdrop-blur-xl border-b border-white/10">
+                    <div className="flex flex-wrap items-center gap-2 min-w-0 flex-1">
+                        <h3 className="text-lg sm:text-xl font-medium text-white break-words">{projectTitle}</h3>
                         {getProjectCategories(renderedProject).map((cat) => (
                             <span
                                 key={cat}
-                                className="px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 text-xs text-stone-300 shrink-0"
+                                className="px-2.5 py-0.5 rounded-lg bg-white/5 border border-white/10 text-sm text-stone-300 shrink-0 whitespace-nowrap"
                             >
                                 {cat}
                             </span>
                         ))}
                         {images.length > 1 && (
-                            <span className="text-xs text-stone-500 font-medium hidden sm:inline">
+                            <span className="text-sm text-stone-500 font-medium whitespace-nowrap">
                                 {images.length} photos
                             </span>
                         )}
@@ -119,13 +119,17 @@ const ProjectGalleryModal = ({ project, onClose }) => {
 
                 {/* Responsive Gallery Grid */}
                 <div className="p-4 sm:p-6 space-y-5">
-                    <div className={`grid gap-3 ${gridColsClass}`}>
+                    <div
+                        className={`grid gap-3 grid-flow-col ${
+                            images.length >= 3 ? "grid-rows-3" : images.length === 2 ? "grid-rows-2" : "grid-rows-1"
+                        } auto-cols-[82%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 sm:grid-flow-row sm:grid-rows-none sm:overflow-visible sm:pb-0 ${gridColsClass}`}
+                    >
                         {images.map((src, idx) => {
                             const isItemPortrait = Boolean(portraitMap[idx]);
                             return (
                                 <div
                                     key={idx}
-                                    className={`relative w-full bg-stone-900/50 border border-white/10 rounded-2xl overflow-hidden ${
+                                    className={`snap-start relative w-full bg-stone-900/50 border border-white/10 rounded-2xl overflow-hidden ${
                                         isItemPortrait ? "h-64 sm:h-72 p-2" : "aspect-video"
                                     }`}
                                 >
@@ -190,7 +194,7 @@ const ProjectGalleryModal = ({ project, onClose }) => {
                                         rel="noopener noreferrer"
                                         className="relative overflow-hidden group/btn px-4 py-2.5 rounded-xl bg-additional text-stone-950 text-sm font-medium flex items-center gap-2 hover:opacity-95 transition-opacity"
                                     >
-                                        <span className="pointer-events-none absolute inset-0 -translate-x-full group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-12" />
+                                        <span className="pointer-events-none absolute inset-0 animate-shiny-sweep md:animate-none md:-translate-x-full md:group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/35 to-transparent -skew-x-12" />
                                         <span className="relative z-10">Live Preview</span>
                                         <Icon icon="solar:arrow-right-up-linear" width="16" className="relative z-10" />
                                     </a>

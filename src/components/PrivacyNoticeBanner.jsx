@@ -122,7 +122,7 @@ const PrivacyNoticeBanner = () => {
                                         animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                                         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                                         transition={{ duration: 0.4, delay: 0.06, ease: EASE_OUT }}
-                                        className="text-lg sm:text-2xl font-medium text-white leading-snug tracking-tight"
+                                        className="text-xl sm:text-2xl font-medium text-white leading-snug tracking-tight"
                                     >
                                         {currentSlide.title}
                                     </motion.h2>
@@ -131,7 +131,7 @@ const PrivacyNoticeBanner = () => {
                                         animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                                         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                                         transition={{ duration: 0.4, delay: 0.15, ease: EASE_OUT }}
-                                        className="text-xs text-stone-400 leading-relaxed"
+                                        className="text-sm text-stone-400 leading-relaxed"
                                     >
                                         {currentSlide.desc}
                                     </motion.p>
@@ -186,7 +186,7 @@ const PrivacyNoticeBanner = () => {
                                                 animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                                                 exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                                                 transition={{ duration: 0.32, delay: 0.04 + idx * 0.07, ease: EASE_OUT }}
-                                                className="text-xs text-stone-200 leading-snug font-medium"
+                                                className="text-sm text-stone-200 leading-snug font-medium"
                                             >
                                                 {pillText}
                                             </motion.p>

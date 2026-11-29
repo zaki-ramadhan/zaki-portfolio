@@ -21,9 +21,9 @@ export default function ContactSection() {
 
     return (
         <section id="contact" className="container mx-auto pt-4 pb-16 px-4">
-            <div className="flex flex-col lg:flex-row gap-12">
-                {/* Left Side: Text & Info */}
-                <AnimatedContent direction="horizontal" reverse distance={24} className="lg:basis-1/3 flex flex-col space-y-6">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-6 items-start">
+                {/* Heading & Subtitle */}
+                <AnimatedContent direction="horizontal" reverse distance={24} className="lg:col-span-4 flex flex-col space-y-4">
                     <div className="flex items-center w-full">
                         <h1 className="heading text-nowrap text-3xl md:text-3xl lg:text-4xl ml-1">
                             {t("contactSection.title")}
@@ -33,36 +33,10 @@ export default function ContactSection() {
                     <p className="text-stone-400 text-lg font-light leading-relaxed">
                         {t("contactSection.subtitle")}
                     </p>
-                    
-                    <div className="flex flex-col space-y-4 pt-4">
-                        {socialMediaData.map((item, idx) => (
-                            <AnimatedContent
-                                key={item.href}
-                                direction="horizontal"
-                                reverse
-                                distance={16}
-                                delay={0.12 + idx * 0.1}
-                            >
-                                <div className="flex items-center gap-4 text-secondary group">
-                                    <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-additional/30 transition-all duration-300 shrink-0">
-                                        <Icon icon={item.contactIcon || item.icon} className="group-hover:text-additional transition-colors" width="24" />
-                                    </div>
-                                    <a
-                                        href={item.href}
-                                        target={item.external ? "_blank" : undefined}
-                                        rel={item.external ? "noreferrer" : undefined}
-                                        className="font-Archivo hover:text-white transition-colors truncate"
-                                    >
-                                        {item.handle || item.label}
-                                    </a>
-                                </div>
-                            </AnimatedContent>
-                        ))}
-                    </div>
                 </AnimatedContent>
 
-                {/* Right Side: Form */}
-                <FadeContent delay={0.1} className="lg:basis-2/3">
+                {/* Form (above social links on mobile, right column on desktop) */}
+                <FadeContent delay={0.1} className="lg:col-span-8 lg:row-span-2 lg:col-start-5 lg:row-start-1">
                     <form onSubmit={handleSubmit} onKeyDown={handleEnterNavigation} onMouseMove={handleSpotlightMove} className="bg-stone-900/40 backdrop-blur-xl border border-white/5 rounded-3xl p-8 md:p-10 space-y-6 relative overflow-hidden group">
                         {/* Cursor Spotlight Glow */}
                         <div
@@ -77,7 +51,7 @@ export default function ContactSection() {
                         
                         <div className="grid md:grid-cols-2 gap-6">
                             <div className="space-y-2">
-                                <label className="text-sm font-Archivo text-stone-400 ml-1">
+                                <label className="block text-sm font-Archivo text-stone-400 ml-1">
                                     {t("contactSection.nameLabel")} <span className="text-red-500">*</span>
                                 </label>
                                 <input 
@@ -92,7 +66,7 @@ export default function ContactSection() {
                                     )}
                             </div>
                             <div className="space-y-2">
-                                <label className="text-sm font-Archivo text-stone-400 ml-1">
+                                <label className="block text-sm font-Archivo text-stone-400 ml-1">
                                     {t("contactSection.emailLabel")} <span className="text-red-500">*</span>
                                 </label>
                                 <input 
@@ -109,7 +83,7 @@ export default function ContactSection() {
                         </div>
 
                         <div className="space-y-2">
-                            <label className="text-sm font-Archivo text-stone-400 ml-1">
+                            <label className="block text-sm font-Archivo text-stone-400 ml-1">
                                 {t("contactSection.messageLabel")} <span className="text-red-500">*</span>
                             </label>
                             <AutoResizeTextarea 
@@ -160,6 +134,33 @@ export default function ContactSection() {
                         )}
                     </form>
                 </FadeContent>
+
+                {/* Social Media Links (after form on mobile, below subtitle on desktop) */}
+                <div className="lg:col-span-4 lg:col-start-1 flex flex-col space-y-4 pt-2">
+                    {socialMediaData.map((item, idx) => (
+                        <AnimatedContent
+                            key={item.href}
+                            direction="horizontal"
+                            reverse
+                            distance={16}
+                            delay={0.12 + idx * 0.1}
+                        >
+                            <div className="flex items-center gap-4 text-secondary group">
+                                <div className="w-12 h-12 rounded-xl bg-white/5 flex items-center justify-center border border-white/10 group-hover:border-additional/30 transition-all duration-300 shrink-0">
+                                    <Icon icon={item.contactIcon || item.icon} className="group-hover:text-additional transition-colors" width="24" />
+                                </div>
+                                <a
+                                    href={item.href}
+                                    target={item.external ? "_blank" : undefined}
+                                    rel={item.external ? "noreferrer" : undefined}
+                                    className="font-Archivo hover:text-white transition-colors truncate"
+                                >
+                                    {item.handle || item.label}
+                                </a>
+                            </div>
+                        </AnimatedContent>
+                    ))}
+                </div>
             </div>
         </section>
     );

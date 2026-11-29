@@ -19,7 +19,7 @@ const ProjectCard = ({ is_image, className, projects = [], isLoading = false, on
             {isLoading && (
                 <div className="lg:col-span-2 flex items-center justify-center py-2 gap-2 opacity-50">
                     <div className="w-3 h-3 border-2 border-additional/30 border-t-additional rounded-full animate-spin"></div>
-                    <span className="text-secondary text-xs font-Archivo">Updating...</span>
+                    <span className="text-secondary text-sm font-Archivo">Updating...</span>
                 </div>
             )}
             

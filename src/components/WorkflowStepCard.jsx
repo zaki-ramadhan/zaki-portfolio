@@ -34,7 +34,7 @@ const WorkflowStepCard = ({ item, index, isLast = false }) => {
                             : "bg-stone-950/90 text-stone-300 border-white/10"
                     }`}
                 >
-                    <span className="-rotate-90 whitespace-nowrap text-xs font-medium tracking-wide">
+                    <span className="-rotate-90 whitespace-nowrap text-sm font-medium tracking-wide">
                         {t(item.tagKey)}
                     </span>
                 </div>

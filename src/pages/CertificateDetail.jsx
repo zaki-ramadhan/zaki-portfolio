@@ -18,8 +18,6 @@ const CertificateDetail = () => {
         cert,
         loading,
         numPages,
-        pageNumber,
-        setPageNumber,
         containerWidth,
         useFallback,
         setUseFallback,
@@ -60,25 +58,9 @@ const CertificateDetail = () => {
 
                 <div className="flex items-center gap-3">
                     {!isImage && !useFallback && numPages > 1 && (
-                        <div className="hidden md:flex items-center gap-1 bg-black/40 rounded-xl p-1 border border-white/5">
-                            <button
-                                disabled={pageNumber <= 1}
-                                onClick={() => setPageNumber(p => Math.max(p - 1, 1))}
-                                className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/5 disabled:opacity-20 text-white transition-all"
-                            >
-                                <Icon icon="solar:alt-arrow-left-linear" width="20" />
-                            </button>
-                            <span className="text-xs font-medium px-3 min-w-[70px] text-center text-stone-400">
-                                {pageNumber} / {numPages}
-                            </span>
-                            <button
-                                disabled={pageNumber >= numPages}
-                                onClick={() => setPageNumber(p => Math.min(p + 1, numPages))}
-                                className="w-9 h-9 flex items-center justify-center rounded-lg hover:bg-white/5 disabled:opacity-20 text-white transition-all"
-                            >
-                                <Icon icon="solar:alt-arrow-right-linear" width="20" />
-                            </button>
-                        </div>
+                        <span className="px-3 py-1.5 rounded-xl bg-black/40 border border-white/5 text-sm font-medium text-stone-300 whitespace-nowrap">
+                            {numPages} Pages
+                        </span>
                     )}
                     
                     <a 
@@ -97,29 +79,8 @@ const CertificateDetail = () => {
             <FadeContent immediate className="flex-1 overflow-y-auto bg-stone-950 relative flex flex-col items-center pt-2 md:pt-6">
             <main 
                 ref={containerRef}
-                className="w-full flex-1 flex flex-col items-center"
+                className="w-full flex-1 flex flex-col items-center pt-3"
             >
-                {/* Floating Pagination for Mobile */}
-                {!isImage && !useFallback && numPages > 1 && (
-                    <div className="md:hidden sticky top-2 z-40 bg-stone-900/90 backdrop-blur-xl border border-white/10 rounded-2xl p-1 flex items-center gap-2 shadow-2xl mb-4 mx-auto w-fit">
-                        <button
-                            disabled={pageNumber <= 1}
-                            onClick={() => setPageNumber(p => Math.max(p - 1, 1))}
-                            className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-white disabled:opacity-20"
-                        >
-                            <Icon icon="solar:alt-arrow-left-linear" width="22" />
-                        </button>
-                        <span className="text-sm font-medium px-2">{pageNumber} / {numPages}</span>
-                        <button
-                            disabled={pageNumber >= numPages}
-                            onClick={() => setPageNumber(p => Math.min(p + 1, numPages))}
-                            className="w-10 h-10 flex items-center justify-center rounded-xl bg-white/5 text-white disabled:opacity-20"
-                        >
-                            <Icon icon="solar:alt-arrow-right-linear" width="22" />
-                        </button>
-                    </div>
-                )}
-
                 <div className="w-full max-w-5xl px-4 md:px-10 flex flex-col items-center justify-start pb-40">
                     {isImage ? (
                         <div className="relative group bg-white/[0.02] p-2 md:p-4 rounded-[24px] md:rounded-[32px] border border-white/10 shadow-2xl flex items-center justify-center w-full">
@@ -132,7 +93,7 @@ const CertificateDetail = () => {
                                             href={normalizedFileUrl}
                                             target="_blank"
                                             rel="noopener noreferrer"
-                                            className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white transition-colors"
+                                            className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-sm text-white transition-colors"
                                         >
                                             Open Original File
                                         </a>
@@ -168,13 +129,18 @@ const CertificateDetail = () => {
                                     </div>
                                 }
                             >
-                                <Page 
-                                    pageNumber={pageNumber} 
-                                    width={containerWidth}
-                                    className="max-w-full shadow-2xl"
-                                    renderTextLayer={false}
-                                    renderAnnotationLayer={false}
-                                />
+                                <div className="flex flex-col items-center gap-4 w-full">
+                                    {Array.from({ length: numPages || 0 }, (_, idx) => (
+                                        <Page 
+                                            key={idx + 1}
+                                            pageNumber={idx + 1} 
+                                            width={containerWidth}
+                                            className="max-w-full shadow-2xl"
+                                            renderTextLayer={false}
+                                            renderAnnotationLayer={false}
+                                        />
+                                    ))}
+                                </div>
                             </Document>
                         </div>
                     )}

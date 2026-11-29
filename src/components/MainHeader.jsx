@@ -52,16 +52,16 @@ const MainHeader = ({ children }) => {
 	}, [isMobileMenuOpen]);
 
 	const navLinks = (isMobile = false) => (
-		<ul className={`${isMobile ? 'space-y-2.5' : 'hidden md:flex md:gap-7 lg:gap-12 text-secondary text-lg *:hover:text-white *:active:text-white *:duration-100 lg:text-base'}`}>
+		<ul className={`${isMobile ? 'space-y-2' : 'hidden md:flex md:gap-7 lg:gap-12 text-secondary text-lg *:hover:text-white *:active:text-white *:duration-100 lg:text-base'}`}>
 			{navigationData.map((navItem, index) => (
 				<li key={index}>
 					<a 
 						href={`${import.meta.env.BASE_URL}${navItem.href}`} 
 						onClick={isMobile ? closeMobileMenu : undefined}
-						className={isMobile ? "group flex items-center justify-between py-3.5 px-4 rounded-2xl bg-white/5 hover:bg-white/10 transition-all font-medium text-white/90 hover:text-white" : ""}
+						className={isMobile ? "group flex items-center justify-between py-3 px-2 rounded-xl hover:bg-white/5 transition-all text-2xl font-medium text-white" : ""}
 					>
 						{t(navItem.labelKey)}
-						{isMobile && <Icon icon="solar:arrow-right-up-linear" width="20" className="opacity-40 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
+						{isMobile && <Icon icon="solar:arrow-right-up-linear" width="22" className="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
 					</a>
 				</li>
 			))}
@@ -70,13 +70,13 @@ const MainHeader = ({ children }) => {
 					<Link 
 						to="/0/admin" 
 						onClick={isMobile ? closeMobileMenu : undefined} 
-						className={`text-additional hover:text-white transition-all flex items-center gap-2 ${isMobile ? 'group justify-between py-3.5 px-4 rounded-2xl bg-white/5 hover:bg-white/10 font-medium' : ''}`}
+						className={`transition-all flex items-center gap-2 ${isMobile ? 'group justify-between py-3 px-2 rounded-xl hover:bg-white/5 text-2xl font-medium text-white' : 'text-additional hover:text-white'}`}
 					>
-						<div className="flex items-center gap-2">
-							<Icon icon="solar:shield-user-linear" width={isMobile ? "20" : "18"} />
+						<div className="flex items-center gap-2.5">
+							<Icon icon="solar:shield-user-linear" width={isMobile ? "22" : "18"} className="text-additional" />
 							{t("header.dashboard")}
 						</div>
-						{isMobile && <Icon icon="solar:arrow-right-up-linear" width="20" className="opacity-40 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
+						{isMobile && <Icon icon="solar:arrow-right-up-linear" width="22" className="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
 					</Link>
 				</li>
 			)}
@@ -95,19 +95,20 @@ const MainHeader = ({ children }) => {
 					: "bg-transparent border-transparent"
 				}`}
 			>
-				<div className="container mx-auto px-5 md:px-12 lg:px-14 flex justify-between items-center">
-					<div className="dev-name flex items-center gap-1.5 min-w-0">
+				<div className="container mx-auto px-5 md:px-12 lg:px-14 flex justify-between items-center gap-3">
+					<div className="dev-name hidden md:flex items-center gap-1.5 flex-1 min-w-0">
 						<h1 className="text-lg md:text-xl lg:text-base font-medium text-white shrink-0">
 							Zaki R,
 						</h1>
 						<RollingRole className="text-secondary text-sm sm:text-base" />
 					</div>
-					<nav className="flex items-center gap-4">
+					<nav className="flex items-center justify-between md:justify-end w-full md:w-auto gap-3 sm:gap-4 shrink-0">
 						{navLinks()}
 						{children}
 						<button 
 							onClick={toggleMobileMenu} 
-							className="md:hidden p-2 text-secondary hover:text-white transition-colors"
+							className="md:hidden w-10 h-10 flex items-center justify-center text-secondary hover:text-white transition-colors"
+							aria-label="Open navigation menu"
 						>
 							<Icon icon="hugeicons:menu-01" width="24" />
 						</button>
@@ -115,15 +116,31 @@ const MainHeader = ({ children }) => {
 				</div>
 			</header>
 
-			{/* MOBILE MENU */}
-			<nav className={`fixed inset-0 bg-primary/98 backdrop-blur-2xl z-[100] transition-transform duration-500 ease-in-out ${isMobileMenuOpen ? 'translate-y-0' : '-translate-y-full'}`}>
+			{/* MOBILE DRAWER BACKDROP */}
+			<div
+				onClick={closeMobileMenu}
+				aria-hidden={!isMobileMenuOpen}
+				className={`md:hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[95] transition-opacity duration-300 ${
+					isMobileMenuOpen ? "opacity-100 pointer-events-auto" : "opacity-0 pointer-events-none"
+				}`}
+			/>
+
+			{/* MOBILE SIDE DRAWER */}
+			<nav
+				aria-hidden={!isMobileMenuOpen}
+				className={`md:hidden fixed top-0 right-0 bottom-0 w-[80%] max-w-sm bg-stone-950/95 backdrop-blur-2xl border-l border-white/10 shadow-2xl z-[100] transition-transform duration-300 ease-out ${
+					isMobileMenuOpen ? "translate-x-0" : "translate-x-full"
+				}`}
+			>
 				<div className="flex flex-col h-full p-6">
-					<div className="flex justify-between items-center mb-12">
-						<div className="flex flex-col">
+					<div className="flex justify-between items-center gap-3 mb-10 pb-4 border-b border-white/10">
+						<div className="flex flex-col min-w-0">
 							<h2 className="text-xl font-medium text-white">Zaki R</h2>
 							<RollingRole className="text-sm text-secondary" />
 						</div>
-						<button onClick={closeMobileMenu} className="p-3 bg-white/5 rounded-full text-white hover:bg-white/10 transition-all"><Icon icon="line-md:close" width="24" /></button>
+						<button onClick={closeMobileMenu} aria-label="Close navigation menu" className="w-10 h-10 flex items-center justify-center bg-white/5 rounded-xl text-white hover:bg-white/10 transition-all shrink-0">
+							<Icon icon="line-md:close" width="22" />
+						</button>
 					</div>
 					<div className="flex-1 overflow-y-auto">
 						{navLinks(true)}

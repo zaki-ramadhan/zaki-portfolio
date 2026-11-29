@@ -1,3 +1,4 @@
+import { useRef, useEffect } from "react";
 import { useTranslation } from "react-i18next";
 import { handleSpotlightMove, getSpotlightColor } from "../utils/spotlight";
 import TechLogo from "./TechLogo";
@@ -5,9 +6,12 @@ import ShowMoreButton from "./ShowMoreButton";
 import AnimatedContent from "./animations/AnimatedContent";
 import DotGridReveal from "./ui/DotGridReveal";
 import { useTechStackCatalog } from "../hooks/useTechStackCatalog";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 const TechStackCard = () => {
     const { t } = useTranslation();
+    const isMobile = useIsMobile();
+    const scrollRef = useRef(null);
     const {
         tabs,
         activeTab,
@@ -18,6 +22,12 @@ const TechStackCard = () => {
         isExpanded,
         setIsExpanded,
     } = useTechStackCatalog();
+
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollLeft = 0;
+        }
+    }, [activeTab]);
 
     const getTabLabel = (tab) => {
         if (tab === "All") return t("techStack.tabs.all");
@@ -59,18 +69,29 @@ const TechStackCard = () => {
                 </header>
 
                 {/* Grid display of technology cards */}
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3.5">
-                    {displayedTech.map((tech, idx) => {
-                        const techCount = counts[tech.name] || { projects: 0, certs: 0 };
-                        const hasUsage = techCount.projects > 0 || techCount.certs > 0;
+                {(() => {
+                    const mobileItems = isMobile ? filteredTech : displayedTech;
+                    const useMobileCarousel = filteredTech.length > 3;
+                    const mobileRows = filteredTech.length >= 5 ? "grid-rows-3" : "grid-rows-2";
+                    const mobileGridClass = useMobileCarousel
+                        ? `grid-flow-col ${mobileRows} auto-cols-[78%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2`
+                        : "grid-cols-1";
+                    return (
+                        <div
+                            ref={scrollRef}
+                            className={`grid ${mobileGridClass} gap-3.5 md:grid-flow-row md:grid-rows-none md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:pb-0`}
+                        >
+                            {mobileItems.map((tech, idx) => {
+                                const techCount = counts[tech.name] || { projects: 0, certs: 0 };
+                                const hasUsage = techCount.projects > 0 || techCount.certs > 0;
 
-                        return (
-                            <AnimatedContent
-                                key={tech.name}
-                                delay={(idx % 6) * 0.05}
-                                distance={18}
-                                className="h-full"
-                            >
+                                return (
+                                    <AnimatedContent
+                                        key={tech.name}
+                                        delay={(idx % 6) * 0.05}
+                                        distance={18}
+                                        className="h-full snap-start min-w-0"
+                                    >
                             <div
                                 onMouseMove={handleSpotlightMove}
                                 className="group/item relative flex flex-col p-4 rounded-3xl bg-stone-900/40 border border-white/10 overflow-hidden transition-all duration-300 hover:border-white/20 hover:bg-stone-900/70 h-full"
@@ -119,12 +140,14 @@ const TechStackCard = () => {
                                 </div>
                             </div>
                             </AnimatedContent>
-                        );
-                    })}
-                </div>
+                                );
+                            })}
+                        </div>
+                    );
+                })()}
 
                 {/* Expand / Collapse Button */}
-                {filteredTech.length > 6 && (
+                {!isMobile && filteredTech.length > 6 && (
                     <ShowMoreButton
                         className="mt-2"
                         isExpanded={isExpanded}

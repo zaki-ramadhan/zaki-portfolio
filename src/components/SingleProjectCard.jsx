@@ -197,7 +197,7 @@ export const SingleProjectCard = ({
 											}
 										: undefined
 								}
-								className={`shrink-0 flex items-center gap-1.5 ${customTitleHex ? "" : titleColor} py-1 px-2.5 rounded-xl ${btnColor} text-xs ${customTitleHex ? "border" : `ring-[0.8px] ${titleColor === "text-primary" ? "ring-primary/20" : "ring-secondary/30"}`} select-none font-medium`}
+								className={`shrink-0 flex items-center gap-1.5 ${customTitleHex ? "" : titleColor} py-1 px-2.5 rounded-xl ${btnColor} text-sm ${customTitleHex ? "border" : `ring-[0.8px] ${titleColor === "text-primary" ? "ring-primary/20" : "ring-secondary/30"}`} select-none font-medium`}
 							>
 								<Icon
 									icon="solar:gallery-bold"
@@ -231,7 +231,7 @@ export const SingleProjectCard = ({
 					>
 						<div className="flex items-center gap-3">
 							<div
-								className="w-8 h-8 rounded-xl flex items-center justify-center text-white text-xs font-medium shrink-0"
+								className="w-8 h-8 rounded-xl flex items-center justify-center text-white text-sm font-medium shrink-0"
 								style={{
 									backgroundColor: project
 										.testimonialPreview
@@ -246,7 +246,7 @@ export const SingleProjectCard = ({
 							</div>
 							<div className="flex-1 min-w-0">
 								<div className="flex items-center justify-between gap-2">
-									<p className="text-xs font-medium text-white truncate">
+									<p className="text-sm font-medium text-white truncate">
 										{
 											project
 												.testimonialPreview
@@ -290,7 +290,7 @@ export const SingleProjectCard = ({
 										)}
 										{project.testimonialCount >
 											1 && (
-											<span className="text-xs text-stone-400 font-medium ml-1">
+											<span className="text-sm text-stone-400 font-medium ml-1">
 												+
 												{project.testimonialCount -
 													1}
@@ -298,7 +298,7 @@ export const SingleProjectCard = ({
 										)}
 									</div>
 								</div>
-								<p className="text-xs text-stone-400 truncate mt-0.5">
+								<p className="text-sm text-stone-400 truncate mt-0.5">
 									&ldquo;
 									{
 										project

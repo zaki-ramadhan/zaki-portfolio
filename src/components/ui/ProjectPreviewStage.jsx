@@ -148,7 +148,7 @@ const ProjectPreviewStage = ({
             ) : (
                 <div className="relative z-10 w-full h-full rounded-3xl md:rounded-2xl bg-stone-950/70 border border-white/10 flex flex-col items-center justify-center gap-2 text-stone-500 p-4 text-center select-none">
                     <Icon icon="solar:gallery-wide-linear" width="28" />
-                    <span className="text-xs font-medium">
+                    <span className="text-sm font-medium">
                         {heroError ? "Preview image unavailable" : "Upload thumbnail in Media tab to preview"}
                     </span>
                 </div>

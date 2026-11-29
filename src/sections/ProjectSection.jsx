@@ -4,17 +4,20 @@ import PrivacyNoticeBanner from '@components/PrivacyNoticeBanner';
 import ShowMoreButton from '@components/ShowMoreButton';
 import AnimatedContent from '@components/animations/AnimatedContent';
 import { useTranslation } from "react-i18next";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { getProjectCategories } from "../utils/projectCategories";
 import { fetchPublishedProjects, getCachedProjects } from "../utils/portfolioService";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 
 export default function ProjectSection() {
 	const { t } = useTranslation();
+    const isMobile = useIsMobile();
     const [allProjects, setAllProjects] = useState(() => getCachedProjects());
     const [isLoading, setIsLoading] = useState(() => getCachedProjects().length === 0);
     const [selectedCategory, setSelectedCategory] = useState("All");
     const [selectedProject, setSelectedProject] = useState(null);
+    const scrollRef = useRef(null);
 
     useEffect(() => {
         let cancelled = false;
@@ -66,6 +69,12 @@ export default function ProjectSection() {
         selectedCategory === "All" || getProjectCategories(p).includes(selectedCategory)
     );
 
+    useEffect(() => {
+        if (scrollRef.current) {
+            scrollRef.current.scrollLeft = 0;
+        }
+    }, [selectedCategory]);
+
     const displayProjects = filteredProjects.slice(0, visibleCount);
     const hasMore = filteredProjects.length > visibleCount;
 
@@ -116,11 +125,19 @@ export default function ProjectSection() {
                 </div>
 			</div>
 			
-            <div className="grid lg:grid-cols-2 gap-4">
+            <div
+                ref={scrollRef}
+                className={`grid ${
+                    filteredProjects.length > 2
+                        ? "grid-flow-col grid-rows-2 auto-cols-[86%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+                        : "grid-cols-1"
+                } gap-4 md:grid-flow-row md:grid-rows-none md:grid-cols-1 lg:grid-cols-2 md:overflow-visible md:pb-0`}
+            >
                 <ProjectCard 
-                    projects={displayProjects}
+                    projects={isMobile ? filteredProjects : displayProjects}
                     isLoading={isLoading}
                     onSelectProject={setSelectedProject}
+                    className="snap-start"
                 />
             </div>
 
@@ -129,7 +146,7 @@ export default function ProjectSection() {
                 onClose={() => setSelectedProject(null)}
             />
 
-            {hasMore && (
+            {!isMobile && hasMore && (
                 <ShowMoreButton
                     className="mt-12 mb-4"
                     label={t("projectSection.showMore") || "Show More"}
