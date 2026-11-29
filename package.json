@@ -13,16 +13,19 @@
     "deploy": "gh-pages -d dist"
   },
   "dependencies": {
+    "@google/genai": "^3.6.1",
     "@tailwindcss/vite": "^4.0.7",
     "firebase": "^12.14.0",
     "gh-pages": "^6.3.0",
     "i18next": "^24.2.2",
+    "motion": "^14.14.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
     "react-i18next": "^15.4.1",
     "react-pdf": "^10.4.1",
     "react-router-dom": "^7.16.0",
-    "tailwindcss": "^4.0.7"
+    "tailwindcss": "^4.0.7",
+    "tech-stack-icons": "^3.7.4"
   },
   "devDependencies": {
     "@eslint/js": "^9.19.0",
