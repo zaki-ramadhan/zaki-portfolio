@@ -1,7 +1,12 @@
 import { useState, useCallback, useMemo } from 'react';
 import { db } from '../../utils/firebase';
 import { collection, addDoc, getDocs, doc, query, orderBy, updateDoc } from "firebase/firestore";
-import { toTitleCase } from '../../utils/strings';
+import { uploadToCloudinary } from '../../utils/cloudinaryUpload';
+import { sortCertificatesByYear } from '../../utils/portfolioService';
+
+
+const MIN_CERT_YEAR = 2023;
+const getDefaultCertYear = () => String(Math.max(MIN_CERT_YEAR, new Date().getFullYear()));
 
 export const useAdminCertificates = (showNotify) => {
     const [certificates, setCertificates] = useState([]);
@@ -10,8 +15,8 @@ export const useAdminCertificates = (showNotify) => {
     const [formData, setFormData] = useState({
         title: "",
         issuer: "",
-        issuerLogo: "",
-        date: "",
+        month: "",
+        date: getDefaultCertYear(),
         credentialId: "",
         validFrom: "",
         validUntil: "",
@@ -31,7 +36,10 @@ export const useAdminCertificates = (showNotify) => {
         try {
             const q = query(collection(db, "certificates"), orderBy("date", "desc"));
             const querySnapshot = await getDocs(q);
-            const certsData = querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            const certsData = sortCertificatesByYear(
+                querySnapshot.docs.map(doc => ({ id: doc.id, ...doc.data() })),
+                "desc"
+            );
             setCertificates(certsData);
         } catch (error) {
             console.error("Error fetching certificates:", error);
@@ -43,7 +51,7 @@ export const useAdminCertificates = (showNotify) => {
 
     const resetForm = useCallback(() => {
         setFormData({
-            title: "", issuer: "", issuerLogo: "", date: "",
+            title: "", issuer: "", month: "", date: getDefaultCertYear(),
             credentialId: "", validFrom: "", validUntil: "",
             credentialUrl: "", category: "Frontend",
             fileUrl: "", fileType: "image",
@@ -74,9 +82,6 @@ export const useAdminCertificates = (showNotify) => {
     }, []);
 
     const uploadFile = async (file) => {
-        const cloudName = import.meta.env.VITE_CLOUDINARY_CLOUD_NAME;
-        const certPreset = import.meta.env.VITE_CLOUDINARY_CERT_UPLOAD_PRESET;
-
         const isImage = file.type.startsWith('image/');
         const isDocument = ["application/pdf", "application/msword", "application/vnd.openxmlformats-officedocument.wordprocessingml.document"].includes(file.type) || 
                           file.name.toLowerCase().match(/\.(pdf|doc|docx)$/);
@@ -85,25 +90,36 @@ export const useAdminCertificates = (showNotify) => {
         const resourceType = (isImage || isDocument) ? 'image' : 'raw';
         const fileType = isImage ? 'image' : 'document';
 
-        const uploadData = new FormData();
-        uploadData.append("file", file);
-        uploadData.append("upload_preset", certPreset);
+        const uploadPreset = isImage
+            ? (import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET || import.meta.env.VITE_CLOUDINARY_CERT_UPLOAD_PRESET)
+            : (import.meta.env.VITE_CLOUDINARY_CERT_UPLOAD_PRESET || import.meta.env.VITE_CLOUDINARY_UPLOAD_PRESET);
 
-        const response = await fetch(
-            `https://api.cloudinary.com/v1_1/${cloudName}/${resourceType}/upload`,
-            { method: "POST", body: uploadData }
-        );
-
-        if (!response.ok) {
-            const errData = await response.json().catch(() => ({}));
-            throw new Error(errData?.error?.message || "Cloudinary upload failed");
-        }
-        const data = await response.json();
+        const data = await uploadToCloudinary(file, {
+            uploadPreset,
+            resourceType,
+            compress: isImage,
+        });
         return { url: data.secure_url, type: fileType, format: data.format };
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
+        const yearNum = Number(formData.date);
+        if (!Number.isFinite(yearNum) || yearNum < MIN_CERT_YEAR) {
+            showNotify(`Year must be at least ${MIN_CERT_YEAR}`, "error");
+            return;
+        }
+        const validFromNum = formData.validFrom ? Number(formData.validFrom) : null;
+        const validUntilNum = formData.validUntil ? Number(formData.validUntil) : null;
+        if (validFromNum !== null && validFromNum < yearNum) {
+            showNotify(`Validity start year cannot be earlier than ${yearNum}`, "error");
+            return;
+        }
+        const minEndYear = validFromNum ?? yearNum;
+        if (validUntilNum !== null && validUntilNum < minEndYear) {
+            showNotify(`Validity end year cannot be earlier than ${minEndYear}`, "error");
+            return;
+        }
         setUploading(true);
         try {
             let { fileUrl, fileType } = formData;
@@ -117,11 +133,12 @@ export const useAdminCertificates = (showNotify) => {
 
             const certToSave = {
                 ...formData,
-                category: toTitleCase(formData.category),
+                category: formData.category,
                 // Skills: always an array of strings
                 skills: Array.isArray(formData.skills) ? formData.skills : [],
                 // Optional fields: only include if non-empty
                 credentialId: formData.credentialId?.trim() || null,
+                month: formData.month ? Number(formData.month) : null,
                 validFrom: formData.validFrom ? Number(formData.validFrom) : null,
                 validUntil: formData.validUntil ? Number(formData.validUntil) : null,
                 fileUrl,
@@ -143,6 +160,7 @@ export const useAdminCertificates = (showNotify) => {
                 showNotify("Certificate added!");
             }
 
+            localStorage.removeItem("portfolio_certificates");
             resetForm();
             fetchCertificates();
         } catch (error) {
@@ -153,7 +171,6 @@ export const useAdminCertificates = (showNotify) => {
     };
 
     const suggestions = useMemo(() => ({
-        icons: Array.from(new Set(certificates.map(c => c.issuerLogo).filter(Boolean))),
         categories: Array.from(new Set(certificates.map(c => c.category).filter(Boolean))),
         skills: Array.from(new Set(certificates.flatMap(c => c.skills || []).filter(Boolean))),
         colors: Array.from(new Set(certificates.map(c => c.color).filter(Boolean)))

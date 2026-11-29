@@ -1,29 +1,15 @@
-import { useState, useCallback } from 'react';
+import { useState, useCallback, useMemo } from 'react';
 import { db } from '../../utils/firebase';
-import { collection, addDoc, getDocs, doc, deleteDoc, updateDoc, writeBatch } from "firebase/firestore";
-
-const DEFAULT_SEEDS = [
-    { name: "React", icon: "logos:react", category: "Frontend", color: "#61DAFB", searchKeys: ["react", "react.js"] },
-    { name: "Tailwind CSS", icon: "logos:tailwindcss-icon", category: "Frontend", color: "#38BDF8", searchKeys: ["tailwind", "tailwindcss"] },
-    { name: "JavaScript", icon: "logos:javascript", category: "Frontend", color: "#F7DF1E", searchKeys: ["javascript", "js", "es6"] },
-    { name: "HTML5 & CSS3", icon: "devicon:html5", category: "Frontend", color: "#E34F26", searchKeys: ["html", "html5", "css", "css3"] },
-    { name: "Livewire", icon: "logos:livewire", category: "Frontend", color: "#FB70A6", searchKeys: ["livewire"] },
-    { name: "Laravel", icon: "logos:laravel", category: "Backend", color: "#FF2D20", searchKeys: ["laravel", "blade"] },
-    { name: "Node.js", icon: "devicon:nodejs", category: "Backend", color: "#339933", searchKeys: ["node", "nodejs", "express", "hapi"] },
-    { name: "Firebase", icon: "logos:firebase", category: "Backend", color: "#FFCA28", searchKeys: ["firebase", "firestore", "auth"] },
-    { name: "PHP", icon: "logos:php", category: "Backend", color: "#777BB3", searchKeys: ["php", "php 8"] },
-    { name: "MySQL", icon: "logos:mysql", category: "Backend", color: "#00758F", searchKeys: ["mysql", "sql"] },
-    { name: "React Native", icon: "logos:react", category: "Mobile", color: "#61DAFB", searchKeys: ["react native", "native", "expo"] },
-    { name: "Flutter", icon: "logos:flutter", category: "Mobile", color: "#02569B", searchKeys: ["flutter", "dart"] },
-    { name: "Git & GitHub", icon: "devicon:github", category: "Tools", color: "#F05032", searchKeys: ["git", "github"] },
-    { name: "AWS", icon: "logos:aws", category: "Tools", color: "#FF9900", searchKeys: ["aws", "cloud", "s3", "ec2"] },
-    { name: "Docker", icon: "logos:docker-icon", category: "Tools", color: "#2496ED", searchKeys: ["docker", "container"] },
-];
+import { collection, addDoc, getDocs, doc, updateDoc, writeBatch } from "firebase/firestore";
+import { findMissingTechStacks, syncMissingTechStacksToFirestore } from '../../utils/techStackSync';
+import { organizeTechStacksWithAI } from '../../utils/techCategorySuggest';
 
 export const useAdminTechStack = (showNotify) => {
     const [techStacks, setTechStacks] = useState([]);
+    const [projectTechs, setProjectTechs] = useState([]);
     const [loading, setLoading] = useState(false);
     const [uploading, setUploading] = useState(false);
+    const [organizing, setOrganizing] = useState(false);
     const [formData, setFormData] = useState({
         name: "",
         icon: "",
@@ -35,52 +21,26 @@ export const useAdminTechStack = (showNotify) => {
     const fetchTechStacks = useCallback(async () => {
         setLoading(true);
         try {
-            const snap = await getDocs(collection(db, "tech_stack"));
-            const data = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            
-            // If completely empty, auto-seed defaults for seamless experience
-            if (data.length === 0) {
-                await seedDefaults();
-            } else {
-                setTechStacks(data.sort((a, b) => a.name.localeCompare(b.name)));
-            }
+            const [techSnap, projectsSnap] = await Promise.all([
+                getDocs(collection(db, "tech_stack")),
+                getDocs(collection(db, "projects")),
+            ]);
+            const data = techSnap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
+            const allProjectTechs = projectsSnap.docs.flatMap(d => d.data().techs || []);
+            setTechStacks(data.sort((a, b) => a.name.localeCompare(b.name)));
+            setProjectTechs(allProjectTechs);
         } catch (error) {
             console.error("Error fetching tech stacks:", error);
             showNotify("Failed to load tech stacks", "error");
         } finally {
             setLoading(false);
         }
-    // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [showNotify]);
 
-    const seedDefaults = async () => {
-        setUploading(true);
-        try {
-            const batch = writeBatch(db);
-            const colRef = collection(db, "tech_stack");
-            
-            DEFAULT_SEEDS.forEach(tech => {
-                const docRef = doc(colRef);
-                batch.set(docRef, {
-                    ...tech,
-                    createdAt: new Date().toISOString()
-                });
-            });
-
-            await batch.commit();
-            showNotify("Default tech stacks seeded successfully!");
-            
-            // Re-fetch
-            const snap = await getDocs(colRef);
-            const data = snap.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-            setTechStacks(data.sort((a, b) => a.name.localeCompare(b.name)));
-        } catch (error) {
-            console.error("Error seeding tech stacks:", error);
-            showNotify("Failed to seed default tech stacks", "error");
-        } finally {
-            setUploading(false);
-        }
-    };
+    const isProjectsSynced = useMemo(
+        () => !loading && findMissingTechStacks(projectTechs, techStacks).length === 0,
+        [loading, projectTechs, techStacks]
+    );
 
     const handleInputChange = useCallback((e) => {
         const { name, value } = e.target;
@@ -108,7 +68,6 @@ export const useAdminTechStack = (showNotify) => {
 
         setUploading(true);
         try {
-            // Process searchKeys safely as array or string splits
             const keysArray = Array.isArray(formData.searchKeys)
                 ? formData.searchKeys
                 : typeof formData.searchKeys === "string" 
@@ -196,17 +155,82 @@ export const useAdminTechStack = (showNotify) => {
         }
     };
 
+    const syncFromProjects = async () => {
+        setUploading(true);
+        try {
+            const [projectsSnap, techSnap] = await Promise.all([
+                getDocs(collection(db, "projects")),
+                getDocs(collection(db, "tech_stack")),
+            ]);
+            const allProjectTechs = projectsSnap.docs.flatMap((d) => d.data().techs || []);
+            const currentCatalog = techSnap.docs.map((d) => ({ id: d.id, ...d.data() }));
+
+            const { addedCount, addedNames } = await syncMissingTechStacksToFirestore(allProjectTechs, currentCatalog);
+            if (addedCount === 0) {
+                showNotify("All project tech stacks are already synced!");
+                return;
+            }
+            showNotify(`Synced ${addedCount} tech stack(s): ${addedNames.join(", ")}`);
+            fetchTechStacks();
+        } catch (error) {
+            console.error("Error syncing from projects:", error);
+            showNotify("Failed to sync tech stacks from projects.", "error");
+        } finally {
+            setUploading(false);
+        }
+    };
+
+    const aiOrganizeTechStacks = async () => {
+        if (organizing || techStacks.length === 0) return;
+        setOrganizing(true);
+        try {
+            const { updates, verified } = await organizeTechStacksWithAI(techStacks);
+            if (updates.length > 0 || verified.length > 0) {
+                const batch = writeBatch(db);
+                const now = new Date().toISOString();
+                updates.forEach((item) => {
+                    batch.update(doc(db, "tech_stack", item.id), {
+                        category: item.category,
+                        searchKeys: item.searchKeys,
+                        aiCheckedSig: item.aiCheckedSig,
+                        updatedAt: now,
+                    });
+                });
+                verified.forEach((item) => {
+                    batch.update(doc(db, "tech_stack", item.id), {
+                        aiCheckedSig: item.aiCheckedSig,
+                    });
+                });
+                await batch.commit();
+                fetchTechStacks();
+            }
+            if (updates.length === 0) {
+                showNotify("All tech stacks are already well-organized!");
+                return;
+            }
+            showNotify(`AI organized ${updates.length} tech stack(s)!`);
+        } catch (error) {
+            console.error("AI organize failed:", error);
+            showNotify(error?.message || "Failed to organize tech stacks with AI.", "error");
+        } finally {
+            setOrganizing(false);
+        }
+    };
+
     return {
         techStacks,
         setTechStacks,
         loading,
         uploading,
+        organizing,
+        isProjectsSynced,
         formData,
         setFormData,
         handleInputChange,
         handleSubmit,
         fetchTechStacks,
-        seedDefaults,
-        cleanDuplicates
+        cleanDuplicates,
+        syncFromProjects,
+        aiOrganizeTechStacks,
     };
 };

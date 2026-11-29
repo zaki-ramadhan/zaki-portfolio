@@ -1,13 +1,48 @@
 /* eslint-disable react/prop-types */
 import { useState, useRef, useEffect } from "react";
-import { Icon } from "@iconify-icon/react";
+import { useTranslation } from "react-i18next";
 import ComboInput from "../inputs/ComboInput";
+import CustomSelect from "../inputs/CustomSelect";
+import CertificateSkillsInput from "./CertificateSkillsInput";
+import { getCertificateMonthOptions } from "../../../utils/certificateDates";
 
 const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestions, certSuggestions }) => {
+    const { t, i18n } = useTranslation();
+    const monthOptions = getCertificateMonthOptions(i18n.language);
     const [tagInput, setTagInput] = useState("");
     const [isSkillOpen, setIsSkillOpen] = useState(false);
     const [activeIdx, setActiveIdx] = useState(0);
     const skillDropdownRef = useRef(null);
+    const validFromEditedRef = useRef(
+        Boolean(formData.id && (!formData.validFrom || String(formData.validFrom) !== String(formData.date)))
+    );
+    const validUntilEditedRef = useRef(
+        Boolean(formData.id && (!formData.validUntil || String(formData.validUntil) !== String(formData.date)))
+    );
+
+    useEffect(() => {
+        validFromEditedRef.current = Boolean(
+            formData.id && (!formData.validFrom || String(formData.validFrom) !== String(formData.date))
+        );
+        validUntilEditedRef.current = Boolean(
+            formData.id && (!formData.validUntil || String(formData.validUntil) !== String(formData.date))
+        );
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [formData.id]);
+
+    const issuedYear = Math.max(2023, Number(formData.date) || 2023);
+    const minValidUntil = Math.max(issuedYear, Number(formData.validFrom) || issuedYear);
+
+    const handleYearChange = (e) => {
+        const val = e.target.value;
+        onInputChange(e);
+        if (!validFromEditedRef.current) {
+            onInputChange({ target: { name: "validFrom", value: val } });
+        }
+        if (!validUntilEditedRef.current) {
+            onInputChange({ target: { name: "validUntil", value: val } });
+        }
+    };
 
     const allSkillSuggestions = certSuggestions?.skills || [];
 
@@ -63,7 +98,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
         <div className="space-y-5 animate-in slide-in-from-left duration-300">
             {/* Title */}
             <div className="space-y-2">
-                <label className="text-sm text-stone-400 font-semibold ml-1">
+                <label className="block text-sm text-stone-400 font-medium ml-1">
                     Certificate Title<span className="text-red-500">*</span>
                 </label>
                 <input
@@ -77,10 +112,10 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                 />
             </div>
 
-            {/* Organizer + Year */}
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            {/* Organizer + Month & Year */}
+            <div className="space-y-4">
                 <div className="space-y-2">
-                    <label className="text-sm text-stone-400 font-semibold ml-1">Organizer</label>
+                    <label className="block text-sm text-stone-400 font-medium ml-1">Organizer</label>
                     <input
                         name="issuer"
                         value={formData.issuer || ''}
@@ -89,57 +124,105 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                         placeholder="e.g. Dicoding"
                     />
                 </div>
-                <div className="space-y-2">
-                    <div className="flex justify-between items-center px-1">
-                        <label className="text-sm text-stone-400 font-semibold">Year<span className="text-red-500">*</span></label>
-                        {formData.date && (
-                            <span className={`text-xs font-bold ${(formData.date >= 2000 && formData.date <= 2100) ? 'text-emerald-500' : 'text-red-500'}`}>
-                                {(formData.date >= 2000 && formData.date <= 2100) ? '✓ Valid' : '⚠ Min 2000'}
-                            </span>
-                        )}
+                <div className="grid grid-cols-2 gap-4">
+                    <div className="space-y-2">
+                        <label className="block text-sm text-stone-400 font-medium ml-1">
+                            {t("admin.certificates.fields.month")}
+                        </label>
+                        <CustomSelect
+                            name="month"
+                            value={formData.month || ''}
+                            onChange={onInputChange}
+                            options={monthOptions}
+                            placeholder={t("admin.certificates.fields.monthPlaceholder")}
+                        />
                     </div>
-                    <input
-                        name="date"
-                        type="number"
-                        min="2000"
-                        max="2100"
-                        value={formData.date || ''}
-                        onChange={onInputChange}
-                        className={`w-full bg-stone-800/40 rounded-xl p-3.5 border focus:ring-4 outline-none transition-all text-sm [appearance:textfield] ${
-                            formData.date && (formData.date < 2000 || formData.date > 2100)
-                                ? 'border-red-500/30 focus:border-red-500/50 focus:ring-red-500/5'
-                                : 'border-white/10 focus:border-additional/30 focus:ring-additional/5'
-                        }`}
-                        placeholder="e.g. 2024"
-                    />
+                    <div className="space-y-2">
+                        <div className="flex justify-between items-center px-1">
+                            <label className="text-sm text-stone-400 font-medium">
+                                {t("admin.certificates.fields.year")}<span className="text-red-500">*</span>
+                            </label>
+                            {formData.date && (
+                                <span className={`text-xs font-medium ${(Number(formData.date) >= 2023 && Number(formData.date) <= 2100) ? 'text-emerald-500' : 'text-red-500'}`}>
+                                    {(Number(formData.date) >= 2023 && Number(formData.date) <= 2100) ? '✓ Valid' : '⚠ Min 2023'}
+                                </span>
+                            )}
+                        </div>
+                        <input
+                            name="date"
+                            type="number"
+                            min="2023"
+                            max="2100"
+                            value={formData.date || ''}
+                            onChange={handleYearChange}
+                            onBlur={(e) => {
+                                const val = e.target.value;
+                                const nextYear = val !== "" && Number(val) < 2023 ? "2023" : val;
+                                if (nextYear !== val) {
+                                    onInputChange({ target: { name: "date", value: nextYear } });
+                                }
+                                const nextYearNum = Math.max(2023, Number(nextYear) || 2023);
+                                if (nextYear && (!validFromEditedRef.current || (formData.validFrom && Number(formData.validFrom) < nextYearNum))) {
+                                    onInputChange({ target: { name: "validFrom", value: String(nextYearNum) } });
+                                }
+                                if (nextYear && (!validUntilEditedRef.current || (formData.validUntil && Number(formData.validUntil) < nextYearNum))) {
+                                    onInputChange({ target: { name: "validUntil", value: String(nextYearNum) } });
+                                }
+                            }}
+                            className={`w-full bg-stone-800/40 rounded-xl p-3.5 border focus:ring-4 outline-none transition-all text-sm [appearance:textfield] ${
+                                formData.date && (Number(formData.date) < 2023 || Number(formData.date) > 2100)
+                                    ? 'border-red-500/30 focus:border-red-500/50 focus:ring-red-500/5'
+                                    : 'border-stone-600/75 focus:border-additional/60 focus:ring-additional/15'
+                            }`}
+                            placeholder={`e.g. ${new Date().getFullYear()}`}
+                        />
+                    </div>
                 </div>
             </div>
 
             {/* Validity Period */}
             <div className="space-y-2">
                 <div className="flex items-center gap-2 ml-1">
-                    <label className="text-sm text-stone-400 font-semibold">Validity Period</label>
+                    <label className="text-sm text-stone-400 font-medium">Validity Period</label>
                 </div>
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <input
                         name="validFrom"
                         type="number"
-                        min="2000"
+                        min={issuedYear}
                         max="2100"
                         value={formData.validFrom || ''}
-                        onChange={onInputChange}
+                        onChange={(e) => {
+                            validFromEditedRef.current = true;
+                            onInputChange(e);
+                        }}
+                        onBlur={(e) => {
+                            const val = e.target.value;
+                            if (val !== "" && Number(val) < issuedYear) {
+                                onInputChange({ target: { name: "validFrom", value: String(issuedYear) } });
+                            }
+                        }}
                         className="w-full bg-stone-800/40 rounded-xl p-3.5 border border-white/10 outline-none text-sm [appearance:textfield] focus:border-additional/30 focus:ring-4 focus:ring-additional/5 transition-all"
-                        placeholder="From (e.g. 2024)"
+                        placeholder={`From (e.g. ${issuedYear})`}
                     />
                     <input
                         name="validUntil"
                         type="number"
-                        min="2000"
+                        min={minValidUntil}
                         max="2200"
                         value={formData.validUntil || ''}
-                        onChange={onInputChange}
+                        onChange={(e) => {
+                            validUntilEditedRef.current = true;
+                            onInputChange(e);
+                        }}
+                        onBlur={(e) => {
+                            const val = e.target.value;
+                            if (val !== "" && Number(val) < minValidUntil) {
+                                onInputChange({ target: { name: "validUntil", value: String(minValidUntil) } });
+                            }
+                        }}
                         className="w-full bg-stone-800/40 rounded-xl p-3.5 border border-white/10 outline-none text-sm [appearance:textfield] focus:border-additional/30 focus:ring-4 focus:ring-additional/5 transition-all"
-                        placeholder="Until (e.g. 2027)"
+                        placeholder={`Until (e.g. ${minValidUntil + 3})`}
                     />
                 </div>
             </div>
@@ -147,7 +230,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
             {/* Credential ID */}
             <div className="space-y-2">
                 <div className="flex items-center gap-2 ml-1">
-                    <label className="text-sm text-stone-400 font-semibold">Credential ID</label>
+                    <label className="text-sm text-stone-400 font-medium">Credential ID</label>
                 </div>
                 <input
                     name="credentialId"
@@ -161,9 +244,9 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
             {/* Credential Link */}
             <div className="space-y-2">
                 <div className="flex justify-between items-center px-1">
-                    <label className="text-sm text-stone-400 font-semibold">Credential URL</label>
+                    <label className="text-sm text-stone-400 font-medium">Credential URL</label>
                     {formData.credentialUrl && (
-                        <span className={`text-[12px] font-bold ${isUrl(formData.credentialUrl) ? 'text-emerald-500' : 'text-red-500'}`}>
+                        <span className={`text-xs font-medium ${isUrl(formData.credentialUrl) ? 'text-emerald-500' : 'text-red-500'}`}>
                             {isUrl(formData.credentialUrl) ? '✓ Valid' : '⚠ Plain Text'}
                         </span>
                     )}
@@ -175,7 +258,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                     className={`w-full bg-stone-800/40 rounded-xl p-3.5 border focus:ring-4 outline-none transition-all text-sm ${
                         formData.credentialUrl && !isUrl(formData.credentialUrl)
                             ? 'border-red-500/30 focus:border-red-500/50 focus:ring-red-500/5'
-                            : 'border-white/10 focus:border-additional/30 focus:ring-additional/5'
+                            : 'border-stone-600/75 focus:border-additional/60 focus:ring-additional/15'
                     }`}
                     placeholder="https://..."
                 />
@@ -191,111 +274,26 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                 placeholder="e.g. Frontend"
                 required
                 error={errors.category}
+                normalize={false}
             />
 
             {/* Skills / Topics */}
-            <div className="space-y-2 relative" ref={skillDropdownRef}>
-                <div className="flex justify-between items-center px-1">
-                    <label className="text-sm text-stone-400 font-semibold">Skills / Topics</label>
-                    {isDuplicate && (
-                        <span className="text-xs font-bold text-amber-400 flex items-center gap-1">
-                            <Icon icon="solar:danger-triangle-bold" width="12" /> Already added
-                        </span>
-                    )}
-                    {!isDuplicate && tagInput.trim() && !showCreate && (
-                        <span className="text-xs font-bold text-emerald-500 flex items-center gap-1">
-                            <Icon icon="solar:check-circle-bold" width="12" /> Exists
-                        </span>
-                    )}
-                </div>
-
-                <div className="relative">
-                    <input
-                        value={tagInput}
-                        onChange={(e) => { setTagInput(e.target.value); setIsSkillOpen(true); setActiveIdx(0); }}
-                        onFocus={() => setIsSkillOpen(true)}
-                        onKeyDown={handleKeyDown}
-                        className={`w-full bg-stone-900 rounded-xl p-3.5 pr-10 border outline-none transition-all text-sm ${
-                            isDuplicate
-                                ? 'border-amber-500/40 ring-4 ring-amber-500/10'
-                                : 'border-white/10 focus:border-additional/40 focus:ring-4 focus:ring-additional/5'
-                        }`}
-                        placeholder="Type skill and press Enter…"
-                        autoComplete="off"
-                    />
-                    <div className="absolute right-3.5 top-1/2 -translate-y-1/2 text-stone-600">
-                        <Icon icon="solar:tag-linear" width="18" />
-                    </div>
-
-                    {isSkillOpen && (showCreate || filteredSkills.length > 0) && (
-                        <div className="absolute z-50 top-[110%] left-0 w-full bg-stone-900 border border-white/10 rounded-xl shadow-2xl overflow-hidden animate-in fade-in slide-in-from-top-1 duration-200">
-                            <div className="max-h-52 overflow-y-auto scrollbar-hide">
-                                {showCreate && (
-                                    <button
-                                        type="button"
-                                        onClick={() => addSkill(tagInput)}
-                                        onMouseEnter={() => setActiveIdx(0)}
-                                        className={`w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors cursor-pointer ${activeIdx === 0 ? 'bg-additional/10 text-additional' : 'text-stone-300'}`}
-                                    >
-                                        <Icon icon="solar:add-circle-linear" className="text-additional shrink-0" width="18" />
-                                        <div className="flex flex-col">
-                                            <span className="font-semibold">Create: &quot;{tagInput.trim()}&quot;</span>
-                                            <span className="text-xs opacity-60">Add as new skill</span>
-                                        </div>
-                                    </button>
-                                )}
-                                {filteredSkills.length > 0 && (
-                                    <>
-                                        <div className="px-4 py-2 text-xs text-stone-600 font-bold bg-stone-950/50 border-y border-white/5">
-                                            Previously used
-                                        </div>
-                                        {filteredSkills.map((skill, idx) => {
-                                            const displayIdx = showCreate ? idx + 1 : idx;
-                                            return (
-                                                <button
-                                                    key={idx}
-                                                    type="button"
-                                                    onClick={() => addSkill(skill)}
-                                                    onMouseEnter={() => setActiveIdx(displayIdx)}
-                                                    className={`w-full text-left px-4 py-3 text-sm flex items-center justify-between transition-colors cursor-pointer ${displayIdx === activeIdx ? 'bg-white/5 text-white' : 'text-stone-400'}`}
-                                                >
-                                                    <div className="flex items-center gap-3">
-                                                        <Icon icon="solar:history-linear" width="16" className="opacity-40" />
-                                                        <span className="font-semibold">{skill}</span>
-                                                    </div>
-                                                    {(formData.skills || []).includes(skill) && (
-                                                        <Icon icon="solar:check-read-linear" width="18" className="text-emerald-500" />
-                                                    )}
-                                                </button>
-                                            );
-                                        })}
-                                    </>
-                                )}
-                            </div>
-                        </div>
-                    )}
-                </div>
-
-                {(formData.skills || []).length > 0 && (
-                    <div className="flex flex-wrap gap-2 pt-1">
-                        {formData.skills.map((skill, i) => (
-                            <span
-                                key={i}
-                                className="flex items-center gap-1.5 text-sm font-bold px-4 py-2 rounded-xl bg-stone-800 border border-white/5 text-stone-300 animate-in zoom-in duration-200"
-                            >
-                                {skill}
-                                <button
-                                    type="button"
-                                    onClick={() => removeSkill(i)}
-                                    className="text-stone-500 hover:text-red-400 transition-colors mt-0.5"
-                                >
-                                    <Icon icon="solar:close-circle-bold" width="14" />
-                                </button>
-                            </span>
-                        ))}
-                    </div>
-                )}
-            </div>
+            <CertificateSkillsInput
+                formData={formData}
+                tagInput={tagInput}
+                setTagInput={setTagInput}
+                isSkillOpen={isSkillOpen}
+                setIsSkillOpen={setIsSkillOpen}
+                activeIdx={activeIdx}
+                setActiveIdx={setActiveIdx}
+                skillDropdownRef={skillDropdownRef}
+                isDuplicate={isDuplicate}
+                showCreate={showCreate}
+                filteredSkills={filteredSkills}
+                addSkill={addSkill}
+                removeSkill={removeSkill}
+                handleKeyDown={handleKeyDown}
+            />
         </div>
     );
 };

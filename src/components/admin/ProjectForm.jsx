@@ -1,13 +1,18 @@
 /* eslint-disable react/prop-types */
 import { useState, useEffect, useRef } from "react";
 import { Icon } from "@iconify-icon/react";
+import { useTranslation } from "react-i18next";
 
 // Sub-components
 import ContentTab from "./project/ContentTab";
 import MediaTab from "./project/MediaTab";
 import DesignTab from "./project/DesignTab";
+import TestimonialsTab from "./project/TestimonialsTab";
+import AdminFormSubmit from "./ui/AdminFormSubmit";
+import { handleEnterNavigation } from "../../utils/formKeyboard";
 
 const ProjectForm = ({ 
+    isDrawerOpen = false,
     formData,
     onInputChange,
     handleSubmit,
@@ -20,24 +25,45 @@ const ProjectForm = ({
     removeTech,
     setImageFile,
     imageFile,
+    extraImageFiles = [],
+    addExtraImages,
+    removeNewScreenshot,
+    removeExistingScreenshot,
     suggestions,
-    errors = {}
+    errors = {},
+    showNotify,
 }) => {
+    const { t } = useTranslation();
     const fileInputRef = useRef(null);
     const [previewUrl, setPreviewUrl] = useState(null);
-    const [formLang, setFormLang] = useState('en'); // 'en' or 'id'
+    const [extraPreviewUrls, setExtraPreviewUrls] = useState([]);
+    const [formLang, setFormLang] = useState("en");
     const [activeTab, setActiveTab] = useState("content");
+
+    useEffect(() => {
+        if (!isDrawerOpen) return;
+        setFormLang("en");
+        setActiveTab("content");
+    }, [isDrawerOpen, formData.id]);
 
     // Handle Image Preview
     useEffect(() => {
-        if (!imageFile) {
-            setPreviewUrl(null);
-            return;
-        }
+        if (!imageFile) { setPreviewUrl(null); return; }
         const url = URL.createObjectURL(imageFile);
         setPreviewUrl(url);
         return () => URL.revokeObjectURL(url);
     }, [imageFile]);
+
+    // Handle Additional Screenshots Preview
+    useEffect(() => {
+        if (!extraImageFiles || extraImageFiles.length === 0) {
+            setExtraPreviewUrls([]);
+            return;
+        }
+        const urls = extraImageFiles.map((file) => URL.createObjectURL(file));
+        setExtraPreviewUrls(urls);
+        return () => urls.forEach((url) => URL.revokeObjectURL(url));
+    }, [extraImageFiles]);
 
     // Simple URL Validation
     const isUrl = (string) => {
@@ -59,31 +85,31 @@ const ProjectForm = ({
     };
 
     return (
-        <form onSubmit={handleSubmit} className="w-full min-w-0 max-w-full bg-stone-900/50 backdrop-blur-xl p-0 overflow-hidden rounded-3xl border border-white/10 lg:sticky top-8 animate-in fade-in duration-500 h-fit">
-            {/* Header / Tabs */}
-            <div className="p-6 border-b border-white/5 bg-stone-900/30">
-                <h2 className="text-xl font-semibold mb-6 text-stone-200">
-                    {formData.id ? 'Edit Project' : 'Add New Project'}
-                </h2>
-                
-                <div className="flex p-1 bg-black/40 rounded-2xl w-full">
+        <form onSubmit={handleSubmit} onKeyDown={handleEnterNavigation} className="w-full min-w-0 max-w-full min-h-full flex flex-col">
+            {/* Tabs */}
+            <div className="px-6 py-4 border-b border-white/5 bg-stone-900/30">
+                <div className="flex p-1 bg-black/40 rounded-2xl w-full gap-0.5">
                     {[
-                        { id: 'content', icon: 'solar:document-text-bold', label: 'Content' },
-                        { id: 'media', icon: 'solar:gallery-wide-bold', label: 'Media' },
-                        { id: 'design', icon: 'solar:palette-bold', label: 'Design' }
+                        { id: 'content', icon: 'solar:document-text-bold', label: t("admin.projects.tabs.content") },
+                        { id: 'media', icon: 'solar:gallery-wide-bold', label: t("admin.projects.tabs.media") },
+                        { id: 'design', icon: 'solar:palette-bold', label: t("admin.projects.tabs.design") },
+                        ...(formData.id ? [{ id: 'testimonials', icon: 'solar:chat-square-like-bold', label: t("admin.projects.tabs.reviews") }] : [])
                     ].map(tab => (
                         <button
                             key={tab.id}
                             type="button"
                             onClick={() => setActiveTab(tab.id)}
-                            className={`flex-1 flex items-center justify-center gap-2.5 py-3 rounded-xl text-sm font-bold transition-all duration-300 ${
+                            className={`relative flex-1 flex items-center justify-center gap-1.5 py-3 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 ${
                                 activeTab === tab.id 
                                 ? 'bg-stone-800 text-white shadow-lg ring-1 ring-white/10' 
                                 : 'text-stone-500 hover:text-stone-300'
                             }`}
                         >
-                            <Icon icon={tab.icon} width="18" />
+                            <Icon icon={tab.icon} width="16" />
                             <span className="hidden sm:inline">{tab.label}</span>
+                            {tab.id === 'testimonials' && formData.testimonialCount > 0 && (
+                                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-lg bg-additional text-stone-900 text-xs font-medium flex items-center justify-center">{formData.testimonialCount}</span>
+                            )}
                         </button>
                     ))}
                 </div>
@@ -101,6 +127,7 @@ const ProjectForm = ({
                         isUrl={isUrl}
                         suggestions={suggestions}
                         onInputChange={onInputChange}
+                        showNotify={showNotify}
                     />
                 )}
 
@@ -112,12 +139,19 @@ const ProjectForm = ({
                         previewUrl={previewUrl}
                         formData={formData}
                         imageFile={imageFile}
+                        extraImageFiles={extraImageFiles}
+                        extraPreviewUrls={extraPreviewUrls}
+                        addExtraImages={addExtraImages}
+                        removeNewScreenshot={removeNewScreenshot}
+                        removeExistingScreenshot={removeExistingScreenshot}
                     />
                 )}
 
                 {activeTab === 'design' && (
                     <DesignTab 
                         formData={formData}
+                        previewUrl={previewUrl}
+                        extraPreviewUrls={extraPreviewUrls}
                         onInputChange={onInputChange}
                         localHandleChange={localHandleChange}
                         suggestions={suggestions}
@@ -130,44 +164,13 @@ const ProjectForm = ({
                         errors={errors}
                     />
                 )}
-            </div>
 
-            {/* Footer Actions */}
-            <div className="p-6 border-t border-white/5 bg-stone-900/30">
-                <button 
-                    type="submit" 
-                    disabled={uploading} 
-                    className={`group relative overflow-hidden w-full py-4 rounded-2xl font-semibold transition-all duration-500 border border-additional/15 ${uploading ? 'cursor-not-allowed bg-stone-800 text-stone-500' : 'bg-stone-950 text-white shadow-2xl hover:border-additional/30 active:scale-95'}`}
-                >
-                    <span className="relative z-10 flex items-center justify-center gap-3">
-                        {uploading ? (
-                            <>
-                                <div className="w-5 h-5 border-2 border-additional/30 border-t-additional rounded-full animate-spin"></div>
-                                <span>Saving...</span>
-                            </>
-                        ) : (
-                            <>
-                                <Icon icon="solar:diskette-bold" width="20" />
-                                <span>{formData.id ? 'Update Project' : 'Add Project'}</span>
-                            </>
-                        )}
-                    </span>
-                    {!uploading && (
-                        <div className="absolute inset-0 bg-radial-[at_50%_150%] from-additional/40 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
-                    )}
-                </button>
-
-                {formData.id && (
-                    <button 
-                        type="button"
-                        onClick={() => onInputChange({ target: { name: 'reset_form', value: null } })}
-                        className="w-full py-4 mt-3 rounded-2xl bg-stone-800/10 hover:bg-red-500/10 text-stone-500 hover:text-red-400 font-semibold transition-all border border-white/5 hover:border-red-500/20 active:scale-95 flex items-center justify-center gap-3"
-                    >
-                        <Icon icon="solar:undo-left-round-bold" width="20" />
-                        <span>Cancel Edit Mode</span>
-                    </button>
+                {activeTab === 'testimonials' && (
+                    <TestimonialsTab projectId={formData.id} showNotify={showNotify} />
                 )}
             </div>
+
+            <AdminFormSubmit uploading={uploading} label={formData.id ? t("admin.projects.updateBtn") : t("admin.projects.createBtn")} />
         </form>
     );
 };

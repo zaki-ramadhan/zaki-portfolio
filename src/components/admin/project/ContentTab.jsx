@@ -1,6 +1,13 @@
 /* eslint-disable react/prop-types */
-import { Icon } from "@iconify-icon/react";
-import ComboInput from "../inputs/ComboInput";
+import { useTranslation } from "react-i18next";
+import BatchAiTranslateButton from "../inputs/BatchAiTranslateButton";
+import ProjectCategoryInput from "./ProjectCategoryInput";
+import ProjectDateField from "./ProjectDateField";
+import ProjectFeaturesField from "./ProjectFeaturesField";
+import AdminLangToggle from "../ui/AdminLangToggle";
+import BilingualLabel from "../ui/BilingualLabel";
+import AutoResizeTextarea from "../../ui/AutoResizeTextarea";
+import { getProjectCategories } from "../../../utils/projectCategories";
 
 const ContentTab = ({ 
     formData, 
@@ -10,74 +17,122 @@ const ContentTab = ({
     errors, 
     isUrl, 
     suggestions, 
-    onInputChange 
+    onInputChange,
+    showNotify,
 }) => {
+    const { t } = useTranslation();
+    const isEn = formLang === "en";
+    const targetLang = isEn ? "id" : "en";
+
+    const translationEntries = [
+        {
+            key: "name",
+            sourceValue: isEn ? (formData.name_en ?? formData.name ?? "") : (formData.name_id ?? formData.name ?? ""),
+            targetValue: isEn ? (formData.name_id ?? "") : (formData.name_en ?? ""),
+        },
+        {
+            key: "desc",
+            sourceValue: isEn ? formData.desc_en : formData.desc_id,
+            targetValue: isEn ? formData.desc_id : formData.desc_en,
+        },
+        {
+            key: "features",
+            sourceValue: isEn ? formData.features_en : formData.features_id,
+            targetValue: isEn ? formData.features_id : formData.features_en,
+        },
+    ];
+
+    const handleBatchTranslated = (translations) => {
+        if (!translations || typeof translations !== "object") return;
+        const suffix = targetLang;
+        if (translations.name) {
+            onInputChange({ target: { name: `name_${suffix}`, value: String(translations.name) } });
+        }
+        if (translations.desc) {
+            onInputChange({ target: { name: `desc_${suffix}`, value: String(translations.desc) } });
+        }
+        if (Array.isArray(translations.features) && translations.features.length > 0) {
+            const normalized = translations.features.map((item) => String(item || "").trim()).filter(Boolean);
+            if (normalized.length > 0) {
+                onInputChange({ target: { name: `features_${suffix}`, value: normalized } });
+            }
+        }
+    };
+
     return (
         <div className="space-y-6 animate-in slide-in-from-left duration-300">
-            {/* Content Language Switcher */}
-            <div className="flex justify-center bg-black/20 p-1.5 rounded-2xl border border-white/5">
-                <div className="flex bg-stone-900 rounded-xl p-1 w-full sm:w-auto">
-                    {[
-                        { id: 'en', label: 'English', icon: 'twemoji:flag-united-states' },
-                        { id: 'id', label: 'Indonesia', icon: 'twemoji:flag-indonesia' }
-                    ].map(lang => (
-                        <button
-                            key={lang.id}
-                            type="button"
-                            onClick={() => setFormLang(lang.id)}
-                            className={`flex-1 sm:flex-none flex items-center justify-center gap-2 px-6 py-2.5 rounded-lg text-sm font-bold transition-all ${formLang === lang.id ? 'bg-stone-800 text-white shadow-sm ring-1 ring-white/5' : 'text-stone-500 hover:text-stone-400'}`}
-                        >
-                            <Icon icon={lang.icon} width="16" />
-                            {lang.label}
-                        </button>
-                    ))}
-                </div>
+            <div className="flex flex-wrap items-center justify-between gap-3">
+                <AdminLangToggle value={formLang} onChange={setFormLang} />
+                <BatchAiTranslateButton
+                    sourceLang={formLang}
+                    targetLang={targetLang}
+                    entries={translationEntries}
+                    context="software developer portfolio project (keep brand names as-is)"
+                    onTranslated={handleBatchTranslated}
+                    onNotify={showNotify}
+                />
             </div>
 
             <div className="space-y-2">
-                <label className="text-sm text-stone-400 font-semibold ml-1">
-                    Project Name<span className="text-red-500">*</span>
-                </label>
+                <div className="flex items-center justify-between gap-2 px-1">
+                    <BilingualLabel
+                        label={t("admin.projects.fields.name")}
+                        lang={formLang}
+                        required
+                    />
+                </div>
                 <input 
-                    name="name" 
-                    value={formData.name || ''} 
+                    name={formLang === 'en' ? 'name_en' : 'name_id'} 
+                    value={formLang === 'en' ? (formData.name_en ?? formData.name ?? '') : (formData.name_id ?? formData.name ?? '')} 
                     onChange={localHandleChange} 
                     className={`w-full bg-stone-800/40 rounded-xl p-3.5 border focus:ring-4 outline-none transition-all text-sm ${
                         errors.name 
                         ? 'border-red-500/50 ring-red-500/10 animate-shake' 
-                        : 'border-white/10 focus:border-additional/30 focus:ring-additional/5'
+                        : 'border-stone-600/75 focus:border-additional/60 focus:ring-additional/15'
                     }`} 
-                    placeholder="e.g. My Awesome App"
+                    placeholder={t("admin.projects.fields.namePlaceholder")}
                 />
             </div>
 
             {/* Description - Conditional Rendering */}
             <div className="space-y-2">
-                <label className="text-sm text-stone-400 font-semibold ml-1 flex items-center gap-2">
-                    <Icon icon={formLang === 'en' ? 'twemoji:flag-united-states' : 'twemoji:flag-indonesia'} width="14" /> 
-                    {formLang === 'en' ? 'Description (EN)' : 'Deskripsi (ID)'}<span className="text-red-500">*</span>
-                </label>
-                <textarea 
+                <div className="flex items-center justify-between gap-2 px-1">
+                    <BilingualLabel
+                        label={t("admin.projects.fields.desc")}
+                        lang={formLang}
+                        required
+                    />
+                </div>
+                <AutoResizeTextarea 
                     name={formLang === 'en' ? 'desc_en' : 'desc_id'} 
                     value={formLang === 'en' ? (formData.desc_en || '') : (formData.desc_id || '')} 
                     onChange={localHandleChange} 
-                    className={`w-full bg-stone-800/40 rounded-xl p-3.5 border focus:ring-4 outline-none h-32 resize-none transition-all placeholder:text-stone-600 text-sm font-medium ${
+                    maxLength={800}
+                    className={`w-full bg-stone-800/40 rounded-xl p-3.5 border focus:ring-4 outline-none min-h-32 transition-all placeholder:text-stone-400 text-sm font-medium ${
                         (formLang === 'en' ? errors.desc_en : errors.desc_id)
                         ? 'border-red-500/50 ring-red-500/10 animate-shake' 
-                        : 'border-white/10 focus:border-additional/30 focus:ring-additional/5'
+                        : 'border-stone-600/75 focus:border-additional/60 focus:ring-additional/15'
                     }`} 
-                    placeholder={formLang === 'en' ? 'English description...' : 'Deskripsi Bahasa Indonesia...'}
+                    placeholder={t("admin.projects.fields.descPlaceholder")}
                 />
             </div>
 
+            <ProjectFeaturesField
+                formData={formData}
+                formLang={formLang}
+                onInputChange={onInputChange}
+                repoUrl={formData.link}
+                showNotify={showNotify}
+            />
+
             <div className="space-y-2">
                 <div className="flex justify-between items-center px-1">
-                    <label className="text-sm text-stone-400 font-semibold">
-                        Project Link<span className="text-red-500">*</span>
+                    <label className="text-sm text-stone-400 font-medium">
+                        {t("admin.projects.fields.repoUrl")}<span className="text-red-500">*</span>
                     </label>
                     {formData.link && (
-                        <span className={`text-[12px] font-bold ${isUrl(formData.link) ? 'text-emerald-500' : 'text-red-500'}`}>
-                            {isUrl(formData.link) ? '✓ Valid' : '⚠ Plain Text'}
+                        <span className={`text-xs font-medium ${isUrl(formData.link) ? 'text-emerald-500' : 'text-red-500'}`}>
+                            {isUrl(formData.link) ? t("admin.common.valid") : t("admin.common.plainText")}
                         </span>
                     )}
                 </div>
@@ -88,39 +143,53 @@ const ContentTab = ({
                     className={`w-full bg-stone-800/40 rounded-xl p-3.5 border focus:ring-4 outline-none transition-all text-sm ${
                         errors.link 
                         ? 'border-red-500/50 ring-red-500/10 animate-shake' 
-                        : 'border-white/10 focus:border-additional/30 focus:ring-additional/5'
+                        : 'border-stone-600/75 focus:border-additional/60 focus:ring-additional/15'
                     }`} 
+                    placeholder="https://github.com/..."
+                />
+            </div>
+
+            <div className="space-y-2">
+                <div className="flex justify-between items-center px-1">
+                    <label className="text-sm text-stone-400 font-medium">
+                        {t("admin.projects.fields.liveUrl")}
+                    </label>
+                    {formData.liveUrl && (
+                        <span className={`text-xs font-medium ${isUrl(formData.liveUrl) ? 'text-emerald-500' : 'text-red-500'}`}>
+                            {isUrl(formData.liveUrl) ? t("admin.common.valid") : t("admin.common.plainText")}
+                        </span>
+                    )}
+                </div>
+                <input 
+                    name="liveUrl" 
+                    value={formData.liveUrl || ''} 
+                    onChange={localHandleChange} 
+                    className="w-full bg-stone-800/40 rounded-xl p-3.5 border border-stone-600/75 focus:border-additional/60 focus:ring-4 focus:ring-additional/15 outline-none transition-all text-sm" 
                     placeholder="https://..."
                 />
             </div>
 
-            {/* Status - Conditional Rendering */}
-            <ComboInput 
-                label={<span className="flex items-center gap-2 ml-1"><Icon icon={formLang === 'en' ? 'twemoji:flag-united-states' : 'twemoji:flag-indonesia'} width="14" /> {formLang === 'en' ? 'Status (EN)' : 'Status (ID)'}</span>}
-                name={formLang === 'en' ? 'status_en' : 'status_id'}
-                value={formLang === 'en' ? formData.status_en : formData.status_id}
-                onChange={localHandleChange}
-                options={suggestions.statuses}
-                placeholder={formLang === 'en' ? 'Project Ongoing...' : 'Proyek Berjalan...'}
-                required
-                error={formLang === 'en' ? errors.status_en : errors.status_id}
+            <ProjectDateField
+                formData={formData}
+                onInputChange={onInputChange}
+                showNotify={showNotify}
             />
 
-            <ComboInput 
-                label="Category"
-                name="category"
-                value={formData.category}
-                onChange={localHandleChange}
-                options={suggestions.categories}
-                placeholder="..."
-                required
+            <ProjectCategoryInput
+                categories={getProjectCategories(formData)}
+                suggestions={suggestions.categories}
+                onChange={(nextCategories) =>
+                    onInputChange({
+                        target: { name: "categories", value: nextCategories },
+                    })
+                }
                 error={errors.category}
             />
 
             <div className="flex items-center justify-between p-4 bg-stone-900/50 rounded-2xl border border-white/5 group hover:border-white/10 transition-all cursor-pointer" onClick={() => onInputChange({ target: { name: 'is_published', type: 'checkbox', checked: !formData.is_published } })}>
                 <div className="flex flex-col">
-                    <span className="text-sm font-bold text-white group-hover:text-emerald-400 transition-colors">Visible to Public</span>
-                    <span className="text-xs text-stone-500 font-medium lowercase">Set this project status to published</span>
+                    <span className="text-sm font-medium text-white group-hover:text-emerald-400 transition-colors">{t("admin.projects.fields.visibleTitle")}</span>
+                    <span className="text-xs text-stone-500 font-medium lowercase">{t("admin.projects.fields.visibleDesc")}</span>
                 </div>
                 <div className={`w-12 h-6 rounded-full p-1 transition-all duration-300 relative ${formData.is_published ? 'bg-emerald-500 shadow-lg shadow-emerald-500/20' : 'bg-stone-800'}`}>
                     <div className={`w-4 h-4 bg-white rounded-full shadow-lg transition-transform duration-300 ${formData.is_published ? 'translate-x-6' : 'translate-x-0'}`} />

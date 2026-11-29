@@ -1,9 +1,8 @@
 /* eslint-disable react/prop-types */
 import { useState, useRef, useEffect } from "react";
 import { Icon } from "@iconify-icon/react";
-import { toTitleCase } from "../../../utils/strings";
 
-const ComboInput = ({ label, name, value, onChange, options = [], placeholder, required, error }) => {
+const ComboInput = ({ label, name, value, onChange, options = [], placeholder, required, error, action = null }) => {
     const [isOpen, setIsOpen] = useState(false);
     const [inputValue, setInputValue] = useState(value || "");
     const [activeIndex, setActiveIndex] = useState(0);
@@ -39,9 +38,9 @@ const ComboInput = ({ label, name, value, onChange, options = [], placeholder, r
     }, [value]);
 
     const handleSelect = (selectedVal) => {
-        const normalized = toTitleCase(selectedVal);
-        onChange({ target: { name, value: normalized } });
-        setInputValue(normalized);
+        const cleaned = typeof selectedVal === "string" ? selectedVal.trim() : selectedVal;
+        onChange({ target: { name, value: cleaned } });
+        setInputValue(cleaned);
         setIsOpen(false);
     };
 
@@ -72,44 +71,49 @@ const ComboInput = ({ label, name, value, onChange, options = [], placeholder, r
     };
 
     return (
-        <div className="space-y-2 relative" ref={dropdownRef}>
-            <div className="flex justify-between items-center px-1">
-                <label className="text-sm text-stone-400 font-semibold ml-1 flex items-center gap-1">
-                    {label}{required && <span className="text-red-500">*</span>}
-                </label>
-                {isConfirmed && <span className="text-[13px] text-emerald-500 font-bold flex items-center gap-1">
-                    <Icon icon="solar:check-circle-bold" width="12" /> Confirmed
-                </span>}
-                {isPending && <span className="text-[13px] text-blue-400 font-bold animate-pulse flex items-center gap-1">
-                    <Icon icon="solar:info-circle-bold" width="12" /> Pending Fix
-                </span>}
-            </div>
-            
-            <div className="relative">
-                <input 
-                    name={name}
-                    value={inputValue} 
-                    onChange={(e) => {
-                        setInputValue(e.target.value);
-                        setIsOpen(true);
-                    }}
-                    onFocus={() => setIsOpen(true)}
-                    onKeyDown={handleKeyDown}
-                    placeholder={placeholder} 
-                    className={`w-full bg-stone-900 rounded-xl p-3 pr-10 border outline-none transition-all text-sm placeholder:text-stone-600 cursor-pointer ${
-                        error 
-                        ? 'border-red-500/50 ring-4 ring-red-500/10 animate-shake' 
-                        : isConfirmed 
-                        ? 'border-emerald-500/40 bg-emerald-500/[0.02] focus:border-emerald-500/60 focus:ring-emerald-500/5' 
-                        : isPending 
-                        ? 'border-blue-500/50 ring-4 ring-blue-500/10 focus:border-blue-400' 
-                        : 'border-white/10 focus:border-additional/40 focus:ring-4 focus:ring-additional/5'
-                    }`} 
-                    autoComplete="off"
-                />
-                <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">
-                    <Icon icon={isConfirmed ? "solar:check-circle-bold" : (isPending ? "solar:pen-new-square-linear" : "solar:pen-new-square-linear")} className={isConfirmed ? "text-emerald-500" : (isPending ? "text-blue-400 animate-pulse" : "text-stone-600")} width="18" />
+        <div className="relative" ref={dropdownRef}>
+            <div className="flex items-end gap-2.5">
+                <div className="flex-1 min-w-0 space-y-2">
+                    <div className="flex justify-between items-center px-1">
+                        <label className="text-sm text-stone-400 font-medium ml-1 flex items-center gap-1">
+                            {label}{required && <span className="text-red-500">*</span>}
+                        </label>
+                        {isConfirmed && <span className="text-[13px] text-emerald-500 font-medium flex items-center gap-1">
+                            <Icon icon="solar:check-circle-bold" width="12" /> Confirmed
+                        </span>}
+                        {isPending && <span className="text-[13px] text-blue-400 font-medium animate-pulse flex items-center gap-1">
+                            <Icon icon="solar:info-circle-bold" width="12" /> Pending Fix
+                        </span>}
+                    </div>
+
+                    <div className="relative">
+                        <input 
+                            name={name}
+                            value={inputValue} 
+                            onChange={(e) => {
+                                setInputValue(e.target.value);
+                                setIsOpen(true);
+                            }}
+                            onFocus={() => setIsOpen(true)}
+                            onKeyDown={handleKeyDown}
+                            placeholder={placeholder} 
+                            className={`w-full bg-stone-900 rounded-xl p-3 pr-10 border outline-none transition-all text-sm placeholder:text-stone-400 cursor-pointer ${
+                                error 
+                                ? 'border-red-500/50 ring-4 ring-red-500/10 animate-shake' 
+                                : isConfirmed 
+                                ? 'border-emerald-500/40 bg-emerald-500/[0.02] focus:border-emerald-500/60 focus:ring-emerald-500/5' 
+                                : isPending 
+                                ? 'border-blue-500/50 ring-4 ring-blue-500/10 focus:border-blue-400' 
+                                : 'border-stone-600/75 focus:border-additional/60 focus:ring-4 focus:ring-additional/15'
+                            }`} 
+                            autoComplete="off"
+                        />
+                        <div className="absolute right-3 top-1/2 -translate-y-1/2 flex items-center">
+                            <Icon icon={isConfirmed ? "solar:check-circle-bold" : (isPending ? "solar:pen-new-square-linear" : "solar:pen-new-square-linear")} className={isConfirmed ? "text-emerald-500" : (isPending ? "text-blue-400 animate-pulse" : "text-stone-400")} width="18" />
+                        </div>
+                    </div>
                 </div>
+                {action}
             </div>
 
             {isOpen && inputValue.trim().length > 0 && (
@@ -122,17 +126,17 @@ const ComboInput = ({ label, name, value, onChange, options = [], placeholder, r
                                 onMouseEnter={() => setActiveIndex(0)}
                                 className={`w-full text-left px-4 py-3 text-sm flex items-center gap-3 transition-colors cursor-pointer ${activeIndex === 0 ? 'bg-additional/10 text-additional' : 'text-stone-300'}`}
                             >
-                                <Icon icon="solar:add-circle-linear" className="text-additional" width="18" />
+                                <Icon icon="lucide:plus" className="text-additional" width="18" />
                                 <div className="flex flex-col">
-                                    <span className="font-semibold">Create: &quot;{inputValue}&quot;</span>
-                                    <span className="text-xs opacity-60 font-medium tracking-tight">Confirmed new custom value</span>
+                                    <span className="font-medium">Create: &quot;{inputValue}&quot;</span>
+                                    <span className="text-xs opacity-60 font-medium">Confirmed new custom value</span>
                                 </div>
                             </button>
                         )}
 
                         {filteredOptions.length > 0 && (
                             <>
-                                <div className="px-4 py-2 text-xs text-stone-600 font-bold bg-stone-950/50 border-y border-white/5">
+                                <div className="px-4 py-2 text-xs text-stone-400 font-medium bg-stone-950/50 border-y border-white/5">
                                     Suggestions
                                 </div>
                                 {filteredOptions.map((opt, idx) => {
@@ -147,7 +151,7 @@ const ComboInput = ({ label, name, value, onChange, options = [], placeholder, r
                                         >
                                             <div className="flex items-center gap-3">
                                                 <Icon icon="solar:history-linear" width="18" className="opacity-40 group-hover:text-additional transition-colors" />
-                                                <span className="font-bold tracking-tight">{opt}</span>
+                                                <span className="font-medium">{opt}</span>
                                             </div>
                                             {value === opt && <Icon icon="solar:check-read-linear" width="20" className="text-emerald-500" />}
                                         </button>
