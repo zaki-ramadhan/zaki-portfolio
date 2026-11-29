@@ -1,171 +1,75 @@
-import { useState, useRef, useEffect, useMemo } from "react";
+/* eslint-disable react/prop-types */
+import { useState, useEffect } from "react";
 import i18n from "../i18n";
 import { Icon } from "@iconify-icon/react";
 import { languagesData } from "@utils/languagesData";
 
-// Dropdown for language selection - Using synced languagesData configuration
-const DropdownLanguages = () => {
-	// Mengambil bahasa yang tersimpan dari localStorage atau default "en"
-	const [language, setLanguage] = useState(() => {
-		return (
-			localStorage.getItem(
-				"language"
-			) ||
-			"en"
-		);
-	});
-	const [isOpen, setIsOpen] = useState(false);
-	const dropdownRef = useRef(null);
+const DropdownLanguages = ({ className = "ms-6" }) => {
+    const [language, setLanguage] = useState(() => localStorage.getItem("language") || "en");
 
-	const switchLanguage = (lang) => {
-		setLanguage(lang);
-		i18n.changeLanguage(lang);
-		// Menyimpan pilihan bahasa ke localStorage
-		localStorage.setItem(
-			"language",
-			lang
-		);
-		setIsOpen(false);
-	};
+    const toggleLanguage = () => {
+        const nextLang = language === "id" ? "en" : "id";
+        setLanguage(nextLang);
+        i18n.changeLanguage(nextLang);
+        localStorage.setItem("language", nextLang);
+    };
 
-	// Memastikan i18n menggunakan bahasa yang tersimpan saat komponen dimount
-	useEffect(() => {
-		const savedLanguage =
-			localStorage.getItem(
-				"language"
-			);
-		if (
-			savedLanguage &&
-			savedLanguage !==
-				i18n.language
-		) {
-			i18n.changeLanguage(
-				savedLanguage
-			);
-			setLanguage(
-				savedLanguage
-			);
-		}
-	}, []);
+    useEffect(() => {
+        const savedLanguage = localStorage.getItem("language");
+        if (savedLanguage && savedLanguage !== i18n.language) {
+            i18n.changeLanguage(savedLanguage);
+            setLanguage(savedLanguage);
+        }
+    }, []);
 
-	useEffect(() => {
-		const handleClickOutside = (
-			event
-		) => {
-			if (
-				dropdownRef.current &&
-				!dropdownRef.current.contains(
-					event.target
-				)
-			) {
-				setIsOpen(
-					false
-				);
-			}
-		};
-		document.addEventListener(
-			"mousedown",
-			handleClickOutside
-		);
-		return () =>
-			document.removeEventListener(
-				"mousedown",
-				handleClickOutside
-			);
-	}, []);
-	const selectedLanguage = useMemo(() => {
-		return (
-			languagesData.find(
-				(
-					l
-				) =>
-					l.code ===
-					language
-			)
-				?.flag ||
-			"twemoji:flag-united-kingdom"
-		);
-	}, [language]);
+    const enFlag = languagesData.find((l) => l.code === "en")?.flag || "twemoji:flag-united-kingdom";
+    const idFlag = languagesData.find((l) => l.code === "id")?.flag || "twemoji:flag-indonesia";
+    const isId = language === "id";
 
-	const languageButtons = useMemo(() => {
-		return languagesData.map(
-			({
-				code,
-				name,
-				flag,
-			}) => (
-				<button
-					key={
-						code
-					}
-					onClick={() =>
-						switchLanguage(
-							code
-						)
-					}
-					className="flex items-center gap-3 ps-4 pe-2 py-2 hover:bg-gray-200 w-full text-left text-sm"
-				>
-					<Icon
-						icon={
-							flag
-						}
-						width="24"
-						height="24"
-						className="text-secondary active:text-white rounded-full"
-					/>
-					{
-						name
-					}
-				</button>
-			)
-		);
-	}, []);
+    return (
+        <button
+            type="button"
+            role="switch"
+            aria-checked={isId}
+            aria-label="Toggle language between English and Indonesian"
+            onClick={toggleLanguage}
+            className={`switch-language-btn inline-flex items-center gap-2.5 cursor-pointer select-none group focus:outline-none ${className}`}
+        >
+            <span
+                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                    !isId ? "text-white" : "text-stone-400 group-hover:text-stone-200"
+                }`}
+            >
+                <Icon icon={enFlag} width="18" height="18" className="rounded-full shrink-0" />
+                <span>EN</span>
+            </span>
 
-	return (
-		<div
-			className="relative switch-language-btn ms-6 -translate-y-0.5"
-			ref={
-				dropdownRef
-			}
-		>
-			<button
-				onClick={() =>
-					setIsOpen(
-						!isOpen
-					)
-				}
-				className="flex cursor-pointer items-center gap-2 focus:outline-none hover:text-secondary active:text-secondary"
-			>
-				<Icon
-					icon={
-						selectedLanguage
-					}
-					width="28"
-					height="28"
-					className="text-secondary active:text-white rounded-full"
-				/>
-				<Icon
-					icon="dashicons:arrow-down"
-					width="22"
-					height="22"
-					className={`transition-all duration-300 ${
-						isOpen
-							? "rotate-180 text-secondary"
-							: ""
-					}`}
-				/>
-			</button>
+            <span
+                className={`relative w-11 h-6 rounded-full border p-0.5 transition-all duration-300 flex items-center ${
+                    isId
+                        ? "bg-additional border-additional shadow-[0_0_12px_rgba(196,177,172,0.3)]"
+                        : "bg-stone-700/80 border-white/30 group-hover:border-white/50"
+                }`}
+            >
+                <span
+                    className={`w-[18px] h-[18px] rounded-full shadow-md transition-all duration-300 ease-out ${
+                        isId
+                            ? "translate-x-5 bg-stone-950"
+                            : "translate-x-0 bg-white"
+                    }`}
+                />
+            </span>
 
-			{/* Jika isOpen true, tampilkan dropdown dengan animasi */}
-			{isOpen && (
-				<div className="absolute right-0 top-10 bg-white shadow-md rounded-md py-2 w-46 text-black origin-top-right">
-					{
-						languageButtons
-					}
-				</div>
-			)}
-		</div>
-	);
+            <span
+                className={`inline-flex items-center gap-1.5 text-sm font-medium transition-colors ${
+                    isId ? "text-additional" : "text-stone-400 group-hover:text-stone-200"
+                }`}
+            >
+                <span>ID</span>
+                <Icon icon={idFlag} width="18" height="18" className="rounded-full shrink-0" />
+            </span>
+        </button>
+    );
 };
 
 export default DropdownLanguages;
