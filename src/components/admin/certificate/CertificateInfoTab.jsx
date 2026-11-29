@@ -143,7 +143,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                                 {t("admin.certificates.fields.year")}<span className="text-red-500">*</span>
                             </label>
                             {formData.date && (
-                                <span className={`text-xs font-medium ${(Number(formData.date) >= 2023 && Number(formData.date) <= 2100) ? 'text-emerald-500' : 'text-red-500'}`}>
+                                <span className={`text-sm font-medium ${(Number(formData.date) >= 2023 && Number(formData.date) <= 2100) ? 'text-emerald-500' : 'text-red-500'}`}>
                                     {(Number(formData.date) >= 2023 && Number(formData.date) <= 2100) ? '✓ Valid' : '⚠ Min 2023'}
                                 </span>
                             )}
@@ -246,7 +246,7 @@ const CertificateInfoTab = ({ formData, onInputChange, errors, isUrl, suggestion
                 <div className="flex justify-between items-center px-1">
                     <label className="text-sm text-stone-400 font-medium">Credential URL</label>
                     {formData.credentialUrl && (
-                        <span className={`text-xs font-medium ${isUrl(formData.credentialUrl) ? 'text-emerald-500' : 'text-red-500'}`}>
+                        <span className={`text-sm font-medium ${isUrl(formData.credentialUrl) ? 'text-emerald-500' : 'text-red-500'}`}>
                             {isUrl(formData.credentialUrl) ? '✓ Valid' : '⚠ Plain Text'}
                         </span>
                     )}

@@ -131,7 +131,7 @@ const ContentTab = ({
                         {t("admin.projects.fields.repoUrl")}<span className="text-red-500">*</span>
                     </label>
                     {formData.link && (
-                        <span className={`text-xs font-medium ${isUrl(formData.link) ? 'text-emerald-500' : 'text-red-500'}`}>
+                        <span className={`text-sm font-medium ${isUrl(formData.link) ? 'text-emerald-500' : 'text-red-500'}`}>
                             {isUrl(formData.link) ? t("admin.common.valid") : t("admin.common.plainText")}
                         </span>
                     )}
@@ -155,7 +155,7 @@ const ContentTab = ({
                         {t("admin.projects.fields.liveUrl")}
                     </label>
                     {formData.liveUrl && (
-                        <span className={`text-xs font-medium ${isUrl(formData.liveUrl) ? 'text-emerald-500' : 'text-red-500'}`}>
+                        <span className={`text-sm font-medium ${isUrl(formData.liveUrl) ? 'text-emerald-500' : 'text-red-500'}`}>
                             {isUrl(formData.liveUrl) ? t("admin.common.valid") : t("admin.common.plainText")}
                         </span>
                     )}
@@ -189,7 +189,7 @@ const ContentTab = ({
             <div className="flex items-center justify-between p-4 bg-stone-900/50 rounded-2xl border border-white/5 group hover:border-white/10 transition-all cursor-pointer" onClick={() => onInputChange({ target: { name: 'is_published', type: 'checkbox', checked: !formData.is_published } })}>
                 <div className="flex flex-col">
                     <span className="text-sm font-medium text-white group-hover:text-emerald-400 transition-colors">{t("admin.projects.fields.visibleTitle")}</span>
-                    <span className="text-xs text-stone-500 font-medium lowercase">{t("admin.projects.fields.visibleDesc")}</span>
+                    <span className="text-sm text-stone-500 font-medium lowercase">{t("admin.projects.fields.visibleDesc")}</span>
                 </div>
                 <div className={`w-12 h-6 rounded-full p-1 transition-all duration-300 relative ${formData.is_published ? 'bg-emerald-500 shadow-lg shadow-emerald-500/20' : 'bg-stone-800'}`}>
                     <div className={`w-4 h-4 bg-white rounded-full shadow-lg transition-transform duration-300 ${formData.is_published ? 'translate-x-6' : 'translate-x-0'}`} />

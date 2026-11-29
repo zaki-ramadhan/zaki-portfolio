@@ -105,7 +105,7 @@ const MessageList = ({ messages, onDelete, fetching }) => {
                                 {msg.message}
                             </p>
 
-                            <div className="flex items-center justify-between text-xs font-medium text-stone-400 pt-3 border-t border-white/5 mt-auto">
+                            <div className="flex items-center justify-between text-sm font-medium text-stone-400 pt-3 border-t border-white/5 mt-auto">
                                 {(() => {
                                     const raw = msg.createdAt;
                                     const d = raw?.toDate ? raw.toDate() : raw ? new Date(raw) : null;

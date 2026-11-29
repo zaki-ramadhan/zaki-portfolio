@@ -165,7 +165,7 @@ const CertificateList = ({
                                     return (
                                         <div className="w-full h-full flex flex-col items-center justify-center text-stone-500">
                                             <Icon icon="solar:file-bold" width="28" />
-                                            <span className="text-xs font-medium mt-1">
+                                            <span className="text-sm font-medium mt-1">
                                                 {cert.format?.toUpperCase() || 'DOC'}
                                             </span>
                                         </div>
@@ -175,17 +175,17 @@ const CertificateList = ({
 
                             {/* Info */}
                             <div className="flex-1 min-w-0 space-y-1.5">
-                                <div className="flex items-center justify-between gap-2 w-full">
-                                    <span className="text-xs px-2 py-0.5 rounded-lg font-medium border bg-white/5 border-white/5 text-stone-300 transition-all truncate min-w-0">
-                                        {cert.category}
-                                    </span>
-                                    {isLastUpdated && <LastUpdatedBadge />}
-                                    
-                                    <div className="flex items-center gap-2 ml-auto shrink-0">
-                                        <span className="text-sm font-medium text-stone-400">
-                                            {formatCertificateDate(cert, i18n.language)}
+                                <div className="flex flex-wrap items-center justify-between gap-1.5 w-full">
+                                    <div className="flex flex-wrap items-center gap-1.5 min-w-0">
+                                        <span className="text-sm px-2 py-0.5 rounded-lg font-medium border bg-white/5 border-white/5 text-stone-300 transition-all whitespace-nowrap">
+                                            {cert.category}
                                         </span>
+                                        {isLastUpdated && <LastUpdatedBadge />}
                                     </div>
+                                    
+                                    <span className="text-sm font-medium text-stone-400 whitespace-nowrap ml-auto">
+                                        {formatCertificateDate(cert, i18n.language)}
+                                    </span>
                                 </div>
                                 <div className="flex items-center justify-between gap-2 min-w-0">
                                     <div className="min-w-0 flex-1 space-y-0.5">

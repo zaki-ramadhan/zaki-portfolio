@@ -110,7 +110,7 @@ const ExperienceFileImport = ({ existingExperiences = [], onExtracted, showNotif
                         <Icon icon="lucide:x" width="16" />
                     </span>
                 ) : (
-                    <span className="text-xs text-additional font-medium shrink-0">
+                    <span className="text-sm text-additional font-medium shrink-0">
                         {extracting ? "Scanning…" : "Attach"}
                     </span>
                 )}
@@ -147,12 +147,12 @@ const ExperienceFileImport = ({ existingExperiences = [], onExtracted, showNotif
                             >
                                 <div className="min-w-0">
                                     <p className="text-sm font-medium truncate">{item.role_en || "Untitled Role"}</p>
-                                    <p className="text-xs text-stone-400 truncate">
+                                    <p className="text-sm text-stone-400 truncate">
                                         {metaParts.join(" · ")}
                                     </p>
                                 </div>
                                 <span
-                                    className={`text-xs px-2 py-0.5 rounded-lg font-medium border shrink-0 ${
+                                    className={`text-sm px-2 py-0.5 rounded-lg font-medium border shrink-0 ${
                                         exists
                                             ? "bg-amber-500/10 text-amber-400 border-amber-500/20"
                                             : "bg-emerald-500/10 text-emerald-400 border-emerald-500/20"

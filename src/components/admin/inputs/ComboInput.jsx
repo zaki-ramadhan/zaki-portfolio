@@ -129,14 +129,14 @@ const ComboInput = ({ label, name, value, onChange, options = [], placeholder, r
                                 <Icon icon="lucide:plus" className="text-additional" width="18" />
                                 <div className="flex flex-col">
                                     <span className="font-medium">Create: &quot;{inputValue}&quot;</span>
-                                    <span className="text-xs opacity-60 font-medium">Confirmed new custom value</span>
+                                    <span className="text-sm opacity-60 font-medium">Confirmed new custom value</span>
                                 </div>
                             </button>
                         )}
 
                         {filteredOptions.length > 0 && (
                             <>
-                                <div className="px-4 py-2 text-xs text-stone-400 font-medium bg-stone-950/50 border-y border-white/5">
+                                <div className="px-4 py-2 text-sm text-stone-400 font-medium bg-stone-950/50 border-y border-white/5">
                                     Suggestions
                                 </div>
                                 {filteredOptions.map((opt, idx) => {

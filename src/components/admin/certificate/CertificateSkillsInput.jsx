@@ -21,12 +21,12 @@ const CertificateSkillsInput = ({
         <div className="flex justify-between items-center px-1">
             <label className="text-sm text-stone-400 font-medium">Skills / Topics</label>
             {isDuplicate && (
-                <span className="text-xs font-medium text-amber-400 flex items-center gap-1">
+                <span className="text-sm font-medium text-amber-400 flex items-center gap-1">
                     <Icon icon="solar:danger-triangle-bold" width="12" /> Already added
                 </span>
             )}
             {!isDuplicate && tagInput.trim() && !showCreate && (
-                <span className="text-xs font-medium text-emerald-500 flex items-center gap-1">
+                <span className="text-sm font-medium text-emerald-500 flex items-center gap-1">
                     <Icon icon="solar:check-circle-bold" width="12" /> Exists
                 </span>
             )}
@@ -65,13 +65,13 @@ const CertificateSkillsInput = ({
                                 <Icon icon="lucide:plus" className="text-additional shrink-0" width="18" />
                                 <div className="flex flex-col">
                                     <span className="font-medium">Create: &quot;{tagInput.trim()}&quot;</span>
-                                    <span className="text-xs opacity-60">Add as new skill</span>
+                                    <span className="text-sm opacity-60">Add as new skill</span>
                                 </div>
                             </button>
                         )}
                         {filteredSkills.length > 0 && (
                             <>
-                                <div className="px-4 py-2 text-xs text-stone-400 font-medium bg-stone-950/50 border-y border-white/5">
+                                <div className="px-4 py-2 text-sm text-stone-400 font-medium bg-stone-950/50 border-y border-white/5">
                                     Previously used
                                 </div>
                                 {filteredSkills.map((skill, idx) => {

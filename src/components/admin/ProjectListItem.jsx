@@ -40,7 +40,7 @@ const ProjectListItem = ({ project, isLastUpdated = false, onDelete, onEdit, onT
                     </h3>
                     {isLastUpdated && <LastUpdatedBadge className="ml-auto" />}
                 </div>
-                <p className="text-stone-500 text-xs font-medium line-clamp-1">{projectDesc}</p>
+                <p className="text-stone-500 text-sm font-medium line-clamp-1">{projectDesc}</p>
             </div>
             <div className="relative aspect-video rounded-2xl overflow-hidden mb-3 border border-white/5 bg-stone-950 p-2 pb-0">
                 <ProjectPreviewStage
@@ -65,10 +65,10 @@ const ProjectListItem = ({ project, isLastUpdated = false, onDelete, onEdit, onT
                         </span>
                     ))
                 ) : (
-                    <span className="col-span-7 flex items-center text-xs text-stone-500 font-medium">No tech stack</span>
+                    <span className="col-span-7 flex items-center text-sm text-stone-500 font-medium">No tech stack</span>
                 )}
             </div>
-            <div className="relative z-10 flex justify-between items-center text-xs">
+            <div className="relative z-10 flex justify-between items-center text-sm">
                 <span className="text-stone-400">
                     {formatProjectDate(project.projectDate || project.createdAt) || 'N/A'}
                 </span>

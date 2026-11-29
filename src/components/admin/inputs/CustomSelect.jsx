@@ -144,7 +144,7 @@ const CustomSelect = ({
                         </button>
                     )}
                     {filteredOptions.length === 0 ? (
-                        <p className="px-3 py-2.5 text-xs text-stone-500 text-center">No matching options</p>
+                        <p className="px-3 py-2.5 text-sm text-stone-500 text-center">No matching options</p>
                     ) : (
                         filteredOptions.map((opt) => {
                             const isActive = String(opt.value) === String(value);

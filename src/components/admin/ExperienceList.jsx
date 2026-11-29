@@ -121,20 +121,20 @@ const ExperienceList = ({
                                     <BorderHighlight groupClass="group-hover/exp:opacity-100" size={220} />
                                     <div className="space-y-2.5 min-w-0">
                                         <div className="flex items-start justify-between gap-2">
-                                            <h3 className="text-base font-medium text-stone-100 leading-snug line-clamp-2">
+                                            <h3 className="text-base font-medium text-stone-100 leading-snug line-clamp-2 min-w-0">
                                                 {roleText}
                                             </h3>
-                                            <div className="flex items-center gap-1.5 shrink-0">
+                                            <div className="flex flex-wrap items-center justify-end gap-1.5 shrink-0">
                                                 {isLastUpdated && <LastUpdatedBadge />}
                                                 {item.type && (
-                                                    <span className="text-xs px-2 py-0.5 rounded-lg bg-white/5 text-stone-300 font-medium border border-white/5 shrink-0">
+                                                    <span className="text-sm px-2 py-0.5 rounded-lg bg-white/5 text-stone-300 font-medium border border-white/5 shrink-0 whitespace-nowrap">
                                                         {item.type}
                                                     </span>
                                                 )}
                                             </div>
                                         </div>
 
-                                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs text-stone-400">
+                                        <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-sm text-stone-400">
                                             {item.org && <span className="text-additional truncate">{item.org}</span>}
                                             {item.org && <span className="text-stone-600">|</span>}
                                             <span>{formatExperiencePeriod(item, currentLang)}</span>
@@ -143,7 +143,7 @@ const ExperienceList = ({
                                         {highlights.length > 0 && (
                                             <ul className="space-y-1 pt-1">
                                                 {highlights.slice(0, 2).map((point, idx) => (
-                                                    <li key={idx} className="text-xs text-stone-400 line-clamp-1">
+                                                    <li key={idx} className="text-sm text-stone-400 line-clamp-1">
                                                         - {point}
                                                     </li>
                                                 ))}
@@ -153,11 +153,11 @@ const ExperienceList = ({
 
                                     <div className="flex items-center justify-between pt-3 border-t border-white/5">
                                         <div className="flex items-center gap-2 min-w-0">
-                                            <span className="text-xs text-stone-400">
+                                            <span className="text-sm text-stone-400">
                                                 {count} {count === 1 ? t("admin.common.itemSingular") : t("admin.common.itemPlural")}
                                             </span>
                                             {item.certificateId && (
-                                                <span className="inline-flex items-center gap-1 text-xs text-additional">
+                                                <span className="inline-flex items-center gap-1 text-sm text-additional whitespace-nowrap shrink-0">
                                                     <Icon icon="solar:diploma-verified-bold" width="13" />
                                                     <span>{t("admin.experiences.fields.certificateShort")}</span>
                                                 </span>

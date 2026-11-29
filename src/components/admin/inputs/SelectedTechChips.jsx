@@ -65,7 +65,7 @@ const SelectedTechChips = ({ currentTechs = [], removeTech, onReorderTechs }) =>
                 ))}
             </div>
             {onReorderTechs && currentTechs.length > 1 && (
-                <p className="text-xs text-stone-500 px-1">Drag to reorder icons.</p>
+                <p className="text-sm text-stone-500 px-1">Drag to reorder icons.</p>
             )}
         </div>
     );

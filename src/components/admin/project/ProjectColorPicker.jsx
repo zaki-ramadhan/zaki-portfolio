@@ -12,12 +12,12 @@ const isDarkHex = (hex = "") => {
 const ColorPickerField = ({ label, value, onChange }) => (
     <div className="flex items-center justify-between gap-3 bg-stone-900/50 border border-white/10 rounded-xl px-3 py-2.5">
         <div className="min-w-0">
-            <span className="block text-xs text-stone-400 font-medium">{label}</span>
+            <span className="block text-sm text-stone-400 font-medium">{label}</span>
             <input
                 type="text"
                 value={value}
                 onChange={(e) => onChange(e.target.value)}
-                className="bg-transparent border-none outline-none text-xs font-mono text-white p-0 w-20 focus:text-additional transition-colors"
+                className="bg-transparent border-none outline-none text-sm font-mono text-white p-0 w-20 focus:text-additional transition-colors"
             />
         </div>
         <div className="w-10 h-10 rounded-xl border border-white/10 shadow-inner relative overflow-hidden shrink-0">

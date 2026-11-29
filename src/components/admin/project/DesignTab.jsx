@@ -91,7 +91,7 @@ const DesignTab = ({
                                     <div className="w-2.5 h-2.5 rounded-full" style={{ backgroundColor: preset.dotColor }} />
                                 </div>
                                 <span
-                                    className={`text-xs font-medium text-center leading-tight transition-colors ${
+                                    className={`text-sm font-medium text-center leading-tight transition-colors ${
                                         selected ? "text-white" : "text-stone-400 group-hover:text-stone-300"
                                     }`}
                                 >

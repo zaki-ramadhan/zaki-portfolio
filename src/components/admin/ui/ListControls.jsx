@@ -89,7 +89,7 @@ const ListControls = ({
                 )}
             </div>
 
-            <div className="flex items-center gap-2 shrink-0 flex-wrap">
+            <div className="flex items-center justify-end gap-2 shrink-0 flex-wrap w-full sm:w-auto">
                 {/* Items Per Page Dropdown */}
                 {itemsPerPageOptions?.length > 0 && onItemsPerPageChange && (
                     <div className="relative shrink-0" ref={showRef}>

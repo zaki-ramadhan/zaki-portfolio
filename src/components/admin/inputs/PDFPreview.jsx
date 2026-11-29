@@ -50,14 +50,14 @@ const PDFPreview = ({ file, url, width = 300, className = "" }) => {
             {loading && (
                 <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-stone-900/40 backdrop-blur-sm z-10">
                     <div className="w-8 h-8 border-2 border-additional/30 border-t-additional rounded-full animate-spin"></div>
-                    <span className="text-xs font-medium text-stone-500">Rendering PDF...</span>
+                    <span className="text-sm font-medium text-stone-500">Rendering PDF...</span>
                 </div>
             )}
 
             {error && (
                 <div className="flex flex-col items-center gap-2 p-6 text-red-400">
                     <Icon icon="solar:danger-bold" width="32" />
-                    <span className="text-xs font-medium text-center">Failed to load preview</span>
+                    <span className="text-sm font-medium text-center">Failed to load preview</span>
                 </div>
             )}
 
@@ -78,7 +78,7 @@ const PDFPreview = ({ file, url, width = 300, className = "" }) => {
             </Document>
 
             {numPages > 1 && (
-                <div className="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg text-xs font-medium text-white/70 border border-white/5">
+                <div className="absolute bottom-3 right-3 px-2 py-1 bg-black/60 backdrop-blur-md rounded-lg text-sm font-medium text-white/70 border border-white/5">
                     {numPages} Pages
                 </div>
             )}

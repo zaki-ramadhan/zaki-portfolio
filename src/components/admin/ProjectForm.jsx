@@ -99,7 +99,7 @@ const ProjectForm = ({
                             key={tab.id}
                             type="button"
                             onClick={() => setActiveTab(tab.id)}
-                            className={`relative flex-1 flex items-center justify-center gap-1.5 py-3 rounded-xl text-xs sm:text-sm font-medium transition-all duration-300 ${
+                            className={`relative flex-1 flex items-center justify-center gap-1.5 py-3 rounded-xl text-sm font-medium transition-all duration-300 ${
                                 activeTab === tab.id 
                                 ? 'bg-stone-800 text-white shadow-lg ring-1 ring-white/10' 
                                 : 'text-stone-500 hover:text-stone-300'
@@ -108,7 +108,7 @@ const ProjectForm = ({
                             <Icon icon={tab.icon} width="16" />
                             <span className="hidden sm:inline">{tab.label}</span>
                             {tab.id === 'testimonials' && formData.testimonialCount > 0 && (
-                                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-lg bg-additional text-stone-900 text-xs font-medium flex items-center justify-center">{formData.testimonialCount}</span>
+                                <span className="absolute top-1 right-1 min-w-[16px] h-4 px-1 rounded-lg bg-additional text-stone-900 text-sm font-medium flex items-center justify-center">{formData.testimonialCount}</span>
                             )}
                         </button>
                     ))}

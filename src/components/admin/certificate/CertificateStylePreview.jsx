@@ -59,7 +59,7 @@ const CertificateStylePreview = ({ formData, certificateFile, previewUrl }) => {
                     ) : (
                         <div className="flex flex-col items-center gap-2 text-stone-500 p-4 text-center">
                             <Icon icon="solar:document-text-linear" width="28" />
-                            <span className="text-xs">Upload certificate in File tab to preview</span>
+                            <span className="text-sm">Upload certificate in File tab to preview</span>
                         </div>
                     )}
                 </div>
@@ -72,7 +72,7 @@ const CertificateStylePreview = ({ formData, certificateFile, previewUrl }) => {
                         <h3 className="font-medium text-white text-sm leading-snug line-clamp-1">
                             {formData.title || "Certificate Title"}
                         </h3>
-                        <p className="text-stone-400 text-xs font-medium truncate">
+                        <p className="text-stone-400 text-sm font-medium truncate">
                             {formData.issuer || "Issuer Name"}
                         </p>
                     </div>

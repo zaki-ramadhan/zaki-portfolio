@@ -131,7 +131,7 @@ export const IconSelector = ({ techInput, setTechInput, techColor, handleAddTech
                         href="https://www.tech-stack-icons.com/"
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="text-xs text-additional/60 hover:text-additional transition-colors flex items-center gap-1.5 font-medium cursor-pointer"
+                        className="text-sm text-additional/60 hover:text-additional transition-colors flex items-center gap-1.5 font-medium cursor-pointer"
                     >
                         Browse Icons <Icon icon="solar:arrow-right-up-linear" width="14" />
                     </a>
@@ -166,7 +166,7 @@ export const IconSelector = ({ techInput, setTechInput, techColor, handleAddTech
 
                         {isMenuOpen && currentTechs.length < 7 && filteredIcons.length > 0 && (
                             <div className="custom-scrollbar absolute z-50 top-[110%] left-0 w-full bg-stone-900 border border-white/10 rounded-2xl shadow-2xl py-2 max-h-60 overflow-y-auto animate-in fade-in slide-in-from-top-2 duration-200">
-                                <div className="px-3 py-1 text-xs text-stone-400 font-medium">Tech Stack Icons</div>
+                                <div className="px-3 py-1 text-sm text-stone-400 font-medium">Tech Stack Icons</div>
                                 {filteredIcons.map((icon, idx) => (
                                     <button
                                         key={icon}
@@ -181,7 +181,7 @@ export const IconSelector = ({ techInput, setTechInput, techColor, handleAddTech
                                         }`}
                                     >
                                         <TechLogo icon={icon} variant="dark" className="w-5 h-5" />
-                                        <span className="font-mono text-xs">{icon}</span>
+                                        <span className="font-mono text-sm">{icon}</span>
                                     </button>
                                 ))}
                             </div>
@@ -198,13 +198,13 @@ export const IconSelector = ({ techInput, setTechInput, techColor, handleAddTech
                 </div>
 
                 {isIconifyInput && (
-                    <p className="text-xs text-red-400 font-medium px-1">
+                    <p className="text-sm text-red-400 font-medium px-1">
                         Iconify format is no longer supported. Pick a valid name from tech-stack-icons.
                     </p>
                 )}
 
                 {currentTechs.length >= 7 && (
-                    <div className="bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl flex items-center gap-3 text-amber-500 text-xs font-medium animate-in zoom-in duration-300">
+                    <div className="bg-amber-500/10 border border-amber-500/20 p-3 rounded-xl flex items-center gap-3 text-amber-500 text-sm font-medium animate-in zoom-in duration-300">
                         <Icon icon="solar:info-circle-bold" width="16" />
                         <span>You can only add up to 7 icons per project. Remove one to add a new one.</span>
                     </div>

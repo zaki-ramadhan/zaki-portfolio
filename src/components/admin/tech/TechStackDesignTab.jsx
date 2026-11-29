@@ -60,7 +60,7 @@ const TechStackDesignTab = ({ formData, onInputChange, setColor, historyColors =
                     <label className="text-sm text-stone-400 font-medium ml-1">Accent Glow Color</label>
                     <div className="flex items-center gap-4">
                         <div className="flex flex-col items-end">
-                            <span className="text-xs text-stone-500 font-medium mb-1">Color value</span>
+                            <span className="text-sm text-stone-500 font-medium mb-1">Color value</span>
                             <input
                                 type="text"
                                 name="color"

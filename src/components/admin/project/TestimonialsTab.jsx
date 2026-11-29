@@ -54,7 +54,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div className="space-y-2">
-                        <label className="block text-xs text-stone-500 font-medium">Name<span className="text-red-500">*</span></label>
+                        <label className="block text-sm text-stone-500 font-medium">Name<span className="text-red-500">*</span></label>
                         <input
                             value={form.name}
                             onChange={e => setForm(p => ({ ...p, name: e.target.value }))}
@@ -63,7 +63,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
                         />
                     </div>
                     <div className="space-y-2">
-                        <label className="block text-xs text-stone-500 font-medium">Email</label>
+                        <label className="block text-sm text-stone-500 font-medium">Email</label>
                         <input
                             type="email"
                             value={form.email}
@@ -75,7 +75,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
                 </div>
 
                 <div className="space-y-2">
-                    <label className="block text-xs text-stone-500 font-medium">Message<span className="text-red-500">*</span></label>
+                    <label className="block text-sm text-stone-500 font-medium">Message<span className="text-red-500">*</span></label>
                     <AutoResizeTextarea
                         value={form.message}
                         onChange={e => setForm(p => ({ ...p, message: e.target.value }))}
@@ -87,7 +87,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
                 </div>
 
                 <div className="space-y-2">
-                    <label className="block text-xs text-stone-500 font-medium">Rating</label>
+                    <label className="block text-sm text-stone-500 font-medium">Rating</label>
                     <StarRating value={form.rating} onChange={v => setForm(p => ({ ...p, rating: v }))} />
                 </div>
 
@@ -106,7 +106,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
 
             {/* List */}
             <div className="space-y-3">
-                <p className="text-xs text-stone-500 font-medium">
+                <p className="text-sm text-stone-500 font-medium">
                     {loading ? "Loading…" : `${testimonials.length} Testimonial${testimonials.length !== 1 ? 's' : ''}`}
                 </p>
 
@@ -119,7 +119,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
                 {!loading && testimonials.length === 0 && (
                     <div className="flex flex-col items-center py-10 text-stone-400 gap-2">
                         <Icon icon="solar:chat-square-broken" width="36" className="opacity-30" />
-                        <p className="text-xs font-medium">No testimonials yet</p>
+                        <p className="text-sm font-medium">No testimonials yet</p>
                     </div>
                 )}
 
@@ -135,7 +135,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
                             <div className="flex items-center justify-between gap-2">
                                 <div>
                                     <p className="text-sm font-medium text-stone-200">{t.name}</p>
-                                    {t.email && <p className="text-xs text-stone-500">{t.email}</p>}
+                                    {t.email && <p className="text-sm text-stone-500">{t.email}</p>}
                                 </div>
                                 <button
                                     type="button"
@@ -148,7 +148,7 @@ const TestimonialsTab = ({ projectId, showNotify }) => {
                             </div>
                             <StarRating value={t.rating} readOnly size={14} />
                             <p className="text-sm text-stone-400 mt-1.5 leading-relaxed">{t.message}</p>
-                            <p className="text-xs text-stone-400 mt-1">{new Date(t.createdAt).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' })}</p>
+                            <p className="text-sm text-stone-400 mt-1">{new Date(t.createdAt).toLocaleDateString('id-ID', { day:'numeric', month:'short', year:'numeric' })}</p>
                         </div>
                     </div>
                 ))}

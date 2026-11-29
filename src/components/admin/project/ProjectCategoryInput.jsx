@@ -73,7 +73,7 @@ const ProjectCategoryInput = ({ categories = [], suggestions = [], onChange, err
                     Categories ({categories.length}/{MAX_PROJECT_CATEGORIES})<span className="text-red-500">*</span>
                 </label>
                 {isDuplicate && (
-                    <span className="text-xs font-medium text-amber-400 flex items-center gap-1">
+                    <span className="text-sm font-medium text-amber-400 flex items-center gap-1">
                         <Icon icon="solar:danger-triangle-bold" width="12" /> Already added
                     </span>
                 )}
@@ -139,7 +139,7 @@ const ProjectCategoryInput = ({ categories = [], suggestions = [], onChange, err
                     {categories.map((cat, idx) => (
                         <span
                             key={cat}
-                            className="inline-flex items-center gap-1.5 text-xs font-medium leading-none px-3 py-1.5 rounded-xl bg-stone-800 border border-white/10 text-stone-200"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium leading-none px-3 py-1.5 rounded-xl bg-stone-800 border border-white/10 text-stone-200"
                         >
                             <span>{cat}</span>
                             <button

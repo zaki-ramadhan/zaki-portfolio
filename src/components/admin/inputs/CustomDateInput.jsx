@@ -152,7 +152,7 @@ const CustomDateInput = ({ value = "", onChange, placeholder = "Select date" }) 
 
                     <div className="grid grid-cols-7 gap-1 mb-1.5">
                         {WEEKDAYS.map((w) => (
-                            <span key={w} className="text-xs font-medium text-stone-400 text-center py-1">
+                            <span key={w} className="text-sm font-medium text-stone-400 text-center py-1">
                                 {w}
                             </span>
                         ))}
@@ -192,14 +192,14 @@ const CustomDateInput = ({ value = "", onChange, placeholder = "Select date" }) 
                                 onChange(todayYMD);
                                 setOpen(false);
                             }}
-                            className="text-xs sm:text-sm font-medium text-additional hover:opacity-80 cursor-pointer"
+                            className="text-sm font-medium text-additional hover:opacity-80 cursor-pointer"
                         >
                             Today
                         </button>
                         <button
                             type="button"
                             onClick={() => setOpen(false)}
-                            className="text-xs sm:text-sm text-stone-400 hover:text-white cursor-pointer"
+                            className="text-sm text-stone-400 hover:text-white cursor-pointer"
                         >
                             Close
                         </button>

@@ -68,7 +68,7 @@ const AdminViewSwitcher = ({ views, activeView, onChange }) => {
                             ref={(node) => { btnRefs.current[view.id] = node; }}
                             type="button"
                             onClick={() => onChange(view.id)}
-                            className={`relative z-10 px-3.5 md:px-7 py-2.5 md:py-3 rounded-[18px] md:rounded-[22px] text-xs sm:text-sm font-medium transition-colors duration-200 flex items-center justify-center gap-1.5 md:gap-2.5 shrink-0 cursor-pointer ${
+                            className={`relative z-10 px-3.5 md:px-7 py-2.5 md:py-3 rounded-[18px] md:rounded-[22px] text-sm font-medium transition-colors duration-200 flex items-center justify-center gap-1.5 md:gap-2.5 shrink-0 cursor-pointer ${
                                 isActive ? "text-white" : "text-stone-400 hover:text-stone-200"
                             }`}
                         >

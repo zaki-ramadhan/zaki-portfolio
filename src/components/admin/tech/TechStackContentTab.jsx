@@ -49,7 +49,7 @@ const TechStackContentTab = ({
                         Technology Name<span className="text-red-500">*</span>
                     </label>
                     {formData.icon && (
-                        <span className="text-xs font-mono text-stone-500">{formData.icon}</span>
+                        <span className="text-sm font-mono text-stone-500">{formData.icon}</span>
                     )}
                 </div>
                 <div className="relative">
@@ -72,7 +72,7 @@ const TechStackContentTab = ({
                     )}
                 </div>
                 {localErrors.name && (
-                    <p className="text-xs font-medium text-red-400 pl-1">{localErrors.name}</p>
+                    <p className="text-sm font-medium text-red-400 pl-1">{localErrors.name}</p>
                 )}
             </div>
 
@@ -90,7 +90,7 @@ const TechStackContentTab = ({
                         type="button"
                         disabled={aiSuggesting || (!formData.name?.trim() && !formData.icon?.trim())}
                         onClick={handleAiCategory}
-                        className="px-3.5 py-3 rounded-xl border border-white/10 hover:border-additional/40 bg-stone-900 text-additional text-xs font-medium inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0 cursor-pointer"
+                        className="px-3.5 py-3 rounded-xl border border-white/10 hover:border-additional/40 bg-stone-900 text-additional text-sm font-medium inline-flex items-center gap-1.5 disabled:opacity-40 disabled:cursor-not-allowed transition-all shrink-0 cursor-pointer"
                     >
                         <Icon
                             icon={aiSuggesting ? "line-md:loading-twotone-loop" : "solar:magic-stick-3-bold"}
@@ -119,7 +119,7 @@ const TechStackContentTab = ({
                     <Icon icon="solar:tag-linear" width="18" />
                 </div>
             </div>
-            <p className="text-xs text-stone-500 font-medium pl-1 leading-normal">
+            <p className="text-sm text-stone-500 font-medium pl-1 leading-normal">
                 Press Enter or comma to add. Used to auto-detect this tech in project lists and certificate skill tags.
             </p>
 
@@ -128,7 +128,7 @@ const TechStackContentTab = ({
                     {searchKeysList.map((key, i) => (
                         <span
                             key={i}
-                            className="inline-flex items-center gap-1.5 text-xs font-medium leading-none px-3 py-1.5 rounded-xl bg-stone-850 border border-white/5 text-stone-300 animate-in zoom-in duration-200"
+                            className="inline-flex items-center gap-1.5 text-sm font-medium leading-none px-3 py-1.5 rounded-xl bg-stone-850 border border-white/5 text-stone-300 animate-in zoom-in duration-200"
                         >
                             <span>{key}</span>
                             <button

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useCallback } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
 import { auth } from "../utils/firebase";
 import { useNavigate } from "react-router-dom";
@@ -12,21 +12,26 @@ import { SESSION_EXPIRED_KEY } from "../utils/useAuth";
 const Login = () => {
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
+    const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
-    const [notification, setNotification] = useState(null);
+    const [notifications, setNotifications] = useState([]);
     const navigate = useNavigate();
 
-    const showNotify = (message, type = "success") => {
-        setNotification({ message, type });
-        setTimeout(() => setNotification(null), 4000);
-    };
+    const showNotify = useCallback((message, type = "success") => {
+        const id = `${Date.now()}-${Math.random().toString(36).slice(2, 7)}`;
+        setNotifications((prev) => [{ id, message, type }, ...prev].slice(0, 4));
+    }, []);
+
+    const dismissNotify = useCallback((id) => {
+        setNotifications((prev) => prev.filter((item) => item.id !== id));
+    }, []);
 
     useEffect(() => {
         if (sessionStorage.getItem(SESSION_EXPIRED_KEY)) {
             sessionStorage.removeItem(SESSION_EXPIRED_KEY);
             showNotify("Session expired due to inactivity. Please sign in again.", "error");
         }
-    }, []);
+    }, [showNotify]);
 
     const handleLogin = async (e) => {
         e.preventDefault();
@@ -47,7 +52,7 @@ const Login = () => {
     return (
         <div className="min-h-screen flex items-center justify-center bg-stone-950 p-4 font-Archivo">
             {/* Toast Notification - Moved outside to prevent stacking context issues */}
-            <AdminToasts notification={notification} onClose={() => setNotification(null)} />
+            <AdminToasts notifications={notifications} onDismiss={dismissNotify} />
 
             <AnimatedContent immediate distance={20} className="relative w-full max-w-md overflow-hidden rounded-3xl p-[1.5px] bg-white/10 shadow-2xl">
                 <span
@@ -77,15 +82,25 @@ const Login = () => {
                     </div>
                     <div className="space-y-2">
                         <label className="block text-sm font-medium text-stone-300 ml-1">Password</label>
-                        <input
-                            type="password"
-                            value={password}
-                            onChange={(e) => setPassword(e.target.value)}
-                            autoComplete="current-password"
-                            className="w-full bg-stone-800/50 border border-white/5 rounded-2xl p-4 text-white placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-additional transition-all"
-                            placeholder="••••••••"
-                            required
-                        />
+                        <div className="relative">
+                            <input
+                                type={showPassword ? "text" : "password"}
+                                value={password}
+                                onChange={(e) => setPassword(e.target.value)}
+                                autoComplete="current-password"
+                                className="w-full bg-stone-800/50 border border-white/5 rounded-2xl p-4 pr-12 text-white placeholder-stone-400 focus:outline-none focus:ring-1 focus:ring-additional transition-all"
+                                placeholder="••••••••"
+                                required
+                            />
+                            <button
+                                type="button"
+                                onClick={() => setShowPassword((prev) => !prev)}
+                                aria-label={showPassword ? "Hide password" : "Show password"}
+                                className="absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 flex items-center justify-center rounded-xl text-stone-400 hover:text-white hover:bg-white/5 transition-colors cursor-pointer"
+                            >
+                                <Icon icon={showPassword ? "solar:eye-closed-bold" : "solar:eye-bold"} width="20" />
+                            </button>
+                        </div>
                     </div>
                     <button
                         type="submit"

@@ -57,7 +57,7 @@ const AiTranslateButton = ({
             type="button"
             onClick={handleTrigger}
             disabled={isTranslating || !sourceText?.trim()}
-            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-xs font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer ${buttonStyle}`}
+            className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg border text-sm font-medium transition-all disabled:opacity-40 disabled:cursor-not-allowed cursor-pointer whitespace-nowrap shrink-0 ${buttonStyle}`}
         >
             <Icon
                 icon={buttonIcon}

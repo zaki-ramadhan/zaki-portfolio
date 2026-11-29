@@ -31,7 +31,7 @@ const ConfirmModalShell = ({
                     <h3 className="text-lg font-medium text-center mb-1.5 text-white">
                         {title}
                     </h3>
-                    <p className="text-stone-400 text-center text-xs sm:text-sm mb-5 leading-relaxed">
+                    <p className="text-stone-400 text-center text-sm mb-5 leading-relaxed">
                         {description}
                     </p>
                     <div className="flex flex-col w-full gap-2.5">

@@ -82,7 +82,7 @@ const ExperienceHighlightsField = ({ formData, setFormData, isEn, inputClass, sh
                 }
                 className={`${inputClass} leading-relaxed`}
             />
-            <p className="text-xs text-stone-500 px-1">
+            <p className="text-sm text-stone-500 px-1">
                 Press Enter for a new point (max {MAX_HIGHLIGHTS} points, {MAX_HIGHLIGHT_LEN} chars/point).
             </p>
         </div>

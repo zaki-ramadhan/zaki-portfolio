@@ -28,7 +28,7 @@ const ProjectDateField = ({ formData, onInputChange, showNotify }) => {
                         type="button"
                         disabled={dateSyncStatus === "loading"}
                         onClick={() => runGitHubDateSync({ silent: false })}
-                        className={`px-3.5 py-3 rounded-xl border text-xs font-medium inline-flex items-center gap-1.5 disabled:opacity-60 transition-all shrink-0 cursor-pointer ${
+                        className={`px-3.5 py-3 rounded-xl border text-sm font-medium inline-flex items-center gap-1.5 disabled:opacity-60 transition-all shrink-0 cursor-pointer ${
                             dateSyncStatus === "synced"
                                 ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
                                 : dateSyncStatus === "error"

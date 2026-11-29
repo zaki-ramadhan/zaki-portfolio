@@ -12,7 +12,7 @@ const BilingualLabel = ({ label, lang = "en", required = false, countText = "" }
             />
             <span>
                 {label} ({String(lang).toUpperCase()})
-                {countText && <span className="text-xs text-stone-500 ml-1">({countText})</span>}
+                {countText && <span className="text-sm text-stone-500 ml-1">({countText})</span>}
                 {required && <span className="text-red-500">*</span>}
             </span>
         </label>

@@ -54,7 +54,7 @@ const LimitRow = ({ label, sublabel, remaining, limit }) => {
         <div className="flex items-center justify-between gap-3">
             <div className="min-w-0">
                 <span className="text-sm text-stone-300">{label}</span>
-                {sublabel && <span className="text-xs text-stone-500 ml-1.5">({sublabel})</span>}
+                {sublabel && <span className="text-sm text-stone-500 ml-1.5">({sublabel})</span>}
             </div>
             <div className="flex items-center gap-2 shrink-0">
                 <span className="text-sm text-stone-200 font-mono">{pct}% left</span>
@@ -81,7 +81,7 @@ const AiUsageStatus = ({ provider, hasApiKey }) => {
 
     if (!usage || usage.provider !== provider) {
         return (
-            <div className="rounded-xl bg-stone-950/70 border border-white/5 px-3 py-2 text-xs text-stone-400">
+            <div className="rounded-xl bg-stone-950/70 border border-white/5 px-3 py-2 text-sm text-stone-400">
                 Usage will appear after your next {provider} request.
             </div>
         );
@@ -99,8 +99,8 @@ const AiUsageStatus = ({ provider, hasApiKey }) => {
     return (
         <div className="rounded-xl bg-stone-950/80 border border-white/5 px-3.5 py-2.5 space-y-2">
             <div className="flex items-center justify-between gap-2 pb-1.5 border-b border-white/5">
-                <span className="text-xs font-semibold text-white">{usage.provider} Usage</span>
-                <span className="text-xs font-mono text-stone-500 truncate max-w-[175px]">
+                <span className="text-sm font-semibold text-white">{usage.provider} Usage</span>
+                <span className="text-sm font-mono text-stone-500 truncate max-w-[175px]">
                     {usage.model}
                 </span>
             </div>
@@ -119,14 +119,14 @@ const AiUsageStatus = ({ provider, hasApiKey }) => {
                     limit={usage.limitTokens}
                 />
 
-                <div className="flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center justify-between gap-3 text-sm">
                     <span className="text-stone-400">Today</span>
                     <span className="font-mono text-stone-200">
                         {formatNum(usage.hitsToday)} hits / {formatNum(usage.tokensToday)} tok
                     </span>
                 </div>
 
-                <div className="flex items-center justify-between gap-3 text-xs">
+                <div className="flex items-center justify-between gap-3 text-sm">
                     <span className="text-stone-400">
                         All time{sinceLabel ? ` (since ${sinceLabel})` : ""}
                     </span>
@@ -136,7 +136,7 @@ const AiUsageStatus = ({ provider, hasApiKey }) => {
                 </div>
             </div>
 
-            <div className="flex items-center justify-between pt-1.5 border-t border-white/5 text-xs text-stone-400">
+            <div className="flex items-center justify-between pt-1.5 border-t border-white/5 text-sm text-stone-400">
                 <span>
                     Last: <span className="font-mono text-stone-300">{formatNum(usage.lastTokens)} tok</span>
                 </span>
