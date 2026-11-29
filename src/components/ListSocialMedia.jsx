@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import { Icon } from "@iconify-icon/react";
 import { socialMediaData } from "@utils/socialMediaData";
+import AnimatedContent from "./animations/AnimatedContent";
 
 const ListSocialMedia = ({ size }) => {
 	const [open, setOpen] = useState({}); // ✅ State sebagai objek
@@ -31,10 +32,15 @@ const ListSocialMedia = ({ size }) => {
 					item,
 					index
 				) => (
+					<AnimatedContent
+						key={index}
+						immediate
+						distance={12}
+						scale={0.9}
+						delay={0.22 + index * 0.09}
+						duration={0.8}
+					>
 					<span
-						key={
-							index
-						}
 						onClick={() =>
 							handleOpen(
 								index
@@ -80,6 +86,7 @@ const ListSocialMedia = ({ size }) => {
 							}
 						</a>
 					</span>
+					</AnimatedContent>
 				)
 			)}
 		</span>

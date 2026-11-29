@@ -4,7 +4,7 @@ const ProjectSkeleton = () => {
             <div className="p-7 sm:p-10 w-full h-fit space-y-4">
                 <div className="flex justify-between items-center">
                     <div className="h-8 w-1/2 bg-stone-800 rounded-lg"></div>
-                    <div className="h-6 w-20 bg-stone-800 rounded-full"></div>
+                    <div className="h-6 w-20 bg-stone-800 rounded-lg"></div>
                 </div>
                 <div className="h-4 w-3/4 bg-stone-800 rounded-lg"></div>
             </div>

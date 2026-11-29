@@ -1,11 +1,12 @@
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { doc, getDoc } from 'firebase/firestore';
-import { db } from '../utils/firebase';
 import { Icon } from '@iconify-icon/react';
 import { Document, Page, pdfjs } from 'react-pdf';
 import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
+import FadeContent from '../components/animations/FadeContent';
+import BlurText from '../components/animations/BlurText';
+import { useCertificateDetail } from '../hooks/useCertificateDetail';
 
 // Set worker source for react-pdf
 pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.version}/build/pdf.worker.min.mjs`;
@@ -13,91 +14,30 @@ pdfjs.GlobalWorkerOptions.workerSrc = `https://unpkg.com/pdfjs-dist@${pdfjs.vers
 const CertificateDetail = () => {
     const { id } = useParams();
     const navigate = useNavigate();
-    const [cert, setCert] = useState(null);
-    const [loading, setLoading] = useState(true);
-    const [numPages, setNumPages] = useState(null);
-    const [pageNumber, setPageNumber] = useState(1);
-    const [containerWidth, setContainerWidth] = useState(0);
-    const [fileBlob, setFileBlob] = useState(null);
-    const [useFallback, setUseFallback] = useState(false);
-    const containerRef = useRef(null);
+    const {
+        cert,
+        loading,
+        numPages,
+        pageNumber,
+        setPageNumber,
+        containerWidth,
+        useFallback,
+        setUseFallback,
+        containerRef,
+        isImage,
+        normalizedFileUrl,
+        onDocumentLoadSuccess,
+    } = useCertificateDetail(id);
+    const [imgError, setImgError] = useState(false);
 
     useEffect(() => {
-        const fetchCert = async () => {
-            try {
-                const docRef = doc(db, "certificates", id);
-                const docSnap = await getDoc(docRef);
-                if (docSnap.exists()) {
-                    setCert({ id: docSnap.id, ...docSnap.data() });
-                } else {
-                    console.error("No such document!");
-                    navigate('/');
-                }
-            } catch (error) {
-                console.error("Error getting document:", error);
-                navigate('/');
-            } finally {
-                setLoading(false);
-            }
-        };
-        fetchCert();
-    }, [id, navigate]);
-
-    const isImage = cert?.fileType === 'image' || (cert?.fileUrl && cert?.fileUrl.match(/\.(jpeg|jpg|gif|png|webp)$/i));
-    const normalizedFileUrl = cert?.fileUrl ? (cert.fileUrl.startsWith('http:') ? cert.fileUrl.replace('http:', 'https:') : cert.fileUrl) : '';
-
-    useEffect(() => {
-        if (!loading && cert && !isImage && normalizedFileUrl) {
-            fetch(normalizedFileUrl)
-                .then(res => {
-                    if (!res.ok) {
-                        if (res.status === 401 || res.status === 403) setUseFallback(true);
-                        throw new Error(`Fetch failed with status: ${res.status}`);
-                    }
-                    return res.blob();
-                })
-                .then(blob => {
-                    const url = URL.createObjectURL(blob);
-                    setFileBlob(url);
-                    setUseFallback(false);
-                })
-                .catch(err => {
-                    console.error("Blob fetch error:", err);
-                    setFileBlob(normalizedFileUrl);
-                    if (normalizedFileUrl.includes('cloudinary.com')) setUseFallback(true);
-                });
-        }
-        return () => {
-            if (fileBlob && typeof fileBlob === 'string' && fileBlob.startsWith('blob:')) {
-                URL.revokeObjectURL(fileBlob);
-            }
-        };
-    }, [loading, cert, normalizedFileUrl, isImage, fileBlob]);
-
-    useEffect(() => {
-        const updateWidth = () => {
-            if (containerRef.current) {
-                const availableWidth = containerRef.current.offsetWidth - 48;
-                setContainerWidth(Math.max(availableWidth, 280));
-            }
-        };
-
-        if (cert) {
-            updateWidth();
-            window.addEventListener('resize', updateWidth);
-            return () => window.removeEventListener('resize', updateWidth);
-        }
-    }, [cert]);
-
-    function onDocumentLoadSuccess({ numPages }) {
-        setNumPages(numPages);
-        setUseFallback(false);
-    }
+        setImgError(false);
+    }, [normalizedFileUrl]);
 
     if (loading) return (
         <div className="min-h-screen bg-stone-950 flex flex-col items-center justify-center text-white gap-4">
             <div className="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
-            <p className="font-Archivo animate-pulse text-stone-500 text-sm font-bold">Preparing viewer...</p>
+            <p className="font-Archivo animate-pulse text-stone-400 text-sm font-medium">Preparing viewer...</p>
         </div>
     );
 
@@ -113,8 +53,8 @@ const CertificateDetail = () => {
                         <Icon icon="solar:alt-arrow-left-linear" width="22" />
                     </button>
                     <div className="flex flex-col min-w-0 flex-1">
-                        <h1 className="text-base md:text-lg font-bold truncate">{cert.title}</h1>
-                        <p className="text-sm text-stone-500 font-bold">{cert.issuer}</p>
+                        <BlurText as="h1" text={cert.title} immediate className="text-base md:text-lg font-medium truncate" />
+                        <p className="text-sm text-stone-400 font-medium">{cert.issuer}</p>
                     </div>
                 </div>
 
@@ -128,7 +68,7 @@ const CertificateDetail = () => {
                             >
                                 <Icon icon="solar:alt-arrow-left-linear" width="20" />
                             </button>
-                            <span className="text-xs font-bold px-3 min-w-[70px] text-center text-stone-400">
+                            <span className="text-xs font-medium px-3 min-w-[70px] text-center text-stone-400">
                                 {pageNumber} / {numPages}
                             </span>
                             <button
@@ -154,9 +94,10 @@ const CertificateDetail = () => {
             </header>
 
             {/* Main Content Area */}
+            <FadeContent immediate className="flex-1 overflow-y-auto bg-stone-950 relative flex flex-col items-center pt-2 md:pt-6">
             <main 
                 ref={containerRef}
-                className="flex-1 overflow-y-auto bg-stone-950 relative flex flex-col items-center pt-2 md:pt-6"
+                className="w-full flex-1 flex flex-col items-center"
             >
                 {/* Floating Pagination for Mobile */}
                 {!isImage && !useFallback && numPages > 1 && (
@@ -168,7 +109,7 @@ const CertificateDetail = () => {
                         >
                             <Icon icon="solar:alt-arrow-left-linear" width="22" />
                         </button>
-                        <span className="text-sm font-bold px-2">{pageNumber} / {numPages}</span>
+                        <span className="text-sm font-medium px-2">{pageNumber} / {numPages}</span>
                         <button
                             disabled={pageNumber >= numPages}
                             onClick={() => setPageNumber(p => Math.min(p + 1, numPages))}
@@ -182,11 +123,29 @@ const CertificateDetail = () => {
                 <div className="w-full max-w-5xl px-4 md:px-10 flex flex-col items-center justify-start pb-40">
                     {isImage ? (
                         <div className="relative group bg-white/[0.02] p-2 md:p-4 rounded-[24px] md:rounded-[32px] border border-white/10 shadow-2xl flex items-center justify-center w-full">
-                            <img 
-                                src={normalizedFileUrl} 
-                                alt={cert.title} 
-                                className="max-w-full h-auto rounded-[16px] md:rounded-[24px] shadow-2xl"
-                            />
+                            {imgError || !normalizedFileUrl ? (
+                                <div className="flex flex-col items-center justify-center gap-3 py-20 text-stone-400 text-center">
+                                    <Icon icon="solar:gallery-wide-linear" width="40" className="text-stone-500" />
+                                    <p className="text-sm font-medium">Image preview unavailable</p>
+                                    {normalizedFileUrl && (
+                                        <a
+                                            href={normalizedFileUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="px-4 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 text-xs text-white transition-colors"
+                                        >
+                                            Open Original File
+                                        </a>
+                                    )}
+                                </div>
+                            ) : (
+                                <img 
+                                    src={normalizedFileUrl} 
+                                    alt={cert.title} 
+                                    onError={() => setImgError(true)}
+                                    className="max-w-full h-auto rounded-[16px] md:rounded-[24px] shadow-2xl"
+                                />
+                            )}
                         </div>
                     ) : useFallback ? (
                         <div className="w-full min-h-[500px] md:min-h-[80vh] rounded-[24px] md:rounded-[32px] overflow-hidden bg-stone-900 shadow-2xl border border-white/10 p-1">
@@ -205,7 +164,7 @@ const CertificateDetail = () => {
                                 loading={
                                     <div className="flex flex-col items-center justify-center py-20 text-stone-400 gap-5">
                                         <div className="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
-                                        <span className="text-sm font-bold font-Archivo text-stone-500">Loading certificate...</span>
+                                        <span className="text-sm font-medium font-Archivo text-stone-400">Loading certificate...</span>
                                     </div>
                                 }
                             >
@@ -221,6 +180,7 @@ const CertificateDetail = () => {
                     )}
                 </div>
             </main>
+            </FadeContent>
         </div>
     );
 };

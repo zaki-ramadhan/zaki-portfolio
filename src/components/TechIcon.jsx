@@ -1,113 +1,66 @@
 /* eslint-disable react/prop-types */
-import { Icon } from "@iconify-icon/react";
-import { useState, useEffect } from "react";
+import { motion, useReducedMotion } from "motion/react";
+import TechLogo from "./TechLogo";
 
-const TechIcon = ({ projectTechs, bg }) => {
-	const [isActive, setIsActive] = useState(false);
-	const [isHovering, setIsHovering] = useState(false);
-	const [autoCloseTimeout, setAutoCloseTimeout] = useState(null);
+const EASE_CALM = [0.33, 1, 0.68, 1];
 
-	const handleClick = () => {
-		setIsActive(true);
-		if (!isHovering) {
-			const timeout = setTimeout(() => {
-				setIsActive(false);
-			}, 2000);
-			setAutoCloseTimeout(timeout);
-		}
-	};
+const TechIcon = ({ projectTechs = [], cardDelay = 0 }) => {
+	const shouldReduceMotion = useReducedMotion();
 
-	const handleMouseEnter = () => {
-		setIsHovering(true);
-		if (autoCloseTimeout) {
-			clearTimeout(autoCloseTimeout);
-			setAutoCloseTimeout(null);
-		}
-	};
-	const handleMouseLeave = () => {
-		setIsHovering(false);
-		if (isActive) {
-			const timeout = setTimeout(() => {
-				setIsActive(false);
-			}, 500);
-			setAutoCloseTimeout(timeout);
-		}
-	};
+	if (!projectTechs || projectTechs.length === 0) return null;
 
-	useEffect(() => {
-		return () => {
-			if (autoCloseTimeout) {
-		clearTimeout(autoCloseTimeout);
-	}
-};
-}, [autoCloseTimeout]);
+	const dockDelay = cardDelay + 0.16;
+	const dockClass =
+		"px-2.5 py-2.5 flex flex-col items-center gap-2.5 rounded-l-2xl rounded-r-none bg-stone-900/90 backdrop-blur-md border-y border-l border-white/15 absolute right-0 top-1/2 -translate-y-1/2 z-30";
 
-return (<span
-		id="technologies"
-		onClick={handleClick}
-		onMouseEnter={handleMouseEnter}
-		onMouseLeave={handleMouseLeave}
-		className={`group overflow-visible max-w-fit p-2 md:p-2.5 pb-0.5 md:pb-1 flex items-center rounded-xl ${bg} border border-secondary/10 hover:border-secondary/20 backdrop-blur-xs hover:shadow-lg hover:shadow-black/2 active:shadow-lg active:shadow-black/2 absolute bottom-7 left-1/2 -translate-x-1/2 transition-all duration-300 overflow-hidden z-20 scale-120 sm:scale-100`}
-	>
-		<span
-			className={`logo__wrp not-odd:inline-block transation-all duration-300 delay-75 ${!isActive
-					? "text-zinc-400"
-					: "text-orange-500"
-				} `}
-		>
-			<Icon
-				icon="simple-icons:html5"
-				width="26"
-				height="26"
-			/>
-			{(projectTechs || []).map(
-				(
-					item,
-					index
-				) => (
-					<span
-						key={
-							index
-						}
-						className={`count-badge absolute top-[-.5rem] right-[-.5rem] hidden last:grid place-content-center z-20 text-white text-xs scale-80 p-2 rounded-full bg-blue-500 max-w-fit max-h-fit aspect-square animate-bounce font-medium delay-200 md:delay-0 ${isActive
-								? "opacity-0"
-								: ""
-							} transition-all`}
-					>
-						{index +
-							2}
+	if (shouldReduceMotion) {
+		return (
+			<div id="technologies" className={dockClass}>
+				{projectTechs.map((item, index) => (
+					<span key={index} className="inline-flex items-center justify-center shrink-0">
+						<TechLogo
+							icon={item.icon}
+							variant="dark"
+							className="w-[22px] h-[22px]"
+							style={{ color: item.color || "inherit" }}
+						/>
 					</span>
-				)
-			)}
-		</span>
+				))}
+			</div>
+		);
+	}
 
-		{projectTechs.map(
-			(
-				item,
-				index
-			) => (
-				<span
-					key={
-						index
-					}
-					className={`logo__wrp opacity-0 whitespace-nowrap overflow-hidden max-w-0 transition-all duration-300 delay-250 md:delay-0  ${isActive
-							? "opacity-100 max-w-[28px] ms-3"
-							: ""
-						}`}
+	return (
+		<motion.div
+			id="technologies"
+			initial={{ opacity: 0, x: 24 }}
+			whileInView={{ opacity: 1, x: 0 }}
+			viewport={{ once: false, amount: 0.1 }}
+			transition={{ duration: 1.0, delay: dockDelay, ease: EASE_CALM }}
+			className={dockClass}
+		>
+			{projectTechs.map((item, index) => (
+				<motion.span
+					key={index}
+					initial={{ opacity: 0, scale: 0.75, x: 8 }}
+					whileInView={{ opacity: 1, scale: 1, x: 0 }}
+					viewport={{ once: false, amount: 0.1 }}
+					transition={{
+						duration: 0.65,
+						delay: dockDelay + 0.1 + index * 0.07,
+						ease: EASE_CALM,
+					}}
+					className="inline-flex items-center justify-center shrink-0"
 				>
-					<Icon
-						icon={
-							item.icon
-						}
-						width="28"
-						height="28"
-						style={{ color: item.color || 'inherit' }}
-						className="inline-block"
+					<TechLogo
+						icon={item.icon}
+						variant="dark"
+						className="w-[22px] h-[22px]"
+						style={{ color: item.color || "inherit" }}
 					/>
-				</span>
-			)
-		)}
-	</span>
+				</motion.span>
+			))}
+		</motion.div>
 	);
 };
 

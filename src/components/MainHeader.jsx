@@ -5,18 +5,32 @@ import { useState, useEffect } from "react";
 import { navigationData } from "@utils/navigationData";
 import { useAuth } from "../utils/useAuth";
 import { Link } from "react-router-dom";
+import RollingRole from "./RollingRole";
 
 const MainHeader = ({ children }) => {
 	const { t } = useTranslation();
 	const { user } = useAuth();
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
+	const [isVisible, setIsVisible] = useState(true);
 
 	useEffect(() => {
+		let lastY = window.scrollY;
 		const handleScroll = () => {
-			setIsScrolled(window.pageYOffset > 20);
+			const currentY = window.scrollY;
+			setIsScrolled(prev => (prev ? currentY > 15 : currentY > 40));
+
+			if (currentY <= 50) {
+				setIsVisible(true);
+			} else if (currentY > lastY + 12 && currentY > 90) {
+				setIsVisible(false);
+			} else if (currentY < lastY - 12) {
+				setIsVisible(true);
+			}
+
+			lastY = currentY;
 		};
-		window.addEventListener("scroll", handleScroll);
+		window.addEventListener("scroll", handleScroll, { passive: true });
 		return () => window.removeEventListener("scroll", handleScroll);
 	}, []);
 
@@ -73,19 +87,20 @@ const MainHeader = ({ children }) => {
 		<>
 			<header
 				id="main-header"
-				style={{ top: 'var(--top-header-offset, 0px)' }}
-				className={`sticky z-[60] w-full border-b transition-all duration-500 ease-in-out ${
+				className={`sticky top-0 z-[60] w-full border-b py-4 md:py-5 transition-all duration-300 ease-in-out ${
+					isVisible ? "translate-y-0 opacity-100" : "-translate-y-full opacity-0"
+				} ${
 					isScrolled 
-					? "bg-primary/90 backdrop-blur-xl py-4 shadow-2xl border-white/10" 
-					: "bg-transparent py-5 md:py-7 border-transparent"
+					? "bg-primary/90 backdrop-blur-xl shadow-2xl border-white/10" 
+					: "bg-transparent border-transparent"
 				}`}
 			>
 				<div className="container mx-auto px-5 md:px-12 lg:px-14 flex justify-between items-center">
-					<div className="dev-name">
-						<h1 className="inline text-lg md:text-xl lg:text-base font-bold text-white">
-							Zaki R
+					<div className="dev-name flex items-center gap-1.5 min-w-0">
+						<h1 className="text-lg md:text-xl lg:text-base font-medium text-white shrink-0">
+							Zaki R,
 						</h1>
-						<span className="text-secondary text-base md:text-xl lg:text-base">, {t("header.specialty")}</span>
+						<RollingRole className="text-secondary text-sm sm:text-base" />
 					</div>
 					<nav className="flex items-center gap-4">
 						{navLinks()}
@@ -105,8 +120,8 @@ const MainHeader = ({ children }) => {
 				<div className="flex flex-col h-full p-6">
 					<div className="flex justify-between items-center mb-12">
 						<div className="flex flex-col">
-							<h2 className="text-xl font-bold text-white">Zaki R</h2>
-							<p className="text-sm text-secondary">{t("header.specialty")}</p>
+							<h2 className="text-xl font-medium text-white">Zaki R</h2>
+							<RollingRole className="text-sm text-secondary" />
 						</div>
 						<button onClick={closeMobileMenu} className="p-3 bg-white/5 rounded-full text-white hover:bg-white/10 transition-all"><Icon icon="line-md:close" width="24" /></button>
 					</div>

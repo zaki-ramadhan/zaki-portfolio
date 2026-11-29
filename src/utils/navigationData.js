@@ -1,8 +1,8 @@
 // Navigation configuration data
 export const navigationData = [
 	{
-		href: "#profile",
-		labelKey: "header.present",
+		href: "#about",
+		labelKey: "header.about",
 	},
 	{
 		href: "#projects",

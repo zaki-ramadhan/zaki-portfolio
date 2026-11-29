@@ -1,4 +1,4 @@
-import { useState, useEffect, useMemo, useRef } from "react";
+import { useState, useEffect, useRef } from "react";
 import { Icon } from "@iconify-icon/react";
 import { useTranslation } from "react-i18next";
 import { contactData } from "@utils/contactData";
@@ -20,10 +20,13 @@ const TopHeader = () => {
 			const currentScrollY = window.scrollY;
 			const height = headerRef.current ? `${headerRef.current.offsetHeight}px` : "36px";
 
-			if (currentScrollY > lastScrollY + 10) {
+			if (currentScrollY <= 50) {
+				setVisible(false);
+				document.documentElement.style.setProperty("--top-header-offset", "0px");
+			} else if (currentScrollY > lastScrollY + 12 && currentScrollY > 90) {
 				setVisible(true); // Scroll down, show
 				document.documentElement.style.setProperty("--top-header-offset", height);
-			} else if (currentScrollY < lastScrollY - 10) {
+			} else if (currentScrollY < lastScrollY - 12) {
 				setVisible(false); // Scroll up, hide
 				document.documentElement.style.setProperty("--top-header-offset", "0px");
 			}
@@ -37,13 +40,19 @@ const TopHeader = () => {
 		};
 	}, [lastScrollY, closed]);
 
-	const phoneNumber = contactData.phoneNumber; // Menggunakan data dari file terpisah
-	const message = t(contactData.whatsappMessageKey); // Template pesan
-	const whatsappURL = useMemo(() => {
-		return `https://wa.me/${phoneNumber}?text=${encodeURIComponent(
-			message
-		)}`;
-	}, [message, phoneNumber]);
+	const handleOpenContact = () => {
+		if (contactData.whatsappShortUrl) {
+			window.open(contactData.whatsappShortUrl, "_blank", "noopener,noreferrer");
+			return;
+		}
+		if (contactData.phoneNumber) {
+			const message = t(contactData.whatsappMessageKey);
+			const url = `https://wa.me/${contactData.phoneNumber}?text=${encodeURIComponent(message)}`;
+			window.open(url, "_blank", "noopener,noreferrer");
+			return;
+		}
+		document.getElementById("contact")?.scrollIntoView({ behavior: "smooth" });
+	};
 
 	return (
 		<div
@@ -65,19 +74,17 @@ const TopHeader = () => {
 					className="text-xl -translate-y-1"
 				/>
 			</button>
-			{/* Link WhatsApp */}
-			<a
-				href={whatsappURL}
-				target="_blank"
-				rel="noopener noreferrer"
-				className="flex text-base md:text-sm items-center gap-2 hover:underline font-Archivo"
+			<button
+				type="button"
+				onClick={handleOpenContact}
+				className="flex text-base md:text-sm items-center gap-2 hover:underline font-Archivo cursor-pointer"
 			>
 				{t(contactData.contactTextKey)}
 				<Icon
 					icon="mdi:open-in-new"
 					className="text-base"
 				/>
-			</a>
+			</button>
 		</div>
 	);
 };
