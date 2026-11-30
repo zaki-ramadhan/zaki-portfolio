@@ -2,7 +2,8 @@ import { useState, useEffect, useCallback } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../utils/useAuth";
 import { useNavigate } from "react-router-dom";
-import { db, auth } from "../utils/firebase";
+import { db } from "../utils/firebase";
+import { auth } from "../utils/firebaseAuth";
 import { deleteDoc, doc } from "firebase/firestore";
 
 import { useAdminProjects } from "../hooks/admin/useAdminProjects";

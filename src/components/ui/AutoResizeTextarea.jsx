@@ -11,7 +11,7 @@ const AutoResizeTextarea = ({
 
     useLayoutEffect(() => {
         const el = textareaRef.current;
-        if (!el) return;
+        if (!el || !value) return;
         el.style.height = "auto";
         el.style.height = `${el.scrollHeight}px`;
     }, [value]);

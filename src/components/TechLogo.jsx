@@ -1,8 +1,7 @@
 /* eslint-disable react/prop-types */
-import StackIcon from "tech-stack-icons";
 import { Icon } from "@iconify-icon/react";
 
-const TechLogo = ({ icon, variant = "dark", className = "w-6 h-6", style }) => {
+const TechLogo = ({ icon, className = "w-6 h-6", style }) => {
     if (!icon) return null;
 
     if (icon.includes(":")) {
@@ -17,10 +16,17 @@ const TechLogo = ({ icon, variant = "dark", className = "w-6 h-6", style }) => {
     }
 
     return (
-        <StackIcon
-            name={icon}
-            variant={variant}
-            className={`shrink-0 ${className}`}
+        <img
+            key={icon}
+            src={`${import.meta.env.BASE_URL}tech-icons/${icon}.svg`}
+            alt={icon}
+            loading="lazy"
+            decoding="async"
+            draggable={false}
+            onError={(e) => {
+                e.currentTarget.style.visibility = "hidden";
+            }}
+            className={`shrink-0 object-contain select-none ${className}`}
             style={style}
         />
     );

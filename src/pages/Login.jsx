@@ -1,6 +1,6 @@
 import { useState, useEffect, useCallback } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
-import { auth } from "../utils/firebase";
+import { auth } from "../utils/firebaseAuth";
 import { useNavigate } from "react-router-dom";
 import { Icon } from "@iconify-icon/react";
 import AdminToasts from "../components/admin/ui/AdminToasts";

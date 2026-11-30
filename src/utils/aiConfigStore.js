@@ -1,5 +1,6 @@
 import { doc, getDoc, setDoc } from "firebase/firestore";
-import { auth, db } from "./firebase";
+import { db } from "./firebase";
+import { auth } from "./firebaseAuth";
 
 const STORAGE_KEY = "admin_gemini_api_key";
 const USAGE_STORAGE_KEY = "admin_ai_usage_stats";

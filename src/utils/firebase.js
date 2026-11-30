@@ -1,8 +1,6 @@
 import { initializeApp } from "firebase/app";
 import { getFirestore } from "firebase/firestore";
-import { getAuth } from "firebase/auth";
 import { getStorage } from "firebase/storage";
-import { getAnalytics } from "firebase/analytics";
 
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY,
@@ -19,8 +17,26 @@ const app = initializeApp(firebaseConfig);
 
 // Initialize Services
 export const db = getFirestore(app);
-export const auth = getAuth(app);
 export const storage = getStorage(app);
-export const analytics = getAnalytics(app);
+
+// Defer Analytics so gtag.js does not block initial render / TBT
+export let analytics = null;
+const initAnalytics = () => {
+  import("firebase/analytics")
+    .then(({ getAnalytics, isSupported }) =>
+      isSupported().then((supported) => {
+        if (supported) analytics = getAnalytics(app);
+      })
+    )
+    .catch(() => {});
+};
+
+if (typeof window !== "undefined") {
+  if ("requestIdleCallback" in window) {
+    window.requestIdleCallback(initAnalytics, { timeout: 3000 });
+  } else {
+    setTimeout(initAnalytics, 2500);
+  }
+}
 
 export default app;
