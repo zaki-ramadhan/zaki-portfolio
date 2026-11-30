@@ -6,6 +6,7 @@ import { navigationData } from "@utils/navigationData";
 import { useAuth } from "../utils/useAuth";
 import { Link } from "react-router-dom";
 import RollingRole from "./RollingRole";
+import { useBackToClose } from "../hooks/useBackToClose";
 
 const MainHeader = ({ children }) => {
 	const { t } = useTranslation();
@@ -41,6 +42,8 @@ const MainHeader = ({ children }) => {
 	const closeMobileMenu = () => {
 		setIsMobileMenuOpen(false);
 	};
+
+	useBackToClose(isMobileMenuOpen, closeMobileMenu);
 
 	useEffect(() => {
 		if (isMobileMenuOpen) {

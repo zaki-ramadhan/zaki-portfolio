@@ -6,12 +6,15 @@ import TechLogo from "./TechLogo";
 import ProtectedImage from "./ui/ProtectedImage";
 import { getProjectCategories } from "../utils/projectCategories";
 import { getProjectTitle } from "../utils/strings";
+import { useBackToClose } from "../hooks/useBackToClose";
 
 const ProjectGalleryModal = ({ project, onClose }) => {
     const { t, i18n } = useTranslation();
     const [renderedProject, setRenderedProject] = useState(null);
     const [isVisible, setIsVisible] = useState(false);
     const [portraitMap, setPortraitMap] = useState({});
+
+    useBackToClose(Boolean(project), onClose);
 
     useEffect(() => {
         setPortraitMap({});

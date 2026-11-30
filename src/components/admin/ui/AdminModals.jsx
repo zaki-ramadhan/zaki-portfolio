@@ -1,6 +1,7 @@
 /* eslint-disable react/prop-types */
 import { Icon } from "@iconify-icon/react";
 import { useTranslation } from "react-i18next";
+import { useBackToClose } from "../../../hooks/useBackToClose";
 
 const ConfirmModalShell = ({
     isOpen,
@@ -15,6 +16,8 @@ const ConfirmModalShell = ({
     confirmClass,
     cancelLabel = "Cancel",
 }) => {
+    useBackToClose(isOpen, onClose);
+
     if (!isOpen) return null;
 
     return (

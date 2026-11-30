@@ -1,10 +1,13 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useRef } from "react";
 import { Icon } from "@iconify-icon/react";
+import { useBackToClose } from "../../../hooks/useBackToClose";
 
 const AdminDrawer = ({ isOpen, onClose, title, children }) => {
     const scrollRef = useRef(null);
     const onCloseRef = useRef(onClose);
+
+    useBackToClose(isOpen, onClose);
 
     useEffect(() => {
         onCloseRef.current = onClose;
