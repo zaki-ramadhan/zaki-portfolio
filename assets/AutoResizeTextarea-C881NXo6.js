@@ -1,0 +1,2 @@
+import{j as i}from"./index-B8UjILVX.js";import{r as s}from"./vendor-react-Bxd4yIZ8.js";const c=({value:t="",className:o="",style:a,...n})=>{const r=s.useRef(null);return s.useLayoutEffect(()=>{const e=r.current;!e||!t||(e.style.height="auto",e.style.height=`${e.scrollHeight}px`)},[t]),i.jsx("textarea",{ref:r,value:t,style:a,className:`overflow-hidden resize-none ${o}`,...n})};export{c as A};
+//# sourceMappingURL=AutoResizeTextarea-C881NXo6.js.map
