@@ -19,6 +19,20 @@ const Home = () => {
         }
     }, [hash]);
 
+    useEffect(() => {
+        const clearHashOnManualScroll = () => {
+            if (window.location.hash) {
+                window.history.replaceState(null, "", window.location.pathname + window.location.search);
+            }
+        };
+        window.addEventListener("wheel", clearHashOnManualScroll, { passive: true });
+        window.addEventListener("touchmove", clearHashOnManualScroll, { passive: true });
+        return () => {
+            window.removeEventListener("wheel", clearHashOnManualScroll);
+            window.removeEventListener("touchmove", clearHashOnManualScroll);
+        };
+    }, []);
+
     return (
         <div id="home">
             <TopHeader />

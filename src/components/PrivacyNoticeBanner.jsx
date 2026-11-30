@@ -122,7 +122,7 @@ const PrivacyNoticeBanner = () => {
                                         animate={shouldReduceMotion ? { opacity: 1 } : { opacity: 1, y: 0 }}
                                         exit={shouldReduceMotion ? { opacity: 0 } : { opacity: 0, y: -8 }}
                                         transition={{ duration: 0.4, delay: 0.06, ease: EASE_OUT }}
-                                        className="text-xl sm:text-2xl font-medium text-white leading-snug tracking-tight"
+                                        className="text-3xl font-medium text-white leading-snug tracking-tight"
                                     >
                                         {currentSlide.title}
                                     </motion.h2>

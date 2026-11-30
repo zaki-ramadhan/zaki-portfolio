@@ -66,6 +66,8 @@ const TopHeader = () => {
 		>
 			{/* Tombol Close */}
 			<button
+				type="button"
+				aria-label={t("common.close", { defaultValue: "Close banner" })}
 				onClick={() => setClosed(true)}
 				className="absolute right-4 top-2.5 text-white hover:text-gray-600 active:text-gray-600 transition-all font-Archivo"
 			>

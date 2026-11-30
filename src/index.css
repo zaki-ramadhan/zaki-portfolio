@@ -51,8 +51,11 @@ html {
 
 @utility container {
   margin-inline: auto;
-  padding-inline: 1.5rem;
+  padding-inline: 0.75rem;
   width: 100%;
+  @media (min-width: 768px) {
+    padding-inline: 1.5rem;
+  }
 }
 
 @utility scrollbar-none {

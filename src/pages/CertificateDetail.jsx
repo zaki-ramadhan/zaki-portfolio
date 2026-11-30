@@ -32,6 +32,19 @@ const CertificateDetail = () => {
         setImgError(false);
     }, [normalizedFileUrl]);
 
+    useEffect(() => {
+        window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    }, [id]);
+
+    useEffect(() => {
+        if (!cert?.title) return;
+        const prevTitle = document.title;
+        document.title = `${cert.title} — Zaki Ramadhan`;
+        return () => {
+            document.title = prevTitle;
+        };
+    }, [cert?.title]);
+
     if (loading) return (
         <div className="min-h-screen bg-stone-950 flex flex-col items-center justify-center text-white gap-4">
             <div className="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>

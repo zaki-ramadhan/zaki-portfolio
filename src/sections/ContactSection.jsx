@@ -20,7 +20,7 @@ export default function ContactSection() {
     } = useContactForm();
 
     return (
-        <section id="contact" className="container mx-auto pt-4 pb-16 px-4">
+        <section id="contact" className="container mx-auto pt-4 pb-16">
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-6 items-start">
                 {/* Heading & Subtitle */}
                 <AnimatedContent direction="horizontal" reverse distance={24} className="lg:col-span-4 flex flex-col space-y-4">

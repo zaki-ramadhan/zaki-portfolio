@@ -95,7 +95,7 @@ const MainHeader = ({ children }) => {
 					: "bg-transparent border-transparent"
 				}`}
 			>
-				<div className="container mx-auto px-5 md:px-12 lg:px-14 flex justify-between items-center gap-3">
+				<div className="container mx-auto px-3 md:px-12 lg:px-14 flex justify-between items-center gap-3">
 					<div className="dev-name hidden md:flex items-center gap-1.5 flex-1 min-w-0">
 						<h1 className="text-lg md:text-xl lg:text-base font-medium text-white shrink-0">
 							Zaki R,

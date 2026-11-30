@@ -66,10 +66,15 @@ const ProjectGalleryModal = ({ project, onClose }) => {
 
     const gridColsClass =
         images.length === 1
-            ? (hasPortrait ? "grid-cols-1 max-w-[220px] mx-auto" : "grid-cols-1")
+            ? (hasPortrait ? "sm:grid-cols-1 max-w-[220px] mx-auto" : "sm:grid-cols-1")
             : images.length === 2
-                ? (hasPortrait ? "grid-cols-2 max-w-md mx-auto" : "grid-cols-1 sm:grid-cols-2")
-                : (hasPortrait ? "grid-cols-2 sm:grid-cols-3" : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3");
+                ? (hasPortrait ? "sm:grid-cols-2 max-w-md mx-auto" : "sm:grid-cols-2")
+                : (hasPortrait ? "sm:grid-cols-3" : "sm:grid-cols-2 lg:grid-cols-3");
+
+    const mobileGalleryClass =
+        images.length > 3
+            ? "grid-flow-col grid-rows-3 auto-cols-[82%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+            : "grid-cols-1";
 
     return (
         <div
@@ -120,9 +125,7 @@ const ProjectGalleryModal = ({ project, onClose }) => {
                 {/* Responsive Gallery Grid */}
                 <div className="p-4 sm:p-6 space-y-5">
                     <div
-                        className={`grid gap-3 grid-flow-col ${
-                            images.length >= 3 ? "grid-rows-3" : images.length === 2 ? "grid-rows-2" : "grid-rows-1"
-                        } auto-cols-[82%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2 sm:grid-flow-row sm:grid-rows-none sm:overflow-visible sm:pb-0 ${gridColsClass}`}
+                        className={`grid gap-3 ${mobileGalleryClass} sm:grid-flow-row sm:grid-rows-none sm:auto-cols-auto sm:overflow-visible sm:pb-0 ${gridColsClass}`}
                     >
                         {images.map((src, idx) => {
                             const isItemPortrait = Boolean(portraitMap[idx]);
