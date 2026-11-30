@@ -28,7 +28,7 @@ const ID_IT_TERMS_RULE = [
     `Write natural, formal, neutral Indonesian used by software engineers.`,
     `NEVER use imperative or promotional verbs (e.g. "Jelajahi", "Lakukan", "Terima", "Nikmati", "Komunikasikan", "Proses").`,
     `For feature items, ALWAYS use neutral noun phrases describing functional capabilities (e.g. "Pemesanan menu katering dan manajemen transaksi", "Pelacakan status pesanan secara real-time"), NOT commands.`,
-    `NEVER translate common IT/software engineering terms literally into Indonesian—keep them in English`,
+    `NEVER translate common IT/software engineering terms literally into Indonesian, keep them in English`,
     `(e.g. backend, frontend, full-stack, API, REST API, RESTful API, GraphQL, webhook, dashboard, real-time, cache, caching,`,
     `authentication, authorization, OAuth, JWT, role-based access, responsive, dark mode, database, query, migration,`,
     `deployment, CI/CD, Docker, UI/UX, state management, drag-and-drop, SSR, SEO, CRUD, payment gateway, cloud).`,
@@ -163,10 +163,10 @@ export const extractFeaturesFromReadme = async ({
     const targetLabel = LANG_LABELS[targetLang] || targetLang;
     const systemInstruction = [
         `You extract high-value, user-facing or technical software features from a GitHub README into ${targetLabel}.`,
-        `Do NOT copy README wording verbatim—rewrite each feature into a formal, concise, neutral portfolio capability statement (8-14 words each, at most ${maxPoints} items) with zero marketing fluff.`,
+        `Do NOT copy README wording verbatim; rewrite each feature into a formal, concise, neutral portfolio capability statement (8-14 words each, at most ${maxPoints} items) with zero marketing fluff.`,
         FEATURE_STYLE_RULE,
         `Include ONLY concrete capabilities, business/CRUD workflows, auth/security mechanisms, data/API integrations, non-trivial search/filtering, or purposeful content/data presentation.`,
-        `For static sites or landing pages: summarize what core information/data is presented and its user goal (e.g. course benefits, pricing, testimonials, and registration CTA flow) into 1-2 cohesive points—never pad to reach ${maxPoints} items.`,
+        `For static sites or landing pages: summarize what core information/data is presented and its user goal (e.g. course benefits, pricing, testimonials, and registration CTA flow) into 1-2 cohesive points, never pad to reach ${maxPoints} items.`,
         ANTI_SLOP_FEATURES_RULE,
         `Do not invent features not explicitly supported by the README, and return fewer points (or []) if no substantive capabilities exist.`,
         targetLang === "id" ? ID_IT_TERMS_RULE : ``,

@@ -23,7 +23,7 @@ const ExperienceForm = ({ isDrawerOpen = false, formData, onInputChange, setForm
         () =>
             certificates.map((c) => ({
                 value: c.id,
-                label: c.issuer ? `${c.title} — ${c.issuer}` : c.title,
+                label: c.issuer ? `${c.title} - ${c.issuer}` : c.title,
             })),
         [certificates]
     );

@@ -123,9 +123,9 @@ const ExperienceFileImport = ({ existingExperiences = [], onExtracted, showNotif
                         const isSelected = selectedIdx === idx;
                         const period = item.startYear
                             ? item.isCurrent
-                                ? `${item.startYear}–Present`
+                                ? `${item.startYear} - Present`
                                 : item.endYear && item.endYear !== item.startYear
-                                    ? `${item.startYear}–${item.endYear}`
+                                    ? `${item.startYear} - ${item.endYear}`
                                     : item.startYear
                             : "";
                         const metaParts = [
@@ -148,7 +148,7 @@ const ExperienceFileImport = ({ existingExperiences = [], onExtracted, showNotif
                                 <div className="min-w-0">
                                     <p className="text-sm font-medium truncate">{item.role_en || "Untitled Role"}</p>
                                     <p className="text-sm text-stone-400 truncate">
-                                        {metaParts.join(" · ")}
+                                        {metaParts.join(" | ")}
                                     </p>
                                 </div>
                                 <span

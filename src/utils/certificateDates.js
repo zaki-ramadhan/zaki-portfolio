@@ -38,7 +38,7 @@ export const getCertificateMonth = (cert) => {
 
 export const formatCertificateDate = (cert, lang = "en", { includeValidity = false } = {}) => {
     if (includeValidity && cert?.validFrom && cert?.validUntil) {
-        return `${cert.validFrom} – ${cert.validUntil}`;
+        return `${cert.validFrom} - ${cert.validUntil}`;
     }
     const year = cert?.date ? String(cert.date) : "";
     const monthNum = getCertificateMonth(cert);

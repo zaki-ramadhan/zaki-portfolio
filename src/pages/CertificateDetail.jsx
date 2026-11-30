@@ -39,7 +39,7 @@ const CertificateDetail = () => {
     useEffect(() => {
         if (!cert?.title) return;
         const prevTitle = document.title;
-        document.title = `${cert.title} — Zaki Ramadhan`;
+        document.title = `${cert.title} - Zaki Ramadhan`;
         return () => {
             document.title = prevTitle;
         };
