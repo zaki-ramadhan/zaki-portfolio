@@ -144,7 +144,7 @@ const id = {
 		title: "Tentang & Pengalaman",
 		viewCertificate: "Lihat Sertifikat",
 		bioLabel: "Profil",
-		bioText: "Saya seorang Full-Stack Web dan Android Developer yang membantu tim dan klien mewujudkan ide menjadi aplikasi web dan mobile siap pakai dengan antarmuka rapi dan backend yang andal",
+		bioText: "Saya seorang Full-Stack Web dan Android Developer yang berdomisili di Cirebon, Jawa Barat, Indonesia, sedang menempuh pendidikan Rekayasa Perangkat Lunak di Politeknik Negeri Indramayu dengan fokus membangun aplikasi web dan mobile yang andal dari sisi antarmuka hingga sistem",
 		education: {
 			school: "Politeknik Negeri Indramayu",
 			major: "D3 Teknik Informatika",

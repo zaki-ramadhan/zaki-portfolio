@@ -11,9 +11,14 @@ import FadeContent from "@components/animations/FadeContent";
 import BorderHighlight from "@components/ui/BorderHighlight";
 import DotGridReveal from "@components/ui/DotGridReveal";
 import ProtectedImage from "@components/ui/ProtectedImage";
+import PixelSwap from "@components/animations/PixelSwap";
+import graduationPhoto from "@assets/images/me_graduation.webp";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 const AboutSection = () => {
     const { t, i18n } = useTranslation();
+    const isMobile = useIsMobile();
+    const [hasInteracted, setHasInteracted] = useState(false);
     const [dbExperiences, setDbExperiences] = useState([]);
     const [validCertIds, setValidCertIds] = useState(() => new Set());
     const lang = i18n.language?.startsWith("id") ? "id" : "en";
@@ -88,16 +93,52 @@ const AboutSection = () => {
                                 </p>
                             </div>
 
-                            {/* Full-Bleed Bottom Photo (4:3 Landscape, Desaturated) + Floating Education Card */}
+                            {/* Full-Bleed Bottom Photo (4:3 Landscape, Pixel Swap on Hover/Tap) + Floating Education Card */}
                             <div className="relative w-full aspect-[4/3] overflow-hidden select-none">
-                                <ProtectedImage
-                                    src={`${import.meta.env.BASE_URL}polindra.webp`}
-                                    alt="Politeknik Negeri Indramayu"
-                                    loading="eager"
-                                    wrapperClassName="w-full h-full"
-                                    className="w-full h-full object-cover object-center grayscale contrast-105"
+                                <PixelSwap
+                                    pattern="pointer"
+                                    pixelSize={48}
+                                    pixelRadius={0}
+                                    duration={400}
+                                    pixelDuration={350}
+                                    randomness={0.2}
+                                    bounce={0.3}
+                                    trigger={isMobile ? "click" : "hover"}
+                                    onActiveChange={() => setHasInteracted(true)}
+                                    gap={0}
+                                    pixelScale={0}
+                                    pixelSpin={0}
+                                    intro
+                                    aspectRatio="4 / 3"
+                                    className="w-full h-full"
+                                    firstContent={
+                                        <ProtectedImage
+                                            src={`${import.meta.env.BASE_URL}polindra.webp`}
+                                            alt="Politeknik Negeri Indramayu"
+                                            loading="eager"
+                                            wrapperClassName="w-full h-full"
+                                            className="w-full h-full object-cover object-center grayscale contrast-105"
+                                        />
+                                    }
+                                    secondContent={
+                                        <ProtectedImage
+                                            src={graduationPhoto}
+                                            alt="Zaki Ramadhan Graduation"
+                                            loading="eager"
+                                            wrapperClassName="w-full h-full"
+                                            className="w-full h-full object-cover object-[50%_18%] grayscale contrast-95 brightness-95"
+                                        />
+                                    }
                                 />
                                 <div className="pointer-events-none absolute inset-0 z-10 bg-gradient-to-b from-stone-900/50 via-transparent to-black/75" />
+                                {!hasInteracted && (
+                                    <div
+                                        aria-hidden="true"
+                                        className="pointer-events-none absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/55 backdrop-blur-md border border-white/15 flex items-center justify-center text-white/90 shadow-lg animate-pulse"
+                                    >
+                                        <Icon icon="lucide:mouse-pointer-click" width="18" />
+                                    </div>
+                                )}
 
                                 <div className="absolute bottom-3 inset-x-3 z-10 p-3.5 rounded-2xl bg-stone-950/75 backdrop-blur-md border border-white/10 flex flex-wrap items-center justify-between gap-2">
                                     <div className="min-w-0">
@@ -105,7 +146,7 @@ const AboutSection = () => {
                                             {t("aboutSection.education.major")}
                                         </h3>
                                         <p className="text-sm text-stone-300 truncate">
-                                            {t("aboutSection.education.school")} | {t("aboutSection.education.year")}
+                                            {t("aboutSection.education.school")}, {t("aboutSection.education.year")}
                                         </p>
                                     </div>
                                     <span className="text-sm font-medium text-additional shrink-0">
@@ -190,21 +231,20 @@ const AboutSection = () => {
                                             </FadeContent>
                                             <ol className="sm:col-span-8 relative border-l border-white/15 pl-4 space-y-2.5 self-end">
                                                 {item.highlights.map((point, i) => (
-                                                    <AnimatedContent
-                                                        key={i}
-                                                        direction="horizontal"
-                                                        distance={14}
-                                                        delay={baseDelay + 0.16 + i * 0.07}
-                                                        duration={0.4}
-                                                    >
-                                                        <li className="relative text-sm text-stone-300 leading-relaxed font-light">
+                                                    <li key={i} className="relative text-sm text-stone-300 leading-relaxed font-light">
+                                                        <AnimatedContent
+                                                            direction="horizontal"
+                                                            distance={14}
+                                                            delay={baseDelay + 0.16 + i * 0.07}
+                                                            duration={0.4}
+                                                        >
                                                             <span
                                                                 aria-hidden="true"
-                                                                className="absolute -left-[20.5px] top-1.5 w-2 h-2 rounded-full border border-additional/80 bg-stone-950"
+                                                                className="inline-block absolute -left-[20.5px] top-1.5 w-2 h-2 rounded-full border border-additional/80 bg-stone-950"
                                                             />
                                                             {point}
-                                                        </li>
-                                                    </AnimatedContent>
+                                                        </AnimatedContent>
+                                                    </li>
                                                 ))}
                                             </ol>
                                         </div>
