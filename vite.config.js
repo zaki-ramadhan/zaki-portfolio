@@ -11,6 +11,18 @@ const __dirname = path.dirname(__filename);
 export default defineConfig(({ mode }) => ({
 	plugins: [react(), tailwindcss()],
 	base: mode === 'production' ? "/zaki-portfolio/" : "/",
+	build: {
+		sourcemap: true,
+		rollupOptions: {
+			output: {
+				manualChunks: {
+					"vendor-react": ["react", "react-dom", "react-router-dom"],
+					"vendor-firebase": ["firebase/app", "firebase/firestore", "firebase/storage"],
+					"vendor-motion": ["motion"],
+				},
+			},
+		},
+	},
 	server: {
 		hmr: true,
 	},

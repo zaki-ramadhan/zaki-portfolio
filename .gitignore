@@ -28,3 +28,6 @@ dist-ssr
 
 # Agent rules & local config
 .agents/
+
+# Generated tech-stack-icons SVGs (built via scripts/extract-tech-icons.mjs)
+public/tech-icons/
