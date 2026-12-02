@@ -1,0 +1,2 @@
+import{j as s}from"./index-DUrnGQoX.js";const i=(r="")=>{const e=r.trim();return e.includes(":")?e.split(":").pop().replace(/-icon$/,""):e},l=({icon:r,className:e="w-6 h-6",style:n})=>{if(!r)return null;const t=i(r);return s.jsx("img",{src:`/zaki-portfolio/tech-icons/${t}.svg`,alt:t,loading:"lazy",decoding:"async",draggable:!1,onError:o=>{o.currentTarget.style.visibility="hidden"},className:`shrink-0 object-contain select-none ${e}`,style:n},t)};export{l as T};
+//# sourceMappingURL=TechLogo-BXhqmogc.js.map
