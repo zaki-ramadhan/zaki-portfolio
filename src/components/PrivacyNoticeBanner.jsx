@@ -110,8 +110,8 @@ const PrivacyNoticeBanner = () => {
                         <Icon icon="lucide:x" width="18" />
                     </button>
 
-                    <div className="relative z-10 flex flex-col gap-5 pr-6 sm:pr-8">
-                        <div className="space-y-1.5 max-w-2xl">
+                    <div className="relative z-10 flex flex-col gap-5">
+                        <div className="space-y-1.5 max-w-2xl pr-7 sm:pr-8">
                             <AnimatePresence mode="wait">
                                 <motion.div
                                     key={`header-${safeIndex}`}
@@ -140,14 +140,18 @@ const PrivacyNoticeBanner = () => {
                         </div>
 
                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
-                            {(currentSlide.pills || []).map((pillText, idx) => (
+                            {(currentSlide.pills || []).map((pillText, idx) => {
+                                const isSecondMobile = idx % 2 === 1;
+                                return (
                                 <motion.div
                                     key={idx}
                                     initial={shouldReduceMotion ? false : { opacity: 0, y: 14, scale: 0.97 }}
                                     whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
                                     viewport={{ once: true, amount: 0.15 }}
                                     transition={{ duration: 0.5, delay: 0.22 + idx * 0.09, ease: EASE_OUT }}
-                                    className="relative flex items-center gap-3 rounded-2xl bg-black/45 backdrop-blur-md border border-white/10 p-3 overflow-hidden"
+                                    className={`relative flex items-center gap-3 rounded-2xl bg-black/45 backdrop-blur-md border border-white/10 p-3 overflow-hidden ${
+                                        isSecondMobile ? "flex-row-reverse md:flex-row" : ""
+                                    }`}
                                 >
                                     {!shouldReduceMotion && (
                                         <motion.span
@@ -178,7 +182,7 @@ const PrivacyNoticeBanner = () => {
                                             </motion.span>
                                         </AnimatePresence>
                                     </div>
-                                    <div className="min-w-0 flex-1 overflow-hidden">
+                                    <div className={`min-w-0 flex-1 overflow-hidden ${isSecondMobile ? "text-right md:text-left" : ""}`}>
                                         <AnimatePresence mode="wait">
                                             <motion.p
                                                 key={`text-${safeIndex}-${idx}`}
@@ -193,7 +197,8 @@ const PrivacyNoticeBanner = () => {
                                         </AnimatePresence>
                                     </div>
                                 </motion.div>
-                            ))}
+                                );
+                            })}
                         </div>
                     </div>
                 </motion.div>

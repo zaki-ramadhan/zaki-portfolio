@@ -43,7 +43,12 @@ const MainHeader = ({ children }) => {
 		setIsMobileMenuOpen(false);
 	};
 
-	useBackToClose(isMobileMenuOpen, closeMobileMenu);
+	const suppressBackOnNavigate = useBackToClose(isMobileMenuOpen, closeMobileMenu);
+
+	const handleMobileNavClick = () => {
+		suppressBackOnNavigate();
+		setIsMobileMenuOpen(false);
+	};
 
 	useEffect(() => {
 		if (isMobileMenuOpen) {
@@ -55,13 +60,13 @@ const MainHeader = ({ children }) => {
 	}, [isMobileMenuOpen]);
 
 	const navLinks = (isMobile = false) => (
-		<ul className={`${isMobile ? 'space-y-2' : 'hidden md:flex md:gap-7 lg:gap-12 text-secondary text-lg *:hover:text-white *:active:text-white *:duration-100 lg:text-base'}`}>
+		<ul className={`${isMobile ? 'divide-y divide-white/10' : 'hidden md:flex md:gap-7 lg:gap-12 text-secondary text-lg *:hover:text-white *:active:text-white *:duration-100 lg:text-base'}`}>
 			{navigationData.map((navItem, index) => (
 				<li key={index}>
 					<a 
 						href={`${import.meta.env.BASE_URL}${navItem.href}`} 
-						onClick={isMobile ? closeMobileMenu : undefined}
-						className={isMobile ? "group flex items-center justify-between py-3 px-2 rounded-xl hover:bg-white/5 transition-all text-2xl font-medium text-white" : ""}
+						onClick={isMobile ? handleMobileNavClick : undefined}
+						className={isMobile ? "group flex items-center justify-between py-3.5 px-2 rounded-xl hover:bg-white/5 transition-all text-2xl font-medium text-white" : ""}
 					>
 						{t(navItem.labelKey)}
 						{isMobile && <Icon icon="solar:arrow-right-up-linear" width="22" className="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
@@ -72,13 +77,10 @@ const MainHeader = ({ children }) => {
 				<li>
 					<Link 
 						to="/0/admin" 
-						onClick={isMobile ? closeMobileMenu : undefined} 
-						className={`transition-all flex items-center gap-2 ${isMobile ? 'group justify-between py-3 px-2 rounded-xl hover:bg-white/5 text-2xl font-medium text-white' : 'text-additional hover:text-white'}`}
+						onClick={isMobile ? handleMobileNavClick : undefined} 
+						className={`transition-all flex items-center gap-2 ${isMobile ? 'group justify-between py-3.5 px-2 rounded-xl hover:bg-white/5 text-2xl font-medium text-white' : 'text-additional hover:text-white'}`}
 					>
-						<div className="flex items-center gap-2.5">
-							<Icon icon="solar:shield-user-linear" width={isMobile ? "22" : "18"} className="text-additional" />
-							{t("header.dashboard")}
-						</div>
+						<span>{t("header.dashboard")}</span>
 						{isMobile && <Icon icon="solar:arrow-right-up-linear" width="22" className="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
 					</Link>
 				</li>

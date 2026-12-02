@@ -23,7 +23,7 @@ const WorkflowSection = () => {
                     <span className="inline w-full grow h-[0.05rem] bg-gradient-to-r from-stone-400 from-20% to-stone-200/0 ml-4" />
                 </AnimatedContent>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-y-4 md:gap-y-12 md:gap-x-12 lg:gap-x-16 items-stretch">
+                <div className="grid grid-cols-1 gap-y-2 md:grid-cols-2 md:gap-y-12 md:gap-x-12 lg:gap-x-16 items-stretch">
                     {workflowSteps.map((item, idx) => (
                         <AnimatedContent
                             key={item.step}

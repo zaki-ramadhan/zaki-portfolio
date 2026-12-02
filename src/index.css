@@ -135,11 +135,11 @@ img {
 }
 
 @keyframes workflow-arrow {
-  0%, 22% {
+  0%, 56% {
     opacity: 0.18;
     transform: translateY(-2px) scale(0.92);
   }
-  45%, 72% {
+  66%, 82% {
     opacity: 1;
     transform: translateY(0) scale(1.06);
   }

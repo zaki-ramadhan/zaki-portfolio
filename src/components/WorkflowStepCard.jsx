@@ -3,22 +3,24 @@ import { Icon } from "@iconify-icon/react";
 import { useTranslation } from "react-i18next";
 import { useWorkflowHover } from "../hooks/useWorkflowHover";
 import BorderHighlight from "./ui/BorderHighlight";
+import { MobileZigzagConnector } from "./WorkflowMobileConnectors";
 
 const WorkflowStepCard = ({ item, index, isLast = false }) => {
     const { t } = useTranslation();
     const { handleMouseMove, handleMouseLeave } = useWorkflowHover();
     const isAccent = index === 0 || index === 3;
     const isLeftCol = index % 2 === 0;
+    const mobileCardWidthClass = `w-[92%] md:w-full ${isLeftCol ? "mr-auto" : "ml-auto"}`;
 
     return (
-        <div className="relative h-full">
+        <div className="relative flex flex-col md:block md:h-full">
             <div
                 onMouseMove={handleMouseMove}
                 onMouseLeave={handleMouseLeave}
                 style={{
                     transform: "perspective(900px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg))",
                 }}
-                className={`group/step relative flex items-stretch gap-4 p-4 sm:p-5 rounded-3xl border overflow-hidden transition-all duration-300 ease-out h-full md:min-h-[9.5rem] ${
+                className={`group/step relative flex items-stretch gap-4 p-4 sm:p-5 rounded-3xl border overflow-hidden transition-all duration-300 ease-out md:h-full md:min-h-[9.5rem] ${mobileCardWidthClass} ${
                     isAccent
                         ? "bg-additional/[0.08] border-additional/25 hover:border-additional/40 hover:bg-additional/[0.11]"
                         : "bg-stone-900/45 border-white/10 hover:border-white/20 hover:bg-stone-900/65"
@@ -150,65 +152,9 @@ const WorkflowStepCard = ({ item, index, isLast = false }) => {
                 </div>
             )}
 
-            {/* Mobile Vertical Connector */}
+            {/* Mobile Connector */}
             {!isLast && (
-                <div
-                    aria-hidden="true"
-                    className="md:hidden flex justify-center py-1"
-                >
-                    <div className="flex flex-col items-center">
-                        <svg width="16" height="26" viewBox="0 0 16 26" fill="none">
-                            <defs>
-                                <linearGradient id={`flow-m-${index}`} x1="0%" y1="0%" x2="0%" y2="100%">
-                                    <stop offset="0%" stopColor="#c4b1ac" stopOpacity="0.2" />
-                                    <stop offset="100%" stopColor="#ebe0dd" stopOpacity="0.95" />
-                                </linearGradient>
-                                <mask id={`flow-m-mask-${index}`}>
-                                    <line
-                                        x1="8"
-                                        y1="0"
-                                        x2="8"
-                                        y2="24"
-                                        stroke="white"
-                                        strokeWidth="4"
-                                        strokeDasharray="5 5"
-                                        strokeLinecap="round"
-                                    />
-                                </mask>
-                            </defs>
-                            <line
-                                x1="8"
-                                y1="0"
-                                x2="8"
-                                y2="24"
-                                stroke="#c4b1ac"
-                                strokeOpacity="0.16"
-                                strokeWidth="2"
-                                strokeDasharray="5 5"
-                                strokeLinecap="round"
-                            />
-                            <line
-                                x1="8"
-                                y1="0"
-                                x2="8"
-                                y2="24"
-                                pathLength="100"
-                                mask={`url(#flow-m-mask-${index})`}
-                                stroke={`url(#flow-m-${index})`}
-                                strokeWidth="2.2"
-                                strokeLinecap="round"
-                                className="animate-workflow-progress"
-                                style={{ animationDelay: `${index * 0.45}s` }}
-                            />
-                        </svg>
-                        <Icon
-                            icon="solar:alt-arrow-down-bold"
-                            width="14"
-                            style={{ animationDelay: `${index * 0.45}s` }}
-                            className="-mt-1.5 text-additional/90 animate-workflow-arrow"
-                        />
-                    </div>
-                </div>
+                <MobileZigzagConnector index={index} isLeftCol={isLeftCol} />
             )}
         </div>
     );
