@@ -76,7 +76,7 @@ const ProjectGalleryModal = ({ project, onClose }) => {
 
     const mobileGalleryClass =
         images.length > 3
-            ? "grid-flow-col grid-rows-3 auto-cols-[82%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+            ? "grid-flow-col grid-rows-3 auto-cols-[82%] overflow-x-auto overflow-y-hidden touch-pan-x snap-x snap-mandatory scrollbar-none py-1 -my-1"
             : "grid-cols-1";
 
     return (

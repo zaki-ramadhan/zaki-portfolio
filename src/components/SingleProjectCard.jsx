@@ -90,7 +90,7 @@ export const SingleProjectCard = ({
         style={customBgStyle}
         className={`project-card group relative h-full w-full min-w-0 ${hasCustomBg ? "" : `bg-radial-[at_100%_-40%] ${bgColor} to-60%`} ${
           !is_image ? "p-5 sm:p-6" : ""
-        } ${className} rounded-4xl flex flex-col border border-additional/10 overflow-hidden`}
+        } ${className} rounded-3xl md:rounded-4xl flex flex-col border border-additional/10 overflow-hidden`}
       >
         <ProjectPreviewStage
           preview={project.preview}

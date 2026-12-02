@@ -15,6 +15,7 @@ export const useBackToClose = (isOpen, onClose) => {
 
 	const pushedRef = useRef(false);
 	const closedByPopstateRef = useRef(false);
+	const suppressBackRef = useRef(false);
 	const urlAtPushRef = useRef("");
 
 	useEffect(() => {
@@ -23,6 +24,7 @@ export const useBackToClose = (isOpen, onClose) => {
 		const id = nextOverlayId++;
 		pushedRef.current = false;
 		closedByPopstateRef.current = false;
+		suppressBackRef.current = false;
 
 		const pushTimer = setTimeout(() => {
 			const currentState =
@@ -53,6 +55,7 @@ export const useBackToClose = (isOpen, onClose) => {
 			if (
 				pushedRef.current &&
 				!closedByPopstateRef.current &&
+				!suppressBackRef.current &&
 				window.location.href === urlAtPushRef.current &&
 				window.history.state?.[OVERLAY_KEY] === id
 			) {
@@ -63,5 +66,9 @@ export const useBackToClose = (isOpen, onClose) => {
 			}
 		};
 	}, [isOpen]);
+
+	return () => {
+		suppressBackRef.current = true;
+	};
 };
 

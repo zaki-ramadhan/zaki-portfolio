@@ -4,7 +4,9 @@ import { Suspense, useEffect, useRef, useState } from "react";
 const LazySection = ({ id, minHeight = 280, children }) => {
 	const [shouldRender, setShouldRender] = useState(() => {
 		if (typeof window === "undefined") return false;
-		return Boolean(id && window.location.hash === `#${id}`);
+		if (id && window.location.hash === `#${id}`) return true;
+		const returnSection = sessionStorage.getItem("home_return_section");
+		return returnSection === "certificates" && id !== "contact";
 	});
 	const containerRef = useRef(null);
 

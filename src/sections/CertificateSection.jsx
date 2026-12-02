@@ -92,9 +92,9 @@ export default function CertificateSection() {
                 ref={scrollRef}
                 className={`grid ${
                     filtered.length > 2
-                        ? "grid-flow-col grid-rows-2 auto-cols-[84%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+                        ? "grid-flow-col grid-rows-2 auto-cols-[84%] overflow-x-auto overflow-y-hidden touch-pan-x snap-x snap-mandatory scrollbar-none py-1 -my-1"
                         : "grid-cols-1"
-                } gap-4 md:grid-flow-row md:grid-rows-none md:grid-cols-2 xl:grid-cols-3 md:overflow-visible md:pb-0`}
+                } gap-4 md:grid-flow-row md:grid-rows-none md:grid-cols-2 xl:grid-cols-3 md:overflow-visible md:py-0 md:my-0`}
             >
                 {(isMobile ? filtered : displayCertificates).map((cert, i) => (
                     <div key={cert.id || i} className="snap-start min-w-0 flex">

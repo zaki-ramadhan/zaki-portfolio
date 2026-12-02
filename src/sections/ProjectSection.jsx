@@ -129,9 +129,9 @@ export default function ProjectSection() {
                 ref={scrollRef}
                 className={`grid ${
                     filteredProjects.length > 2
-                        ? "grid-flow-col grid-rows-2 auto-cols-[86%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+                        ? "grid-flow-col grid-rows-2 auto-cols-[86%] overflow-x-auto overflow-y-hidden touch-pan-x snap-x snap-mandatory scrollbar-none py-1 -my-1"
                         : "grid-cols-1"
-                } gap-4 md:grid-flow-row md:grid-rows-none md:grid-cols-1 lg:grid-cols-2 md:overflow-visible md:pb-0`}
+                } gap-4 md:grid-flow-row md:grid-rows-none md:grid-cols-1 lg:grid-cols-2 md:overflow-visible md:py-0 md:my-0`}
             >
                 <ProjectCard 
                     projects={isMobile ? filteredProjects : displayProjects}

@@ -46,11 +46,11 @@ const CertificateDetail = () => {
     }, [cert?.title]);
 
     if (loading) return (
-        <div className="min-h-screen bg-stone-950 flex flex-col items-center justify-center text-white gap-4">
-            <div className="w-12 h-12 border-4 border-emerald-500/20 border-t-emerald-500 rounded-full animate-spin"></div>
-            <p className="font-Archivo animate-pulse text-stone-400 text-sm font-medium">Preparing viewer...</p>
+        <div className="min-h-screen bg-stone-950 flex items-center justify-center">
+            <div className="w-10 h-10 border-4 border-additional/30 border-t-additional rounded-full animate-spin" />
         </div>
     );
+    if (!cert) return null;
 
     return (
         <div className="min-h-screen bg-stone-950 text-white font-Archivo flex flex-col selection:bg-additional/30">

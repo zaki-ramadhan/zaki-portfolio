@@ -3,10 +3,12 @@ import { Icon } from "@iconify-icon/react";
 import ProjectSkeleton from "./ProjectSkeleton";
 import AnimatedContent from "./animations/AnimatedContent";
 import SingleProjectCard from "./SingleProjectCard";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 export { SingleProjectCard };
 
 const ProjectCard = ({ is_image, className, projects = [], isLoading = false, onSelectProject }) => {
+  const isMobile = useIsMobile();
   return (
     <>
       {isLoading && projects.length === 0 ? (
@@ -30,8 +32,8 @@ const ProjectCard = ({ is_image, className, projects = [], isLoading = false, on
                     <AnimatedContent
                         key={project.id || project.name}
                         delay={(index % 4) * 0.07}
-                        distance={22}
-                        className={`min-w-0 overflow-hidden ${
+                        distance={isMobile ? 0 : 22}
+                        className={`min-w-0 ${
                             isOrphanLast ? "lg:col-span-2 lg:w-[calc(50%-0.5rem)] lg:mx-auto w-full" : ""
                         }`}
                     >

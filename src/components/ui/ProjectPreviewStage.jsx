@@ -95,8 +95,8 @@ const ProjectPreviewStage = ({
                         style={sideShadow}
                         className={
                             isPortrait
-                                ? "absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top rounded-3xl md:rounded-2xl pointer-events-none select-none scale-[0.83] -translate-x-[72%] sm:-translate-x-[82%] translate-y-7 sm:translate-y-9 -rotate-3 opacity-75 brightness-85"
-                                : "absolute inset-0 w-full rounded-3xl md:rounded-2xl pointer-events-none select-none scale-[0.94] -translate-x-10 sm:-translate-x-14 translate-y-4 sm:translate-y-5 opacity-45 brightness-75"
+                                ? "absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top rounded-2xl pointer-events-none select-none scale-[0.83] -translate-x-[72%] sm:-translate-x-[82%] translate-y-7 sm:translate-y-9 -rotate-3 opacity-75 brightness-85"
+                                : "absolute inset-0 w-full rounded-2xl pointer-events-none select-none scale-[0.94] -translate-x-10 sm:-translate-x-14 translate-y-4 sm:translate-y-5 opacity-45 brightness-75"
                         }
                     />
                 </motion.div>
@@ -116,8 +116,8 @@ const ProjectPreviewStage = ({
                         style={sideShadow}
                         className={
                             isPortrait
-                                ? "absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top rounded-3xl md:rounded-2xl pointer-events-none select-none scale-[0.83] translate-x-[72%] sm:translate-x-[82%] translate-y-7 sm:translate-y-9 rotate-3 opacity-75 brightness-85"
-                                : "absolute inset-0 w-full rounded-3xl md:rounded-2xl pointer-events-none select-none scale-[0.94] translate-x-10 sm:translate-x-14 translate-y-4 sm:translate-y-5 opacity-35 brightness-75"
+                                ? "absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top rounded-2xl pointer-events-none select-none scale-[0.83] translate-x-[72%] sm:translate-x-[82%] translate-y-7 sm:translate-y-9 rotate-3 opacity-75 brightness-85"
+                                : "absolute inset-0 w-full rounded-2xl pointer-events-none select-none scale-[0.94] translate-x-10 sm:translate-x-14 translate-y-4 sm:translate-y-5 opacity-35 brightness-75"
                         }
                     />
                 </motion.div>
@@ -132,7 +132,7 @@ const ProjectPreviewStage = ({
                         src={preview}
                         onLoad={(e) => setIsPortrait(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)}
                         style={heroShadow}
-                        className={`pointer-events-none select-none rounded-3xl md:rounded-2xl ${imageClassName} ${
+                        className={`pointer-events-none select-none rounded-2xl ${imageClassName} ${
                             isPortrait
                                 ? `h-[155%] w-auto max-w-[72%] mx-auto object-contain object-top origin-top ${
                                       extraShots.length === 1 ? "translate-x-8 sm:translate-x-10" : ""
@@ -146,7 +146,7 @@ const ProjectPreviewStage = ({
                     />
                 </motion.div>
             ) : (
-                <div className="relative z-10 w-full h-full rounded-3xl md:rounded-2xl bg-stone-950/70 border border-white/10 flex flex-col items-center justify-center gap-2 text-stone-500 p-4 text-center select-none">
+                <div className="relative z-10 w-full h-full rounded-2xl bg-stone-950/70 border border-white/10 flex flex-col items-center justify-center gap-2 text-stone-500 p-4 text-center select-none">
                     <Icon icon="solar:gallery-wide-linear" width="28" />
                     <span className="text-sm font-medium">
                         {heroError ? "Preview image unavailable" : "Upload thumbnail in Media tab to preview"}

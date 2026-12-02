@@ -7,10 +7,12 @@ import { isCloudinaryPdf, getCloudinaryPdfSnapshot, isImageAsset } from "../util
 import { formatCertificateDate } from "../utils/certificateDates";
 import AnimatedContent from "./animations/AnimatedContent";
 import ProtectedImage from "./ui/ProtectedImage";
+import { useIsMobile } from "../hooks/useIsMobile";
 
 const CertificateCard = ({ cert, index }) => {
     const { t, i18n } = useTranslation();
     const navigate = useNavigate();
+    const isMobile = useIsMobile();
     const isImage = isImageAsset(cert.fileUrl, cert.fileType);
     const isPdfPreview = isCloudinaryPdf(cert.fileUrl);
     const previewUrl = getCloudinaryPdfSnapshot(cert.fileUrl);
@@ -19,7 +21,7 @@ const CertificateCard = ({ cert, index }) => {
     const extraSkillsCount = Math.max((cert.skills || []).length - 3, 0);
 
     return (
-        <AnimatedContent delay={(index % 3) * 0.07} distance={22} className="flex flex-col gap-1 h-full">
+        <AnimatedContent delay={(index % 3) * 0.07} distance={isMobile ? 0 : 22} className="flex flex-col gap-1 h-full">
             <div
                 onMouseMove={handleSpotlightMove}
                 className="group/card relative flex-1 bg-stone-900/45 border border-white/8 overflow-hidden flex flex-col rounded-3xl"
@@ -100,7 +102,10 @@ const CertificateCard = ({ cert, index }) => {
 
             {cert.fileUrl && (
                 <button
-                    onClick={() => navigate(`/certificate/${cert.id}`)}
+                    onClick={() => {
+                        sessionStorage.setItem("home_return_section", "certificates");
+                        navigate(`/certificate/${cert.id}`);
+                    }}
                     className="relative overflow-hidden group/btn w-full flex items-center justify-center gap-2 py-3.5 rounded-2xl bg-stone-900/75 hover:bg-stone-800/90 text-white text-sm font-medium transition-colors duration-300 border border-white/10 active:scale-[0.99] cursor-pointer shrink-0"
                 >
                     <span className="pointer-events-none absolute inset-0 animate-shiny-sweep md:animate-none md:-translate-x-full md:group-hover/btn:translate-x-full transition-transform duration-700 bg-gradient-to-r from-transparent via-white/20 to-transparent -skew-x-12" />

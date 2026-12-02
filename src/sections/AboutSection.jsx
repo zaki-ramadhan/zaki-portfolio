@@ -160,17 +160,17 @@ const AboutSection = () => {
                     {/* Right: Editorial Stacked Experience Cards */}
                     <div
                         className={`lg:col-span-7 grid ${
-                            items.length > 1
-                                ? "grid-flow-col grid-rows-1 auto-cols-[86%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2"
+                            isMobile && items.length > 1
+                                ? "grid-flow-col grid-rows-1 auto-cols-[86%] overflow-x-auto overflow-y-hidden touch-pan-x snap-x snap-mandatory scrollbar-none py-1 -my-1"
                                 : "grid-cols-1"
-                        } gap-3.5 md:flex md:flex-col md:overflow-visible md:pb-0`}
+                        } gap-3.5 md:flex md:flex-col md:overflow-visible md:py-0 md:my-0`}
                     >
                         {items.map((item, index) => {
                             const isEven = index % 2 === 0;
                             const baseDelay = index * 0.1;
 
                             return (
-                                <AnimatedContent key={item.id} delay={baseDelay} distance={22} className="snap-start h-full md:h-auto min-w-0">
+                                <AnimatedContent key={item.id} delay={baseDelay} distance={isMobile ? 0 : 22} className="snap-start h-full md:h-auto min-w-0">
                                     <div
                                         onMouseMove={handleSpotlightMove}
                                         className={`group/exp relative overflow-hidden h-full md:h-auto min-h-44 sm:min-h-48 p-5 sm:p-6 rounded-3xl border transition-colors duration-300 flex flex-col justify-between gap-6 ${
@@ -220,6 +220,7 @@ const AboutSection = () => {
                                                     {item.certificateId && validCertIds.has(item.certificateId) && (
                                                         <Link
                                                             to={`/certificate/${item.certificateId}`}
+                                                            onClick={() => sessionStorage.setItem("home_return_section", "about")}
                                                             className="inline-flex items-center gap-1.5 text-sm text-additional hover:text-white transition-colors group/cert"
                                                         >
                                                             <Icon icon="solar:diploma-verified-bold" width="14" />
