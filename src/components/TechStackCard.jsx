@@ -33,6 +33,7 @@ const TechStackCard = () => {
         if (tab === "All") return t("techStack.tabs.all");
         if (tab === "Frontend") return t("techStack.tabs.frontend");
         if (tab === "Backend") return t("techStack.tabs.backend");
+        if (tab === "Database & Storage") return t("techStack.tabs.database");
         if (tab === "Mobile") return t("techStack.tabs.mobile");
         if (tab === "UI/UX") return t("techStack.tabs.uiux");
         if (tab === "DevOps & Tools") return t("techStack.tabs.devops");
@@ -74,12 +75,12 @@ const TechStackCard = () => {
                     const useMobileCarousel = filteredTech.length > 3;
                     const mobileRows = filteredTech.length >= 5 ? "grid-rows-3" : "grid-rows-2";
                     const mobileGridClass = useMobileCarousel
-                        ? `grid-flow-col ${mobileRows} auto-cols-[78%] overflow-x-auto snap-x snap-mandatory scrollbar-none pb-2`
+                        ? `grid-flow-col ${mobileRows} auto-cols-[78%] overflow-x-auto overflow-y-hidden touch-pan-x snap-x snap-mandatory scrollbar-none py-1 -my-1`
                         : "grid-cols-1";
                     return (
                         <div
                             ref={scrollRef}
-                            className={`grid ${mobileGridClass} gap-3.5 md:grid-flow-row md:grid-rows-none md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:pb-0`}
+                            className={`grid ${mobileGridClass} gap-3.5 md:grid-flow-row md:grid-rows-none md:grid-cols-2 lg:grid-cols-3 md:overflow-visible md:py-0 md:my-0`}
                         >
                             {mobileItems.map((tech, idx) => {
                                 const techCount = counts[tech.name] || { projects: 0, certs: 0 };
@@ -89,7 +90,7 @@ const TechStackCard = () => {
                                     <AnimatedContent
                                         key={tech.name}
                                         delay={(idx % 6) * 0.05}
-                                        distance={18}
+                                        distance={isMobile ? 0 : 18}
                                         className="h-full snap-start min-w-0"
                                     >
                             <div

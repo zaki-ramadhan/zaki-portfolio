@@ -1,4 +1,5 @@
 import { requestAiJson } from "./aiClient";
+import { DEFAULT_TECH_CATEGORIES } from "./techStackCategories";
 
 const normalizeCategoryKey = (str = "") =>
     String(str).trim().toLowerCase().replace(/[^a-z0-9]/g, "");
@@ -39,7 +40,10 @@ export const suggestTechCategoryWithAI = async ({
     }
 
     const uniqueExisting = Array.from(
-        new Set(existingCategories.map((c) => String(c || "").trim()).filter(Boolean))
+        new Set([
+            ...DEFAULT_TECH_CATEGORIES,
+            ...existingCategories.map((c) => String(c || "").trim()).filter(Boolean),
+        ])
     );
 
     const prompt = [

@@ -1,25 +1,19 @@
 /* eslint-disable react/prop-types */
-import { Icon } from "@iconify-icon/react";
+const normalizeTechSlug = (icon = "") => {
+    const trimmed = icon.trim();
+    if (!trimmed.includes(":")) return trimmed;
+    return trimmed.split(":").pop().replace(/-icon$/, "");
+};
 
 const TechLogo = ({ icon, className = "w-6 h-6", style }) => {
     if (!icon) return null;
-
-    if (icon.includes(":")) {
-        return (
-            <span
-                className={`inline-flex items-center justify-center shrink-0 ${className}`}
-                style={style}
-            >
-                <Icon icon={icon} width="100%" height="100%" />
-            </span>
-        );
-    }
+    const slug = normalizeTechSlug(icon);
 
     return (
         <img
-            key={icon}
-            src={`${import.meta.env.BASE_URL}tech-icons/${icon}.svg`}
-            alt={icon}
+            key={slug}
+            src={`${import.meta.env.BASE_URL}tech-icons/${slug}.svg`}
+            alt={slug}
             loading="lazy"
             decoding="async"
             draggable={false}

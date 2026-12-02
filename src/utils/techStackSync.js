@@ -1,12 +1,12 @@
 import { collection, doc, getDocs, writeBatch } from "firebase/firestore";
 import { db } from "./firebase";
 import { TECH_STACK_ICON_NAMES } from "./techStackIconsList";
-import { inferTechCategory } from "./techStackCategories";
+import { DEFAULT_TECH_CATEGORIES, inferTechCategory } from "./techStackCategories";
 import { requestAiJson, resolveAiApiKey } from "./aiClient";
 
 export { inferTechCategory };
 
-const VALID_CATEGORIES = new Set(["Frontend", "Backend", "Mobile", "UI/UX", "DevOps & Tools"]);
+const VALID_CATEGORIES = new Set(DEFAULT_TECH_CATEGORIES);
 
 const TECH_NAME_MAP = {
     js: "JavaScript",
@@ -42,6 +42,15 @@ const TECH_NAME_MAP = {
     nestjs: "NestJS",
     threejs: "Three.js",
     gsap: "GSAP",
+    cloudinary: "Cloudinary",
+    supabase: "Supabase",
+    prisma: "Prisma",
+    redis: "Redis",
+    sqlite: "SQLite",
+    docker: "Docker",
+    vercel: "Vercel",
+    cloudflare: "Cloudflare",
+    figma: "Figma",
 };
 
 export const formatTechDisplayName = (iconSlug) => {
@@ -67,9 +76,9 @@ const enrichWithAI = async (items) => {
     const iconsList = items.map((t) => t.icon);
     const prompt = [
         "Classify each tech-stack-icons slug into accurate metadata.",
-        "Return ONLY valid JSON: { \"items\": [ { \"icon\": \"...\", \"name\": \"...\", \"category\": \"Frontend|Backend|Mobile|UI/UX|DevOps & Tools\", \"searchKeys\": [\"...\"] } ] }",
+        "Return ONLY valid JSON: { \"items\": [ { \"icon\": \"...\", \"name\": \"...\", \"category\": \"Frontend|Backend|Database & Storage|Mobile|UI/UX|DevOps & Tools\", \"searchKeys\": [\"...\"] } ] }",
         "Rules:",
-        "- category MUST be exactly one of: Frontend, Backend, Mobile, UI/UX, DevOps & Tools",
+        "- category MUST be one of: Frontend, Backend, Database & Storage, Mobile, UI/UX, DevOps & Tools (or a concise 1-2 word category only if none fit)",
         "- searchKeys: 1-3 lowercase aliases (always include the icon slug itself; avoid 1-2 char keys unless standard like js/go)",
         `Icons: ${JSON.stringify(iconsList)}`,
     ].join("\n");

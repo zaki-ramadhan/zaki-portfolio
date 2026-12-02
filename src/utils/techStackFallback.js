@@ -8,11 +8,10 @@ export const STATIC_TECH_FALLBACK = [
     { name: "Node.js", icon: "nodejs", category: "Backend", color: "rgba(51, 153, 51, 0.4)", searchKeys: ["node", "nodejs", "express", "hapi", "devicon:nodejs"] },
     { name: "Firebase", icon: "firebase", category: "Backend", color: "rgba(255, 202, 40, 0.4)", searchKeys: ["firebase", "firestore", "auth", "logos:firebase"] },
     { name: "PHP", icon: "php", category: "Backend", color: "rgba(119, 123, 179, 0.4)", searchKeys: ["php", "php 8", "logos:php"] },
-    { name: "MySQL", icon: "mysql", category: "Backend", color: "rgba(0, 117, 143, 0.4)", searchKeys: ["mysql", "sql", "logos:mysql"] },
+    { name: "MySQL", icon: "mysql", category: "Database & Storage", color: "rgba(0, 117, 143, 0.4)", searchKeys: ["mysql", "sql", "logos:mysql"] },
     { name: "React Native", icon: "react", category: "Mobile", color: "rgba(97, 218, 251, 0.4)", searchKeys: ["react native", "native", "expo"] },
     { name: "Flutter", icon: "flutter", category: "Mobile", color: "rgba(2, 86, 155, 0.4)", searchKeys: ["flutter", "dart", "logos:flutter"] },
-    { name: "Git & GitHub", icon: "github", category: "Tools", color: "rgba(240, 80, 50, 0.4)", searchKeys: ["git", "github", "devicon:github"] },
-    { name: "AWS", icon: "aws", category: "Tools", color: "rgba(255, 153, 0, 0.4)", searchKeys: ["aws", "cloud", "s3", "ec2", "logos:aws"] },
-    { name: "Docker", icon: "docker", category: "Tools", color: "rgba(36, 150, 237, 0.4)", searchKeys: ["docker", "container", "logos:docker-icon"] },
+    { name: "Git & GitHub", icon: "github", category: "DevOps & Tools", color: "rgba(240, 80, 50, 0.4)", searchKeys: ["git", "github", "devicon:github"] },
+    { name: "AWS", icon: "aws", category: "DevOps & Tools", color: "rgba(255, 153, 0, 0.4)", searchKeys: ["aws", "cloud", "s3", "ec2", "logos:aws"] },
+    { name: "Docker", icon: "docker", category: "DevOps & Tools", color: "rgba(36, 150, 237, 0.4)", searchKeys: ["docker", "container", "logos:docker-icon"] },
 ];
-

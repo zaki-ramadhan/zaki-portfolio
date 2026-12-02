@@ -1,6 +1,17 @@
-const FRONTEND_ICONS = new Set(["11ty","alpinejs","amp","angular","angular17","antd","astro","babel","backbonejs","baidu","baseui","blueprintjs","bootstrap4","bootstrap5","brave","brunch","bulmaui","bunjs","chakraui","chrome","chromium","claude","css3","cursor","cypress","docusaurus","dojo","edge","elementui","eleventy","ember","esbuild","fabricjs","featherless","figma","firefox","fireworks","framer","gatsby","gridsome","gruntjs","gsap","gsap2","gulp","headlessui","hexo","html5","hugo","hyper2","i18next","ie","jamstack","jekyll","jquery","js","knockoutjs","less","lit","liveblocks","lodash","logrocket","marionette","materialui","mobx","motion","mozilla","naiveui","netlify2","nextjs","nextjs2","ngrx","nuxtjs","opera","p5js","pandacss","parcel","pinia","pixijs","playwright","postcss","preact","primeng","protractor","puppeteer","pwa","quasar","qwik","radixui","react","reactbootstrap","reactquery","reactrouter","redux","reduxsaga","remix","replit","rollup","roocode","sass","selenium","semanticui","shadcnui","sketch","solidjs","stenciljs","stimulus","storybook","styledcomponents","stylelint","stylus","svelte","sveltejs","swiper","tailwindcss","tanstack","tanstack2","tauri","threejs","turbo","turborepo","typescript","unjs","unsplash","v0","veevalidate","vidu","vite2","vitejs","vitest","vuejs","vuestorefront","vuetify","waku","webassembly","webflow","webgl","webgpu","webpack","webstorm","zod","zustand"]);
+export const DEFAULT_TECH_CATEGORIES = [
+    "Frontend",
+    "Backend",
+    "Database & Storage",
+    "Mobile",
+    "UI/UX",
+    "DevOps & Tools",
+];
 
-const BACKEND_ICONS = new Set(["airtable","amznwebserv","analytics","apache","appwrite","auth0","azure","bash","cakephp","cassandradb","clerk","clickhouse","clojure","cockroachdb","codeigniter","convex","dbrx","deno","django","drizzle","drupal","elixir","erlang","expressjs","fastapi","fastify","faunadb","firebase","flask","go","grafbase","graphql","haskell","hibernate","hono","insomnia","java","jetty","json","kafka","laravel","llamaindex","mariadb","microsoft","modx","moleculer","mongock","mongodb","mongoose","moodle","mysql","nats","neo4j","neon","nestjs","nginx","nhibernate","nim","nitro","nodejs","nodejs2","nodered","notion","oauth","ocaml","oracle","ory","passport","payload","perl","phalcon","phoenix","photonengine","php","pm2","pocketbase","postgresql","powershell","prestashop","presto","prisma","processwire","prometheus","pugjs","python","quarkus","rabbitmq","rails","ravendb","redis","redwoodjs","resend","rider","rocksdb","ruby","rust","rwkv","sanity","scala","scalingo","sequelize","serverless","shopware","snowflake","socketio","spark","spicedb","spring","sqlalchemy","sqldeveloper","sqlite","strapi","stripe","sulu","supabase","surrealdb","symfony","tigerbeetle","tinyhttp","tomcat","trpc","twilio","typeorm","typo3","unstructured","uwsgi","vapor","vertx","vitess","woocommerce","wordpress","xml","yii","yugabytedb"]);
+const FRONTEND_ICONS = new Set(["11ty","alpinejs","amp","angular","angular17","antd","astro","babel","backbonejs","baseui","blueprintjs","bootstrap4","bootstrap5","brunch","bulmaui","chakraui","css3","docusaurus","dojo","elementui","eleventy","ember","esbuild","fabricjs","framer","gatsby","gridsome","gruntjs","gsap","gsap2","gulp","headlessui","hexo","html5","hugo","i18next","jamstack","jekyll","jquery","js","knockoutjs","less","lit","liveblocks","lodash","marionette","materialui","mobx","motion","naiveui","nextjs","nextjs2","ngrx","nuxtjs","p5js","pandacss","parcel","pinia","pixijs","playwright","postcss","preact","primeng","protractor","puppeteer","pwa","quasar","qwik","radixui","react","reactbootstrap","reactquery","reactrouter","redux","reduxsaga","remix","rollup","sass","selenium","semanticui","shadcnui","solidjs","stenciljs","stimulus","storybook","styledcomponents","stylelint","stylus","svelte","sveltejs","swiper","tailwindcss","tanstack","tanstack2","threejs","turbo","turborepo","typescript","unjs","veevalidate","vite2","vitejs","vitest","vuejs","vuestorefront","vuetify","waku","webassembly","webflow","webgl","webgpu","webpack","zod","zustand"]);
+
+const DATABASE_STORAGE_ICONS = new Set(["airtable","appwrite","cassandradb","clickhouse","cloudinary","cockroachdb","convex","drizzle","elastic","faunadb","firestore","hibernate","mariadb","mongock","mongodb","mongoose","mysql","neo4j","neon","nhibernate","oracle","pocketbase","postgresql","prisma","ravendb","redis","rocksdb","sequelize","snowflake","sqlalchemy","sqlite","supabase","surrealdb","tigerbeetle","typeorm","vitess","yugabytedb"]);
+
+const BACKEND_ICONS = new Set(["analytics","auth0","bunjs","cakephp","clerk","clojure","codeigniter","dbrx","deno","django","drupal","elixir","erlang","expressjs","fastapi","fastify","firebase","flask","go","grafbase","graphql","haskell","hono","java","jetty","json","kafka","laravel","llamaindex","microsoft","modx","moleculer","moodle","nats","nestjs","nim","nitro","nodejs","nodejs2","nodered","oauth","ocaml","ory","passport","payload","perl","phalcon","phoenix","photonengine","php","processwire","pugjs","python","quarkus","rabbitmq","rails","redwoodjs","resend","ruby","rust","rwkv","sanity","scala","shopware","socketio","spark","spicedb","spring","strapi","stripe","sulu","symfony","tinyhttp","tomcat","trpc","twilio","typo3","unstructured","uwsgi","vapor","vertx","woocommerce","wordpress","xml","yii"]);
 
 const MOBILE_ICONS = new Set(["android","capacitor","dart","expo","flutter","flutterflow","ionic","kotlin","reactnative","reactnavigation","realm","strada","swift","titaniumsdk","xamarin","xcode"]);
 
@@ -8,9 +19,10 @@ const UIUX_ICONS = new Set(["adobe","adobefirefly","adobeicon","adobeillustrator
 
 export const inferTechCategory = (iconSlug = "") => {
     const clean = iconSlug.trim().toLowerCase();
+    if (UIUX_ICONS.has(clean)) return "UI/UX";
+    if (MOBILE_ICONS.has(clean)) return "Mobile";
+    if (DATABASE_STORAGE_ICONS.has(clean)) return "Database & Storage";
     if (FRONTEND_ICONS.has(clean)) return "Frontend";
     if (BACKEND_ICONS.has(clean)) return "Backend";
-    if (MOBILE_ICONS.has(clean)) return "Mobile";
-    if (UIUX_ICONS.has(clean)) return "UI/UX";
     return "DevOps & Tools";
 };

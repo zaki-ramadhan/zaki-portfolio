@@ -144,7 +144,7 @@ const en = {
 		title: "About & Experience",
 		viewCertificate: "View Certificate",
 		bioLabel: "Profile",
-		bioText: "I'm a Full-Stack Web and Android Developer based in Cirebon, West Java, Indonesia, currently pursuing a Software Engineering degree at Politeknik Negeri Indramayu, focused on building reliable web and mobile applications from thoughtful interfaces to dependable systems",
+		bioText: "I'm a Full-Stack Web and Android Developer based in Cirebon, West Java, Indonesia, an Informatics Engineering graduate from Politeknik Negeri Indramayu, focused on building reliable web and mobile applications from thoughtful interfaces to dependable systems.",
 		education: {
 			school: "Politeknik Negeri Indramayu",
 			major: "D3 Informatics Engineering",
@@ -216,6 +216,7 @@ const en = {
 			all: "All",
 			frontend: "Frontend",
 			backend: "Backend",
+			database: "Database & Storage",
 			mobile: "Mobile",
 			uiux: "UI/UX",
 			devops: "DevOps & Tools",
