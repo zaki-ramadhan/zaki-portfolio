@@ -39,4 +39,39 @@ export const isCloudinaryPdf = (url = "") =>
 export const getCloudinaryPdfSnapshot = (url = "") =>
     isCloudinaryPdf(url) ? url.replace(/\.pdf$/i, ".jpg") : url;
 
+/**
+ * Best-effort cleanup of replaced or deleted Cloudinary assets via Cloudflare Worker.
+ */
+export const deleteCloudinaryAssets = async (urls = []) => {
+    const endpoint = import.meta.env.VITE_CLOUDINARY_DELETE_ENDPOINT;
+    if (!endpoint) return;
+
+    const targets = Array.from(
+        new Set(
+            (Array.isArray(urls) ? urls : [urls]).filter(
+                (u) => typeof u === "string" && u.includes("res.cloudinary.com/")
+            )
+        )
+    );
+    if (targets.length === 0) return;
+
+    try {
+        const { auth } = await import("./firebaseAuth");
+        const idToken = await auth.currentUser?.getIdToken();
+        if (!idToken) return;
+
+        await fetch(endpoint, {
+            method: "POST",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${idToken}`,
+            },
+            body: JSON.stringify({ urls: targets }),
+            keepalive: true,
+        });
+    } catch {
+        // Ignore cleanup failures so Firestore mutations remain unaffected
+    }
+};
+
 

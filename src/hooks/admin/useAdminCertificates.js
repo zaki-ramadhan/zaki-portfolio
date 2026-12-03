@@ -1,7 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { db } from '../../utils/firebase';
 import { collection, addDoc, getDocs, doc, query, orderBy, updateDoc } from "firebase/firestore";
-import { uploadToCloudinary } from '../../utils/cloudinaryUpload';
+import { deleteCloudinaryAssets, uploadToCloudinary } from '../../utils/cloudinaryUpload';
 import { sortCertificatesByYear } from '../../utils/portfolioService';
 
 
@@ -73,7 +73,7 @@ export const useAdminCertificates = (showNotify) => {
                 ...prev,
                 skills: [...prev.skills, skill.split(':').pop()]
             }));
-            setTechInput(""); // Reset after add
+            setTechInput("");
         }
     }, []);
 
@@ -150,7 +150,11 @@ export const useAdminCertificates = (showNotify) => {
             Object.keys(certToSave).forEach(k => certToSave[k] === null && delete certToSave[k]);
 
             if (formData.id) {
+                const prevCert = certificates.find((c) => c.id === formData.id);
                 await updateDoc(doc(db, "certificates", formData.id), certToSave);
+                if (prevCert?.fileUrl && prevCert.fileUrl !== fileUrl) {
+                    deleteCloudinaryAssets([prevCert.fileUrl]);
+                }
                 showNotify("Certificate updated!");
             } else {
                 await addDoc(collection(db, "certificates"), {
