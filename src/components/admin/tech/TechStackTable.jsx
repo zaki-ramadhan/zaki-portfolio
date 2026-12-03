@@ -2,6 +2,7 @@
 import { Icon } from "@iconify-icon/react";
 import TechLogo from "../../TechLogo";
 import LastUpdatedBadge from "../ui/LastUpdatedBadge";
+import { getSpotlightColor, handleSpotlightMove } from "../../../utils/spotlight";
 
 const getTransparentBg = (color) => {
     if (!color) return "rgba(196, 177, 172, 0.12)";
@@ -27,12 +28,20 @@ const TechStackTable = ({ items, latestUpdatedId = null, onEdit, onDelete }) => 
                     : tech.searchKeys;
 
                 const isLastUpdated = tech.id === latestUpdatedId;
+                const softTint = getSpotlightColor(tech.color, 0.09);
+                const hoverTint = getSpotlightColor(tech.color, 0.18);
 
                 return (
                     <tr
                         key={tech.id}
+                        onMouseMove={handleSpotlightMove}
+                        style={{
+                            backgroundImage: isLastUpdated
+                                ? undefined
+                                : `linear-gradient(90deg, ${softTint} 0%, transparent 45%), radial-gradient(240px circle at var(--spot-x, -200px) var(--spot-y, 50%), ${hoverTint}, transparent 75%)`,
+                        }}
                         className={`border-b border-white/5 text-stone-300 text-sm transition-colors ${
-                            isLastUpdated ? "bg-additional/5 hover:bg-additional/10" : "hover:bg-white/3"
+                            isLastUpdated ? "bg-additional/5 hover:bg-additional/10" : "hover:bg-white/[0.02]"
                         }`}
                     >
                         <td className="py-3.5 pl-4 pr-3 font-medium text-stone-200 max-w-64">

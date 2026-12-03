@@ -10,6 +10,7 @@ import TechStackForm from "./TechStackForm";
 import TechStackList from "./TechStackList";
 import ExperienceForm from "./ExperienceForm";
 import ExperienceList from "./ExperienceList";
+import PromoManager from "./PromoManager";
 
 const AdminViewPanel = ({
     activeView,
@@ -23,6 +24,7 @@ const AdminViewPanel = ({
     cert,
     tech,
     exp,
+    promo,
     msg,
     showNotify,
 }) => {
@@ -53,10 +55,10 @@ const AdminViewPanel = ({
                         removeTech={proj.removeTech}
                         setImageFile={proj.setImageFile}
                         imageFile={proj.imageFile}
-                        extraImageFiles={proj.extraImageFiles}
+                        galleryItems={proj.galleryItems}
                         addExtraImages={proj.addExtraImages}
-                        removeNewScreenshot={proj.removeNewScreenshot}
-                        removeExistingScreenshot={proj.removeExistingScreenshot}
+                        removeGalleryItem={proj.removeGalleryItem}
+                        reorderGalleryItems={proj.reorderGalleryItems}
                         suggestions={proj.suggestions}
                         techInput={proj.techInput}
                         setTechInput={proj.setTechInput}
@@ -165,6 +167,10 @@ const AdminViewPanel = ({
                 </AdminDrawer>
             </div>
         );
+    }
+
+    if (activeView === "promo") {
+        return <PromoManager promo={promo} showNotify={showNotify} />;
     }
 
     return (

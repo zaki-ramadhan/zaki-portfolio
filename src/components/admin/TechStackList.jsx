@@ -3,6 +3,7 @@ import { useState, useMemo } from "react";
 import { Icon } from "@iconify-icon/react";
 import ListControls from "./ui/ListControls";
 import InfiniteScrollSentinel from "./ui/InfiniteScrollSentinel";
+import ViewOnHomeLink from "./ui/ViewOnHomeLink";
 import TechStackTable from "./tech/TechStackTable";
 import { getLatestUpdatedId } from "../../utils/adminDates";
 import { useInfiniteSlice } from "../../hooks/useInfiniteSlice";
@@ -79,13 +80,14 @@ const TechStackList = ({
     return (
         <div className="w-full min-w-0 space-y-6 font-Archivo animate-in fade-in duration-500">
             <div className="flex flex-col h-full">
-                {/* Header */}
                 <div className="flex flex-col gap-3 mb-9">
                     <h2 className="text-xl font-medium text-stone-200">
-                        Tech Stacks Catalog{" "}
-                        <span className="text-stone-500 font-medium">
-                            ({search ? `${processed.length}/${techStacks.length}` : techStacks.length})
-                        </span>
+                        <ViewOnHomeLink view="tech_stack">
+                            Tech Stacks Catalog{" "}
+                            <span className="text-stone-500 font-medium">
+                                ({search ? `${processed.length}/${techStacks.length}` : techStacks.length})
+                            </span>
+                        </ViewOnHomeLink>
                     </h2>
 
                     <ListControls

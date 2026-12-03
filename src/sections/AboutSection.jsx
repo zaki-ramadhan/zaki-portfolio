@@ -11,6 +11,7 @@ import FadeContent from "@components/animations/FadeContent";
 import BorderHighlight from "@components/ui/BorderHighlight";
 import DotGridReveal from "@components/ui/DotGridReveal";
 import ProtectedImage from "@components/ui/ProtectedImage";
+import AdminQuickEditButton from "@components/ui/AdminQuickEditButton";
 import PixelSwap from "@components/animations/PixelSwap";
 import graduationPhoto from "@assets/images/me_graduation.webp";
 import { useIsMobile } from "../hooks/useIsMobile";
@@ -185,10 +186,17 @@ const AboutSection = () => {
                                             className="pointer-events-none absolute -bottom-12 -right-12 w-36 h-36 rounded-full blur-3xl opacity-15 group-hover/exp:opacity-30 transition-opacity duration-500 bg-additional z-0"
                                         />
 
-                                        <FadeContent delay={baseDelay + 0.08} duration={0.45} className="relative z-10 max-w-xl">
-                                            <h3 className="text-lg sm:text-xl font-normal text-stone-100 leading-snug group-hover/exp:text-white transition-colors">
+                                        <FadeContent delay={baseDelay + 0.08} duration={0.45} className="relative z-10 flex items-start justify-between gap-3">
+                                            <h3 className="text-lg sm:text-xl font-normal text-stone-100 leading-snug group-hover/exp:text-white transition-colors max-w-xl">
                                                 {item.role}
                                             </h3>
+                                            {item.id && (
+                                                <AdminQuickEditButton
+                                                    to={`/0/admin?editExperience=${encodeURIComponent(item.id)}`}
+                                                    ariaLabel="Edit experience in admin"
+                                                    iconOnly
+                                                />
+                                            )}
                                         </FadeContent>
 
                                         <div className="relative z-10 grid grid-cols-1 sm:grid-cols-12 gap-4 items-stretch flex-1">

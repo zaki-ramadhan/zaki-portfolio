@@ -1,7 +1,7 @@
-import { useState, useEffect, useCallback } from "react";
+import { useState, useEffect, useCallback, useRef } from "react";
 import { useTranslation } from "react-i18next";
 import { useAuth } from "../utils/useAuth";
-import { useNavigate } from "react-router-dom";
+import { useNavigate, useSearchParams } from "react-router-dom";
 import { db } from "../utils/firebase";
 import { auth } from "../utils/firebaseAuth";
 import { deleteDoc, doc } from "firebase/firestore";
@@ -11,6 +11,7 @@ import { useAdminCertificates } from "../hooks/admin/useAdminCertificates";
 import { useAdminMessages } from "../hooks/admin/useAdminMessages";
 import { useAdminTechStack } from "../hooks/admin/useAdminTechStack";
 import { useAdminExperiences } from "../hooks/admin/useAdminExperiences";
+import { useAdminPromo } from "../hooks/admin/useAdminPromo";
 
 import AdminHeader from "../components/admin/AdminHeader";
 import AdminToasts from "../components/admin/ui/AdminToasts";
@@ -19,6 +20,7 @@ import AdminViewSwitcher from "../components/admin/ui/AdminViewSwitcher";
 import AdminViewPanel from "../components/admin/AdminViewPanel";
 import { getProjectCategories } from "../utils/projectCategories";
 import { toDateInputValue } from "../utils/projectDates";
+import { deleteCloudinaryAssets } from "../utils/cloudinaryUpload";
 
 const COLLECTION_MAP = {
     project: "projects",
@@ -28,12 +30,22 @@ const COLLECTION_MAP = {
     experience: "experiences",
 };
 
-const VALID_VIEWS = ["projects", "certificates", "tech_stack", "experiences", "messages"];
+const VALID_VIEWS = ["projects", "certificates", "tech_stack", "experiences", "promo", "messages"];
 
 const Admin = () => {
     const { user, loading } = useAuth();
     const navigate = useNavigate();
+    const [searchParams, setSearchParams] = useSearchParams();
+    const deepLinkTarget = [
+        { param: "editProject", view: "projects" },
+        { param: "editCertificate", view: "certificates" },
+        { param: "editExperience", view: "experiences" },
+    ].find(({ param }) => Boolean(searchParams.get(param)));
+    const deepLinkParam = deepLinkTarget?.param || "";
+    const deepLinkId = deepLinkTarget ? searchParams.get(deepLinkParam) : "";
+    const handledDeepLinkRef = useRef("");
     const [activeView, setActiveView] = useState(() => {
+        if (deepLinkTarget) return deepLinkTarget.view;
         try {
             const saved = localStorage.getItem("admin_active_view");
             return VALID_VIEWS.includes(saved) ? saved : "projects";
@@ -69,6 +81,7 @@ const Admin = () => {
     const msg = useAdminMessages(showNotify);
     const tech = useAdminTechStack(showNotify);
     const exp = useAdminExperiences(showNotify);
+    const promo = useAdminPromo(showNotify);
 
     useEffect(() => {
         if (!loading && !user) navigate("/login");
@@ -82,6 +95,7 @@ const Admin = () => {
             certificates: cert.fetchCertificates,
             tech_stack: tech.fetchTechStacks,
             experiences: exp.fetchExperiences,
+            promo: promo.fetchPromo,
         };
         fetchers[activeView]?.();
         if (activeView === "experiences" && cert.certificates.length === 0) {
@@ -90,7 +104,7 @@ const Admin = () => {
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [user, activeView]);
 
-    const handleEdit = (project) => {
+    const handleEdit = useCallback((project) => {
         proj.setFormData({
             ...project,
             name_en: project.name_en || project.name || "",
@@ -105,16 +119,57 @@ const Admin = () => {
             desc_en: project.desc_en || (project.desc?.includes("projectCard") ? "" : project.desc) || "",
             desc_id: project.desc_id || (project.desc?.includes("projectCard") ? "" : project.desc) || "",
         });
-        proj.setExtraImageFiles([]);
+        proj.setInitialGalleryUrls(project.screenshots || []);
         setActiveView("projects");
         setIsDrawerOpen(true);
-    };
+    }, [proj]);
 
-    const handleCertEdit = (certificate) => {
+    const handleCertEdit = useCallback((certificate) => {
         cert.setFormData(certificate);
         setActiveView("certificates");
         setIsDrawerOpen(true);
-    };
+    }, [cert]);
+
+    const handleExpEdit = useCallback((experience) => {
+        exp.setFormData(experience);
+        setActiveView("experiences");
+        setIsDrawerOpen(true);
+    }, [exp]);
+
+    useEffect(() => {
+        if (!user || !deepLinkParam || !deepLinkId) return;
+        const handlers = {
+            editProject: { items: proj.projects, onEdit: handleEdit, label: "Project" },
+            editCertificate: { items: cert.certificates, onEdit: handleCertEdit, label: "Certificate" },
+            editExperience: { items: exp.experiences, onEdit: handleExpEdit, label: "Experience" },
+        };
+        const cfg = handlers[deepLinkParam];
+        if (!cfg || cfg.items.length === 0) return;
+
+        const key = `${deepLinkParam}:${deepLinkId}`;
+        if (handledDeepLinkRef.current === key) return;
+        handledDeepLinkRef.current = key;
+
+        const target = cfg.items.find((item) => item.id === deepLinkId);
+        if (target) {
+            cfg.onEdit(target);
+        } else {
+            showNotify(`${cfg.label} not found`, "error");
+        }
+        setSearchParams({}, { replace: true });
+    }, [
+        user,
+        deepLinkParam,
+        deepLinkId,
+        proj.projects,
+        cert.certificates,
+        exp.experiences,
+        handleEdit,
+        handleCertEdit,
+        handleExpEdit,
+        setSearchParams,
+        showNotify,
+    ]);
 
     const openAddDrawer = (view) => {
         if (view === "projects") proj.handleInputChange({ target: { name: "reset_form", value: null } });
@@ -148,9 +203,21 @@ const Admin = () => {
             experience: exp.fetchExperiences,
         };
 
+        const urlsToDelete = [];
+        if (typeToDelete === "project") {
+            const target = proj.projects.find((p) => p.id === idToDelete);
+            if (target) urlsToDelete.push(target.preview, ...(target.screenshots || []));
+        } else if (typeToDelete === "certificate") {
+            const target = cert.certificates.find((c) => c.id === idToDelete);
+            if (target?.fileUrl) urlsToDelete.push(target.fileUrl);
+        }
+
         try {
             setters[typeToDelete]?.((prev) => prev.filter((item) => item.id !== idToDelete));
             await deleteDoc(doc(db, COLLECTION_MAP[typeToDelete] || "tech_stack", idToDelete));
+            if (urlsToDelete.length > 0) {
+                deleteCloudinaryAssets(urlsToDelete);
+            }
             const displayType = typeToDelete === "tech_stack" ? "Tech stack" : typeToDelete.charAt(0).toUpperCase() + typeToDelete.slice(1);
             showNotify(`${displayType} deleted successfully!`);
             fetchers[typeToDelete]?.();
@@ -177,6 +244,7 @@ const Admin = () => {
         { id: "certificates", icon: "solar:medal-star-bold", label: t("admin.tabs.certificates") },
         { id: "tech_stack", icon: "solar:code-circle-bold-duotone", label: t("admin.tabs.tech_stack") },
         { id: "experiences", icon: "solar:case-minimalistic-bold", label: t("admin.tabs.experiences") },
+        { id: "promo", icon: "solar:stars-bold", label: t("admin.tabs.promo") },
         { id: "messages", icon: "solar:letter-bold", label: t("admin.tabs.messages") },
     ];
 
@@ -210,6 +278,7 @@ const Admin = () => {
                     cert={cert}
                     tech={tech}
                     exp={exp}
+                    promo={promo}
                     msg={msg}
                     showNotify={showNotify}
                 />

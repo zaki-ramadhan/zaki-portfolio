@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import ListControls from "./ui/ListControls";
 import BorderHighlight from "../ui/BorderHighlight";
 import LastUpdatedBadge from "./ui/LastUpdatedBadge";
+import ViewOnHomeLink from "./ui/ViewOnHomeLink";
 import { handleSpotlightMove } from "../../utils/spotlight";
 import { getLatestUpdatedId } from "../../utils/adminDates";
 import { formatExperiencePeriod, sortExperiencesNewest } from "../../utils/experienceValidation";
@@ -58,10 +59,12 @@ const ExperienceList = ({
             <div className="flex flex-col">
                 <div className="flex flex-col gap-3 mb-9">
                     <h2 className="text-xl font-medium text-stone-200">
-                        {t("admin.experiences.title")}{" "}
-                        <span className="text-stone-500 font-medium">
-                            ({search ? `${processed.length}/${experiences.length}` : experiences.length})
-                        </span>
+                        <ViewOnHomeLink view="experiences">
+                            {t("admin.experiences.title")}{" "}
+                            <span className="text-stone-500 font-medium">
+                                ({search ? `${processed.length}/${experiences.length}` : experiences.length})
+                            </span>
+                        </ViewOnHomeLink>
                     </h2>
 
                     <ListControls

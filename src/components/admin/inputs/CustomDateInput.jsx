@@ -111,7 +111,7 @@ const CustomDateInput = ({ value = "", onChange, placeholder = "Select date" }) 
                             <button
                                 type="button"
                                 onClick={() => setViewYear((y) => y - 1)}
-                                title="Previous year"
+                                aria-label="Previous year"
                                 className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-stone-400 hover:text-white flex items-center justify-center cursor-pointer"
                             >
                                 <Icon icon="solar:double-alt-arrow-left-linear" width="15" />
@@ -119,7 +119,7 @@ const CustomDateInput = ({ value = "", onChange, placeholder = "Select date" }) 
                             <button
                                 type="button"
                                 onClick={() => shiftMonth(-1)}
-                                title="Previous month"
+                                aria-label="Previous month"
                                 className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-stone-400 hover:text-white flex items-center justify-center cursor-pointer"
                             >
                                 <Icon icon="solar:alt-arrow-left-linear" width="15" />
@@ -134,7 +134,7 @@ const CustomDateInput = ({ value = "", onChange, placeholder = "Select date" }) 
                             <button
                                 type="button"
                                 onClick={() => shiftMonth(1)}
-                                title="Next month"
+                                aria-label="Next month"
                                 className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-stone-400 hover:text-white flex items-center justify-center cursor-pointer"
                             >
                                 <Icon icon="solar:alt-arrow-right-linear" width="15" />
@@ -142,7 +142,7 @@ const CustomDateInput = ({ value = "", onChange, placeholder = "Select date" }) 
                             <button
                                 type="button"
                                 onClick={() => setViewYear((y) => y + 1)}
-                                title="Next year"
+                                aria-label="Next year"
                                 className="w-8 h-8 rounded-lg bg-white/5 hover:bg-white/10 text-stone-400 hover:text-white flex items-center justify-center cursor-pointer"
                             >
                                 <Icon icon="solar:double-alt-arrow-right-linear" width="15" />

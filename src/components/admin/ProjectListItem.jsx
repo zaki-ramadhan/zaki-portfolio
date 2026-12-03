@@ -81,7 +81,6 @@ const ProjectListItem = ({ project, isLastUpdated = false, onDelete, onEdit, onT
                             e.stopPropagation();
                             onToggleVisibility?.(project);
                         }}
-                        title={project.is_published ? "Visible to public (click to hide)" : "Hidden / Draft (click to publish)"}
                         aria-label={project.is_published ? "Hide project" : "Publish project"}
                         className={`w-9 h-9 flex items-center justify-center rounded-xl border active:scale-95 transition-all cursor-pointer ${
                             project.is_published

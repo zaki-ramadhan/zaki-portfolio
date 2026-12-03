@@ -1,12 +1,25 @@
 /* eslint-disable react/prop-types */
 import { Suspense, useEffect, useRef, useState } from "react";
 
+const SECTION_ORDER = ["tech-stack", "workflow", "projects", "certificates", "contact"];
+
+const shouldEagerRenderForTarget = (id, targetId) => {
+	if (!id || !targetId) return false;
+	if (id === targetId) return true;
+	const idIdx = SECTION_ORDER.indexOf(id);
+	const targetIdx = SECTION_ORDER.indexOf(targetId);
+	return idIdx !== -1 && targetIdx !== -1 && idIdx <= targetIdx;
+};
+
 const LazySection = ({ id, minHeight = 280, children }) => {
 	const [shouldRender, setShouldRender] = useState(() => {
 		if (typeof window === "undefined") return false;
-		if (id && window.location.hash === `#${id}`) return true;
+		const hashTarget = window.location.hash.replace("#", "");
 		const returnSection = sessionStorage.getItem("home_return_section");
-		return returnSection === "certificates" && id !== "contact";
+		return (
+			shouldEagerRenderForTarget(id, hashTarget) ||
+			shouldEagerRenderForTarget(id, returnSection)
+		);
 	});
 	const containerRef = useRef(null);
 
@@ -14,7 +27,8 @@ const LazySection = ({ id, minHeight = 280, children }) => {
 		if (shouldRender) return;
 
 		const handleHashChange = () => {
-			if (id && window.location.hash === `#${id}`) {
+			const hashTarget = window.location.hash.replace("#", "");
+			if (shouldEagerRenderForTarget(id, hashTarget)) {
 				setShouldRender(true);
 			}
 		};

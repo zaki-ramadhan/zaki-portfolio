@@ -4,6 +4,7 @@ import { Icon } from "@iconify-icon/react";
 import { useTranslation } from "react-i18next";
 import ListControls from "./ui/ListControls";
 import InfiniteScrollSentinel from "./ui/InfiniteScrollSentinel";
+import ViewOnHomeLink from "./ui/ViewOnHomeLink";
 import { useInfiniteSlice } from "../../hooks/useInfiniteSlice";
 import { handleSpotlightMove, getSpotlightColor } from "../../utils/spotlight";
 import { sortCertificatesByYear } from "../../utils/portfolioService";
@@ -79,11 +80,13 @@ const CertificateList = ({
     return (
         <div className="w-full min-w-0 overflow-hidden space-y-6">
             <div className="flex flex-col gap-3 mb-9">
-                <h2 className="text-xl font-medium flex items-center gap-2 text-white">
-                    {t("admin.certificates.title")}{" "}
-                    <span className="text-stone-500 text-lg font-medium">
-                        ({search ? `${processed.length}/${totalData}` : totalData})
-                    </span>
+                <h2 className="text-xl font-medium text-white">
+                    <ViewOnHomeLink view="certificates">
+                        {t("admin.certificates.title")}{" "}
+                        <span className="text-stone-500 text-lg font-medium">
+                            ({search ? `${processed.length}/${totalData}` : totalData})
+                        </span>
+                    </ViewOnHomeLink>
                 </h2>
 
                 <ListControls

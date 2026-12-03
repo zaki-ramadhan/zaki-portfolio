@@ -6,6 +6,7 @@ import 'react-pdf/dist/Page/AnnotationLayer.css';
 import 'react-pdf/dist/Page/TextLayer.css';
 import FadeContent from '../components/animations/FadeContent';
 import BlurText from '../components/animations/BlurText';
+import AdminQuickEditButton from '../components/ui/AdminQuickEditButton';
 import { useCertificateDetail } from '../hooks/useCertificateDetail';
 
 // Set worker source for react-pdf
@@ -74,6 +75,14 @@ const CertificateDetail = () => {
                         <span className="px-3 py-1.5 rounded-xl bg-black/40 border border-white/5 text-sm font-medium text-stone-300 whitespace-nowrap">
                             {numPages} Pages
                         </span>
+                    )}
+
+                    {cert?.id && (
+                        <AdminQuickEditButton
+                            to={`/0/admin?editCertificate=${encodeURIComponent(cert.id)}`}
+                            ariaLabel="Edit certificate in admin"
+                            className="h-10 md:h-11 rounded-xl md:rounded-2xl"
+                        />
                     )}
                     
                     <a 

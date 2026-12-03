@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import ProjectListItem from "./ProjectListItem";
 import ListControls from "./ui/ListControls";
 import InfiniteScrollSentinel from "./ui/InfiniteScrollSentinel";
+import ViewOnHomeLink from "./ui/ViewOnHomeLink";
 import { getProjectCategories } from "../../utils/projectCategories";
 import { getProjectTimestamp } from "../../utils/projectDates";
 import { getLatestUpdatedId } from "../../utils/adminDates";
@@ -79,11 +80,13 @@ const ProjectList = ({
     return (
         <div className="w-full min-w-0 overflow-hidden space-y-6">
             <div className="flex flex-col gap-3 mb-9">
-                <h2 className="text-xl font-medium flex items-center gap-2">
-                    {t("admin.projects.title")}{" "}
-                    <span className="text-stone-500 text-lg font-medium">
-                        ({search ? `${processed.length}/${totalData}` : totalData})
-                    </span>
+                <h2 className="text-xl font-medium">
+                    <ViewOnHomeLink view="projects">
+                        {t("admin.projects.title")}{" "}
+                        <span className="text-stone-500 text-lg font-medium">
+                            ({search ? `${processed.length}/${totalData}` : totalData})
+                        </span>
+                    </ViewOnHomeLink>
                 </h2>
 
                 <ListControls

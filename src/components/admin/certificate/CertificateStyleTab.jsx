@@ -78,7 +78,7 @@ const CertificateStyleTab = ({ formData, onInputChange, usedColors = [], certifi
                             onClick={() => setColor(hex)}
                             className={`aspect-square rounded-lg border transition-all hover:scale-110 active:scale-95 ${formData.color === hex ? 'border-white ring-2 ring-emerald-500/50 scale-110' : 'border-white/5'}`}
                             style={{ backgroundColor: hex }}
-                            title={hex}
+                            aria-label={`Select color ${hex}`}
                         />
                     ))}
                 </div>

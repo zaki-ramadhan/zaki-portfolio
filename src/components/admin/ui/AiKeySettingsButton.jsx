@@ -53,7 +53,6 @@ const AiKeySettingsButton = ({ onNotify }) => {
             <button
                 type="button"
                 onClick={handleToggle}
-                title={hasApiKey ? `${provider} API Key` : "Set AI API Key"}
                 aria-label={hasApiKey ? `Update ${provider} API Key` : "Set AI API Key"}
                 className={`w-9 h-9 rounded-xl border flex items-center justify-center transition-all cursor-pointer ${
                     hasApiKey
