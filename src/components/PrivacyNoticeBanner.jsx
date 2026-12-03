@@ -149,7 +149,7 @@ const PrivacyNoticeBanner = () => {
                                     whileInView={shouldReduceMotion ? undefined : { opacity: 1, y: 0, scale: 1 }}
                                     viewport={{ once: true, amount: 0.15 }}
                                     transition={{ duration: 0.5, delay: 0.22 + idx * 0.09, ease: EASE_OUT }}
-                                    className={`relative flex items-center gap-3 rounded-2xl bg-black/45 backdrop-blur-md border border-white/10 p-3 overflow-hidden ${
+                                    className={`relative flex items-center gap-4 rounded-xl bg-black/45 backdrop-blur-md border border-white/10 p-3.5 overflow-hidden ${
                                         isSecondMobile ? "flex-row-reverse md:flex-row" : ""
                                     }`}
                                 >
@@ -168,7 +168,7 @@ const PrivacyNoticeBanner = () => {
                                             className="pointer-events-none absolute inset-y-0 left-0 w-1/2 bg-gradient-to-r from-transparent via-white/15 to-transparent"
                                         />
                                     )}
-                                    <div className="w-9 h-9 rounded-xl bg-stone-200 text-stone-950 flex items-center justify-center shrink-0 overflow-hidden">
+                                    <div className="text-stone-200 flex items-center justify-center shrink-0 overflow-hidden">
                                         <AnimatePresence mode="wait">
                                             <motion.span
                                                 key={`icon-${safeIndex}-${idx}`}
@@ -178,7 +178,7 @@ const PrivacyNoticeBanner = () => {
                                                 transition={{ duration: 0.3, delay: idx * 0.07, ease: EASE_OUT }}
                                                 className="flex items-center justify-center"
                                             >
-                                                <Icon icon={currentIcons[idx] || currentIcons[0]} width="18" />
+                                                <Icon icon={currentIcons[idx] || currentIcons[0]} width="20" />
                                             </motion.span>
                                         </AnimatePresence>
                                     </div>

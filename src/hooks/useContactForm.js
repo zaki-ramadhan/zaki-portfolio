@@ -1,6 +1,8 @@
 import { useState } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "../utils/firebase";
+import { sanitizeText } from "../utils/experienceValidation";
+import { validateEmailKey } from "../utils/testimonialValidation";
 
 export const useContactForm = () => {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
@@ -10,9 +12,10 @@ export const useContactForm = () => {
 
     const validate = () => {
         const newErrors = {};
-        if (!formData.name || formData.name.trim().length < 3) newErrors.name = true;
-        if (!formData.email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) newErrors.email = true;
-        if (!formData.message || formData.message.trim().length === 0) newErrors.message = true;
+        if (!sanitizeText(formData.name) || sanitizeText(formData.name).length < 3) newErrors.name = true;
+        const emailErr = validateEmailKey(formData.email, { required: true });
+        if (emailErr) newErrors.email = emailErr;
+        if (!sanitizeText(formData.message)) newErrors.message = true;
         setErrors(newErrors);
         return Object.keys(newErrors).length === 0;
     };
@@ -30,7 +33,9 @@ export const useContactForm = () => {
         setStatus(null);
         try {
             await addDoc(collection(db, "messages"), {
-                ...formData,
+                name: sanitizeText(formData.name),
+                email: String(formData.email || "").trim(),
+                message: sanitizeText(formData.message),
                 createdAt: serverTimestamp(),
             });
             setStatus("success");
@@ -54,4 +59,3 @@ export const useContactForm = () => {
         handleSubmit,
     };
 };
-

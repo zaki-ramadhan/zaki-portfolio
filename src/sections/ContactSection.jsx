@@ -7,6 +7,8 @@ import { handleEnterNavigation } from "../utils/formKeyboard";
 import { socialMediaData } from "../utils/socialMediaData";
 import { useContactForm } from "../hooks/useContactForm";
 import AutoResizeTextarea from "../components/ui/AutoResizeTextarea";
+import FormField from "../components/ui/FormField";
+import { publicFieldClass } from "../utils/formStyles";
 
 export default function ContactSection() {
     const { t } = useTranslation();
@@ -50,54 +52,54 @@ export default function ContactSection() {
                         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-additional/5 blur-[120px] rounded-full group-hover:bg-additional/15 transition-all duration-1000 pointer-events-none" />
                         
                         <div className="grid md:grid-cols-2 gap-6">
-                            <div className="space-y-2">
-                                <label className="block text-sm font-Archivo text-stone-400 ml-1">
-                                    {t("contactSection.nameLabel")} <span className="text-red-500">*</span>
-                                </label>
+                            <FormField
+                                label={t("contactSection.nameLabel")}
+                                required
+                                error={errors.name ? t("contactSection.nameError") : ""}
+                            >
                                 <input 
                                     type="text" 
                                     value={formData.name}
                                     placeholder={t("contactSection.namePlaceholder")}
                                     onChange={(e) => handleFieldChange("name", e.target.value)}
-                                    className={`w-full bg-white/5 border ${errors.name ? 'border-red-500/50' : 'border-white/10'} rounded-xl py-3.5 px-4 outline-none focus:ring-1 focus:ring-additional/30 focus:border-additional/20 hover:border-white/20 transition-all text-white font-Archivo`}
+                                    className={publicFieldClass(Boolean(errors.name))}
                                 />
-                                    {errors.name && (
-                                        <p className="text-red-500 text-sm mt-1">{t('contactSection.nameError')}</p>
-                                    )}
-                            </div>
-                            <div className="space-y-2">
-                                <label className="block text-sm font-Archivo text-stone-400 ml-1">
-                                    {t("contactSection.emailLabel")} <span className="text-red-500">*</span>
-                                </label>
+                            </FormField>
+                            <FormField
+                                label={t("contactSection.emailLabel")}
+                                required
+                                error={
+                                    errors.email === "emailDisposable" || errors.email === "emailTypo"
+                                        ? t(`clientFeedback.errors.${errors.email}`)
+                                        : errors.email
+                                            ? t("contactSection.emailError")
+                                            : ""
+                                }
+                            >
                                 <input 
                                     type="text" 
                                     value={formData.email}
                                     placeholder={t("contactSection.emailPlaceholder")}
                                     onChange={(e) => handleFieldChange("email", e.target.value)}
-                                    className={`w-full bg-white/5 border ${errors.email ? 'border-red-500/50' : 'border-white/10'} rounded-xl py-3.5 px-4 outline-none focus:ring-1 focus:ring-additional/30 focus:border-additional/20 hover:border-white/20 transition-all text-white font-Archivo`}
+                                    className={publicFieldClass(Boolean(errors.email))}
                                 />
-                                    {errors.email && (
-                                        <p className="text-red-500 text-sm mt-1">{t('contactSection.emailError')}</p>
-                                    )}
-                            </div>
+                            </FormField>
                         </div>
 
-                        <div className="space-y-2">
-                            <label className="block text-sm font-Archivo text-stone-400 ml-1">
-                                {t("contactSection.messageLabel")} <span className="text-red-500">*</span>
-                            </label>
+                        <FormField
+                            label={t("contactSection.messageLabel")}
+                            required
+                            error={errors.message ? t("contactSection.messageError") : ""}
+                        >
                             <AutoResizeTextarea 
                                 rows={5}
                                 maxLength={1000}
                                 value={formData.message}
                                 placeholder={t("contactSection.messagePlaceholder")}
                                 onChange={(e) => handleFieldChange("message", e.target.value)}
-                                className={`w-full bg-white/5 border ${errors.message ? 'border-red-500/50' : 'border-white/10'} rounded-xl py-4 px-4 outline-none focus:ring-1 focus:ring-additional/30 focus:border-additional/20 hover:border-white/20 transition-all text-white font-Archivo`}
+                                className={publicFieldClass(Boolean(errors.message), "py-4 px-4")}
                             />
-                                    {errors.message && (
-                                        <p className="text-red-500 text-sm mt-1">{t('contactSection.messageError')}</p>
-                                    )}
-                        </div>
+                        </FormField>
 
                         <button 
                             disabled={isSubmitting}
