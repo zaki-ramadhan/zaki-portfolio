@@ -1,0 +1,1 @@
+{"version":3,"file":"firebaseAuth-DPSyvz5n.js","sources":["../../src/utils/firebaseAuth.js"],"sourcesContent":["import { getAuth } from \"firebase/auth\";\nimport app from \"./firebase\";\n\nexport const auth = getAuth(app);\n\n"],"names":["auth","getAuth","app"],"mappings":"sOAGY,MAACA,EAAOC,EAAQC,CAAG"}
