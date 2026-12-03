@@ -15,7 +15,8 @@ const en = {
 	projectSection: {
 		title: "Things I've Built",
 		searchPlaceholder: "Search project name...",
-		showMore: "Show More",
+		showMore: "Show All ({{count}})",
+		showLess: "Show Less",
 		privacyTitleStart: "Built for real impact with",
 		privacyTitleHighlight: "client privacy",
 		privacyTitleEnd: "protected",
@@ -115,7 +116,8 @@ const en = {
 		viewPdf: "View PDF Certificate",
 		viewImage: "View Photo Certificate",
 		empty: "No certificates in this category.",
-		showMore: "Show More",
+		showMore: "Show All ({{count}})",
+		showLess: "Show Less",
 	},
 	mediaViewer: {
 		loading: "Loading PDF...",

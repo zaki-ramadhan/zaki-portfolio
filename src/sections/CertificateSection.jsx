@@ -30,13 +30,13 @@ export default function CertificateSection() {
 
     const categories = ["All", ...Array.from(new Set(certificates.map(c => c.category).filter(Boolean))).sort()];
 
-    // If current selected category is removed from data, fall back to All
+    // Reset missing category
     useEffect(() => {
         if (selected !== "All" && !categories.includes(selected)) setSelected("All");
     // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [certificates]);
 
-    const [visibleCount, setVisibleCount] = useState(6);
+    const [isExpanded, setIsExpanded] = useState(false);
 
     const filtered = certificates.filter(c => selected === "All" || c.category === selected);
 
@@ -46,8 +46,8 @@ export default function CertificateSection() {
         }
     }, [selected]);
 
-    const displayCertificates = filtered.slice(0, visibleCount);
-    const hasMore = filtered.length > visibleCount;
+    const displayCertificates = isExpanded ? filtered : filtered.slice(0, 6);
+    const canToggleExpand = filtered.length > 6;
 
     const getCatCount = (cat) =>
         cat === "All" ? certificates.length : certificates.filter(c => c.category === cat).length;
@@ -69,7 +69,7 @@ export default function CertificateSection() {
                 {categories.map((cat, idx) => (
                     <AnimatedContent key={cat} delay={idx * 0.06} distance={14} duration={0.45}>
                         <button
-                            onClick={() => { setSelected(cat); setVisibleCount(6); }}
+                            onClick={() => { setSelected(cat); setIsExpanded(false); }}
                             className={`px-4 py-2.5 rounded-xl text-sm md:text-[15px] font-Archivo font-medium transition-all duration-300 border whitespace-nowrap flex items-center gap-2 ${
                                 selected === cat
                                     ? "bg-additional text-stone-900 border-additional shadow-lg shadow-additional/20"
@@ -103,11 +103,16 @@ export default function CertificateSection() {
                 ))}
             </div>
 
-            {!isMobile && hasMore && (
+            {!isMobile && canToggleExpand && (
                 <ShowMoreButton
                     className="mt-12 mb-4"
-                    label={t("certificateSection.showMore") || "Show More"}
-                    onClick={() => setVisibleCount(prev => prev + 6)}
+                    isExpanded={isExpanded}
+                    label={
+                        isExpanded
+                            ? t("certificateSection.showLess")
+                            : t("certificateSection.showMore", { count: filtered.length })
+                    }
+                    onClick={() => setIsExpanded((prev) => !prev)}
                 />
             )}
 

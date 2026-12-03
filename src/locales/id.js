@@ -15,7 +15,8 @@ const id = {
 	projectSection: {
 		title: "Karya yang Dibuat",
 		searchPlaceholder: "Cari nama proyek...",
-		showMore: "Tampilkan Lebih Banyak",
+		showMore: "Tampilkan Semua ({{count}})",
+		showLess: "Tampilkan Lebih Sedikit",
 		privacyTitleStart: "Dibangun untuk hasil nyata dengan",
 		privacyTitleHighlight: "privasi klien",
 		privacyTitleEnd: "terjaga",
@@ -115,7 +116,8 @@ const id = {
 		viewPdf: "Lihat PDF Sertifikat",
 		viewImage: "Lihat Foto Sertifikat",
 		empty: "Tidak ada sertifikat dalam kategori ini.",
-		showMore: "Tampilkan Lebih Banyak",
+		showMore: "Tampilkan Semua ({{count}})",
+		showLess: "Tampilkan Lebih Sedikit",
 	},
 	mediaViewer: {
 		loading: "Sedang memuat PDF...",

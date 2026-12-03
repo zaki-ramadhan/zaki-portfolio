@@ -43,21 +43,19 @@ export default function ProjectSection() {
         };
     }, []);
 
-    // Calculate counts for each category
     const getCategoryCount = (cat) => {
         if (cat === "All") return allProjects.length;
         return allProjects.filter(p => getProjectCategories(p).includes(cat)).length;
     };
 
-    const [visibleCount, setVisibleCount] = useState(6);
+    const [isExpanded, setIsExpanded] = useState(false);
 
-    // Derive unique project categories from data dynamically
     const dynamicCategories = [
         "All",
         ...Array.from(new Set(allProjects.flatMap(p => getProjectCategories(p)))).sort(),
     ];
 
-    // Reset selectedCategory if it disappears from data
+    // Reset missing category
     useEffect(() => {
         if (selectedCategory !== "All" && !dynamicCategories.includes(selectedCategory)) {
             setSelectedCategory("All");
@@ -75,8 +73,8 @@ export default function ProjectSection() {
         }
     }, [selectedCategory]);
 
-    const displayProjects = filteredProjects.slice(0, visibleCount);
-    const hasMore = filteredProjects.length > visibleCount;
+    const displayProjects = isExpanded ? filteredProjects : filteredProjects.slice(0, 6);
+    const canToggleExpand = filteredProjects.length > 6;
 
 	return (
 		<section
@@ -102,7 +100,7 @@ export default function ProjectSection() {
                                 <button
                                     onClick={() => {
                                         setSelectedCategory(cat);
-                                        setVisibleCount(6);
+                                        setIsExpanded(false);
                                     }}
                                     className={`px-4 py-2.5 rounded-xl text-sm md:text-[15px] font-Archivo font-medium transition-all duration-300 border flex items-center gap-2 whitespace-nowrap ${
                                         selectedCategory === cat
@@ -146,11 +144,16 @@ export default function ProjectSection() {
                 onClose={() => setSelectedProject(null)}
             />
 
-            {!isMobile && hasMore && (
+            {!isMobile && canToggleExpand && (
                 <ShowMoreButton
                     className="mt-12 mb-4"
-                    label={t("projectSection.showMore") || "Show More"}
-                    onClick={() => setVisibleCount(prev => prev + 6)}
+                    isExpanded={isExpanded}
+                    label={
+                        isExpanded
+                            ? t("projectSection.showLess")
+                            : t("projectSection.showMore", { count: filteredProjects.length })
+                    }
+                    onClick={() => setIsExpanded((prev) => !prev)}
                 />
             )}
 		</section>
