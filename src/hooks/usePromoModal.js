@@ -1,5 +1,5 @@
 import { useState, useEffect, useCallback } from "react";
-import { dismissPromo, fetchPromoConfig, isPromoDismissed } from "../utils/promoService";
+import { dismissPromo, fetchPromoConfig, getPromoContentKey, isPromoDismissed } from "../utils/promoService";
 
 export const usePromoModal = (previewConfig = null) => {
     const [config, setConfig] = useState(null);
@@ -15,25 +15,48 @@ export const usePromoModal = (previewConfig = null) => {
         }
 
         let cancelled = false;
-        const timer = setTimeout(async () => {
+        let triggered = false;
+        let removeScrollListener = null;
+        const openedWithHash = Boolean(window.location.hash);
+
+        const initPromo = async () => {
+            if (openedWithHash) return;
             try {
                 const remote = await fetchPromoConfig();
                 if (cancelled || !remote?.enabled) return;
                 const steps = Array.isArray(remote.steps) ? remote.steps : [];
                 if (steps.length === 0) return;
-                if (isPromoDismissed(remote.version)) return;
+                if (isPromoDismissed(getPromoContentKey(remote))) return;
 
-                setConfig(remote);
-                setStepIndex(0);
-                setIsOpen(true);
+                const tryTriggerOnWorkflow = () => {
+                    if (cancelled || triggered) return;
+                    const el = document.getElementById("workflow");
+                    if (!el || el.tagName !== "SECTION") return;
+
+                    const rect = el.getBoundingClientRect();
+                    const passedHalf = rect.top + rect.height * 0.55 <= window.innerHeight;
+                    if (passedHalf && rect.bottom > 0) {
+                        triggered = true;
+                        removeScrollListener?.();
+                        setConfig(remote);
+                        setStepIndex(0);
+                        setIsOpen(true);
+                    }
+                };
+
+                window.addEventListener("scroll", tryTriggerOnWorkflow, { passive: true });
+                removeScrollListener = () => window.removeEventListener("scroll", tryTriggerOnWorkflow);
+                tryTriggerOnWorkflow();
             } catch {
                 // Fail silently on public page if config cannot be fetched
             }
-        }, 650);
+        };
+
+        initPromo();
 
         return () => {
             cancelled = true;
-            clearTimeout(timer);
+            removeScrollListener?.();
         };
     }, [previewConfig]);
 
@@ -42,10 +65,10 @@ export const usePromoModal = (previewConfig = null) => {
 
     const closePromo = useCallback(() => {
         setIsOpen(false);
-        if (!previewConfig && config?.version) {
-            dismissPromo(config.version);
+        if (!previewConfig && config) {
+            dismissPromo(getPromoContentKey(config));
         }
-    }, [config?.version, previewConfig]);
+    }, [config, previewConfig]);
 
     const goNext = useCallback(() => {
         if (stepIndex < totalSteps - 1) {

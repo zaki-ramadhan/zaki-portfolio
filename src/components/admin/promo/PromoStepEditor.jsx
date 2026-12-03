@@ -2,7 +2,7 @@
 import { Icon } from "@iconify-icon/react";
 import { useTranslation } from "react-i18next";
 import { adminFieldClass } from "../../../utils/formStyles";
-import { MAX_PROMO_DESC_LEN, MAX_PROMO_LINK_LABEL_LEN, MAX_PROMO_TITLE_LEN } from "../../../utils/promoValidation";
+import { MAX_PROMO_DESC_LEN, MAX_PROMO_TITLE_LEN } from "../../../utils/promoValidation";
 import AutoResizeTextarea from "../../ui/AutoResizeTextarea";
 import FormField from "../../ui/FormField";
 
@@ -18,7 +18,6 @@ const PromoStepEditor = ({
     const { t } = useTranslation();
     const titleKey = `title_${formLang}`;
     const descKey = `desc_${formLang}`;
-    const linkLabelKey = `linkLabel_${formLang}`;
     const langCode = formLang.toUpperCase();
     const resolveError = (key) => (key ? t(`admin.promo.errors.${key}`, { defaultValue: key }) : "");
 
@@ -71,30 +70,6 @@ const PromoStepEditor = ({
                     className={adminFieldClass(Boolean(stepError.desc))}
                 />
             </FormField>
-
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <FormField label={t("admin.promo.linkLabel", { lang: langCode })} variant="admin">
-                    <input
-                        value={step[linkLabelKey] || ""}
-                        maxLength={MAX_PROMO_LINK_LABEL_LEN}
-                        onChange={(e) => onFieldChange(index, linkLabelKey, e.target.value)}
-                        placeholder={t("admin.promo.linkLabelPlaceholder")}
-                        className={adminFieldClass(false)}
-                    />
-                </FormField>
-                <FormField
-                    label={t("admin.promo.linkUrl")}
-                    error={resolveError(stepError.linkUrl)}
-                    variant="admin"
-                >
-                    <input
-                        value={step.linkUrl || ""}
-                        onChange={(e) => onFieldChange(index, "linkUrl", e.target.value)}
-                        placeholder="https://... or #contact"
-                        className={adminFieldClass(Boolean(stepError.linkUrl))}
-                    />
-                </FormField>
-            </div>
         </div>
     );
 };

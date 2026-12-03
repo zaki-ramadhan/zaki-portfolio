@@ -397,15 +397,10 @@ const en = {
 			stepTitlePlaceholder: "e.g. Special Collaboration Offer",
 			stepDesc: "Description ({{lang}})",
 			stepDescPlaceholder: "Short promo message for visitors…",
-			linkLabel: "Link Label ({{lang}})",
-			linkLabelPlaceholder: "e.g. Read more or Contact me",
-			linkUrl: "Link URL (Optional)",
 			errors: {
 				minSteps: "At least 1 step is required.",
 				titleRequired: "Step title is required.",
 				descRequired: "Step description is required.",
-				linkUrlInvalid: "URL must start with https://, http://, /, or #.",
-				linkUrlRequired: "Provide a URL for the link label.",
 			},
 		},
 		reviews: {

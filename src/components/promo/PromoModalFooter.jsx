@@ -14,7 +14,7 @@ const PromoModalFooter = ({
     const isLast = stepIndex === totalSteps - 1;
 
     return (
-        <div className="px-6 py-4 border-t border-white/10 flex items-center justify-between gap-3">
+        <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
             <button
                 type="button"
                 disabled={isFirst}
@@ -59,4 +59,3 @@ const PromoModalFooter = ({
 };
 
 export default PromoModalFooter;
-

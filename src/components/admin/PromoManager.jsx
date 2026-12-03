@@ -29,7 +29,6 @@ const PromoManager = ({ promo, showNotify }) => {
     const translationEntries = config.steps.flatMap((step, idx) => [
         { key: `step_${idx}_title`, sourceValue: step[`title_${formLang}`] || "", targetValue: step[`title_${targetLang}`] || "" },
         { key: `step_${idx}_desc`, sourceValue: step[`desc_${formLang}`] || "", targetValue: step[`desc_${targetLang}`] || "" },
-        { key: `step_${idx}_linkLabel`, sourceValue: step[`linkLabel_${formLang}`] || "", targetValue: step[`linkLabel_${targetLang}`] || "" },
     ]);
 
     const handleBatchTranslated = (translations) => {
@@ -37,7 +36,6 @@ const PromoManager = ({ promo, showNotify }) => {
         config.steps.forEach((_, idx) => {
             if (translations[`step_${idx}_title`]) updateStepField(idx, `title_${targetLang}`, String(translations[`step_${idx}_title`]));
             if (translations[`step_${idx}_desc`]) updateStepField(idx, `desc_${targetLang}`, String(translations[`step_${idx}_desc`]));
-            if (translations[`step_${idx}_linkLabel`]) updateStepField(idx, `linkLabel_${targetLang}`, String(translations[`step_${idx}_linkLabel`]));
         });
     };
 
@@ -65,7 +63,7 @@ const PromoManager = ({ promo, showNotify }) => {
     }
 
     return (
-        <div className="w-full min-w-0 space-y-8 font-Archivo animate-in fade-in duration-500 pb-10">
+        <div className="w-full min-w-0 space-y-5 font-Archivo animate-in fade-in duration-500 pb-10">
             <div className="flex flex-col gap-4">
                 <div className="flex flex-wrap items-center justify-between gap-3">
                     <h2 className="text-xl font-medium text-stone-200">
@@ -169,7 +167,7 @@ const PromoManager = ({ promo, showNotify }) => {
                     )}
                 </div>
 
-                <div className="lg:col-span-7 space-y-8">
+                <div className="lg:col-span-7 space-y-6">
                     {config.steps.map((step, idx) => (
                         <div key={step.id || idx} className={idx > 0 ? "pt-7 border-t border-white/8" : ""}>
                             <PromoStepEditor
@@ -183,26 +181,18 @@ const PromoManager = ({ promo, showNotify }) => {
                             />
                         </div>
                     ))}
-                </div>
-            </div>
 
-            <div className="flex flex-wrap items-center justify-end gap-2.5 pt-6 border-t border-white/8">
-                <button
-                    type="button"
-                    disabled={saving}
-                    onClick={() => savePromo({ bumpVersion: false })}
-                    className="px-5 py-3.5 rounded-xl bg-stone-800/40 hover:bg-white/10 border border-stone-600/75 text-sm font-medium text-white transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
-                >
-                    {saving ? t("admin.promo.saving") : t("admin.promo.save")}
-                </button>
-                <button
-                    type="button"
-                    disabled={saving}
-                    onClick={() => savePromo({ bumpVersion: true })}
-                    className="px-5 py-3.5 rounded-xl bg-additional text-stone-950 text-sm font-medium hover:opacity-90 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
-                >
-                    {t("admin.promo.saveAndRepublish")}
-                </button>
+                    <div className="flex flex-wrap items-center justify-end gap-2.5 pt-2">
+                        <button
+                            type="button"
+                            disabled={saving}
+                            onClick={() => savePromo({ bumpVersion: false })}
+                            className="px-6 py-3.5 rounded-xl bg-additional text-stone-950 text-sm font-medium hover:opacity-90 transition-all active:scale-95 disabled:opacity-50 cursor-pointer"
+                        >
+                            {saving ? t("admin.promo.saving") : t("admin.promo.save")}
+                        </button>
+                    </div>
+                </div>
             </div>
 
             {previewOpen && (

@@ -397,15 +397,10 @@ const id = {
 			stepTitlePlaceholder: "cth. Penawaran Kolaborasi Spesial",
 			stepDesc: "Deskripsi ({{lang}})",
 			stepDescPlaceholder: "Pesan promo singkat untuk pengunjung…",
-			linkLabel: "Label Tautan ({{lang}})",
-			linkLabelPlaceholder: "cth. Lihat detail atau Hubungi saya",
-			linkUrl: "URL Tautan (Opsional)",
 			errors: {
 				minSteps: "Minimal harus ada 1 langkah.",
 				titleRequired: "Judul langkah wajib diisi.",
 				descRequired: "Deskripsi langkah wajib diisi.",
-				linkUrlInvalid: "URL harus diawali https://, http://, /, atau #.",
-				linkUrlRequired: "Masukkan URL untuk label tautan ini.",
 			},
 		},
 		reviews: {
