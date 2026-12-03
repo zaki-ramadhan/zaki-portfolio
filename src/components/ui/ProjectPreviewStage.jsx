@@ -80,9 +80,9 @@ const ProjectPreviewStage = ({
                 maskImage: "linear-gradient(to bottom, #000 55%, transparent 100%)",
             }}
         >
-            {extraShots[0] && !failedExtras[0] && (
+            {isPortrait && extraShots[0] && !failedExtras[0] && (
                 <motion.div
-                    {...motionProps({ opacity: 0, x: isPortrait ? 52 : 28, y: 20, scale: 0.9 }, 0.26)}
+                    {...motionProps({ opacity: 0, x: 52, y: 20, scale: 0.9 }, 0.26)}
                     className="absolute inset-0 z-0 pointer-events-none"
                 >
                     <img
@@ -93,17 +93,13 @@ const ProjectPreviewStage = ({
                         draggable={false}
                         onError={() => setFailedExtras((p) => ({ ...p, 0: true }))}
                         style={sideShadow}
-                        className={
-                            isPortrait
-                                ? "absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top rounded-2xl pointer-events-none select-none scale-[0.83] -translate-x-[72%] sm:-translate-x-[82%] translate-y-7 sm:translate-y-9 -rotate-3 opacity-75 brightness-85"
-                                : "absolute inset-0 w-full rounded-2xl pointer-events-none select-none scale-[0.94] -translate-x-10 sm:-translate-x-14 translate-y-4 sm:translate-y-5 opacity-45 brightness-75"
-                        }
+                        className="absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top pointer-events-none select-none scale-[0.83] -translate-x-[72%] sm:-translate-x-[82%] translate-y-7 sm:translate-y-9 -rotate-3 opacity-75 brightness-85"
                     />
                 </motion.div>
             )}
-            {extraShots[1] && !failedExtras[1] && (
+            {isPortrait && extraShots[1] && !failedExtras[1] && (
                 <motion.div
-                    {...motionProps({ opacity: 0, x: isPortrait ? -52 : -28, y: 20, scale: 0.9 }, 0.34)}
+                    {...motionProps({ opacity: 0, x: -52, y: 20, scale: 0.9 }, 0.34)}
                     className="absolute inset-0 z-0 pointer-events-none"
                 >
                     <img
@@ -114,11 +110,7 @@ const ProjectPreviewStage = ({
                         draggable={false}
                         onError={() => setFailedExtras((p) => ({ ...p, 1: true }))}
                         style={sideShadow}
-                        className={
-                            isPortrait
-                                ? "absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top rounded-2xl pointer-events-none select-none scale-[0.83] translate-x-[72%] sm:translate-x-[82%] translate-y-7 sm:translate-y-9 rotate-3 opacity-75 brightness-85"
-                                : "absolute inset-0 w-full rounded-2xl pointer-events-none select-none scale-[0.94] translate-x-10 sm:translate-x-14 translate-y-4 sm:translate-y-5 opacity-35 brightness-75"
-                        }
+                        className="absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top pointer-events-none select-none scale-[0.83] translate-x-[72%] sm:translate-x-[82%] translate-y-7 sm:translate-y-9 rotate-3 opacity-75 brightness-85"
                     />
                 </motion.div>
             )}
@@ -132,7 +124,7 @@ const ProjectPreviewStage = ({
                         src={preview}
                         onLoad={(e) => setIsPortrait(e.currentTarget.naturalHeight > e.currentTarget.naturalWidth)}
                         style={heroShadow}
-                        className={`pointer-events-none select-none rounded-2xl ${imageClassName} ${
+                        className={`pointer-events-none select-none ${imageClassName} ${
                             isPortrait
                                 ? `h-[155%] w-auto max-w-[72%] mx-auto object-contain object-top origin-top ${
                                       extraShots.length === 1 ? "translate-x-8 sm:translate-x-10" : ""

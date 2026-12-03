@@ -4,15 +4,19 @@ import { Icon } from "@iconify-icon/react";
 import { useTranslation } from "react-i18next";
 import TechLogo from "./TechLogo";
 import ProtectedImage from "./ui/ProtectedImage";
+import AdminQuickEditButton from "./ui/AdminQuickEditButton";
+import ProjectFeedbackList from "./ProjectFeedbackList";
 import { getProjectCategories } from "../utils/projectCategories";
 import { getProjectTitle } from "../utils/strings";
 import { useBackToClose } from "../hooks/useBackToClose";
+import { useIsPortraitImage } from "../hooks/useIsPortraitImage";
 
 const ProjectGalleryModal = ({ project, onClose }) => {
     const { t, i18n } = useTranslation();
     const [renderedProject, setRenderedProject] = useState(null);
     const [isVisible, setIsVisible] = useState(false);
     const [portraitMap, setPortraitMap] = useState({});
+    const isPreviewPortrait = useIsPortraitImage(renderedProject?.preview);
 
     useBackToClose(Boolean(project), onClose);
 
@@ -36,8 +40,9 @@ const ProjectGalleryModal = ({ project, onClose }) => {
 
     const images = useMemo(() => {
         if (!renderedProject) return [];
-        return [renderedProject.preview, ...(renderedProject.screenshots || [])].filter(Boolean);
-    }, [renderedProject]);
+        const gallery = renderedProject.screenshots || [];
+        return (isPreviewPortrait ? [renderedProject.preview, ...gallery] : gallery).filter(Boolean);
+    }, [renderedProject, isPreviewPortrait]);
 
     useEffect(() => {
         if (!project) return;
@@ -115,49 +120,60 @@ const ProjectGalleryModal = ({ project, onClose }) => {
                             </span>
                         )}
                     </div>
-                    <button
-                        type="button"
-                        onClick={onClose}
-                        className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-stone-400 hover:text-white transition-colors shrink-0 cursor-pointer"
-                        aria-label="Close modal"
-                    >
-                        <Icon icon="lucide:x" width="20" />
-                    </button>
+                    <div className="flex items-center gap-2 shrink-0">
+                        {renderedProject?.id && (
+                            <AdminQuickEditButton
+                                to={`/0/admin?editProject=${encodeURIComponent(renderedProject.id)}`}
+                                onBeforeNavigate={onClose}
+                                ariaLabel="Edit project in admin"
+                            />
+                        )}
+                        <button
+                            type="button"
+                            onClick={onClose}
+                            className="w-9 h-9 rounded-xl bg-white/5 hover:bg-white/10 border border-white/10 flex items-center justify-center text-stone-400 hover:text-white transition-colors cursor-pointer"
+                            aria-label="Close modal"
+                        >
+                            <Icon icon="lucide:x" width="20" />
+                        </button>
+                    </div>
                 </div>
 
                 {/* Responsive Gallery Grid */}
                 <div className="p-4 sm:p-6 space-y-5">
-                    <div
-                        className={`grid gap-3 ${mobileGalleryClass} sm:grid-flow-row sm:grid-rows-none sm:auto-cols-auto sm:overflow-visible sm:pb-0 ${gridColsClass}`}
-                    >
-                        {images.map((src, idx) => {
-                            const isItemPortrait = Boolean(portraitMap[idx]);
-                            return (
-                                <div
-                                    key={idx}
-                                    className={`snap-start relative w-full bg-stone-900/50 border border-white/10 rounded-2xl overflow-hidden ${
-                                        isItemPortrait ? "h-64 sm:h-72 p-2" : "aspect-video"
-                                    }`}
-                                >
-                                    <ProtectedImage
-                                        src={src}
-                                        alt={`${projectTitle} screenshot ${idx + 1}`}
-                                        autoFit
-                                        onOrientationChange={(portrait) =>
-                                            setPortraitMap((prev) =>
-                                                prev[idx] === portrait ? prev : { ...prev, [idx]: portrait }
-                                            )
-                                        }
-                                        wrapperClassName="w-full h-full flex items-center justify-center"
-                                        className={isItemPortrait ? "max-w-full max-h-full w-auto h-full object-contain" : "w-full h-full"}
-                                    />
-                                </div>
-                            );
-                        })}
-                    </div>
+                    {images.length > 0 && (
+                        <div
+                            className={`grid gap-3 ${mobileGalleryClass} sm:grid-flow-row sm:grid-rows-none sm:auto-cols-auto sm:overflow-visible sm:pb-0 ${gridColsClass}`}
+                        >
+                            {images.map((src, idx) => {
+                                const isItemPortrait = Boolean(portraitMap[idx]);
+                                return (
+                                    <div
+                                        key={idx}
+                                        className={`snap-start relative w-full bg-stone-900/50 border border-white/10 rounded-2xl overflow-hidden ${
+                                            isItemPortrait ? "h-64 sm:h-72 p-2" : "aspect-video"
+                                        }`}
+                                    >
+                                        <ProtectedImage
+                                            src={src}
+                                            alt={`${projectTitle} screenshot ${idx + 1}`}
+                                            autoFit
+                                            onOrientationChange={(portrait) =>
+                                                setPortraitMap((prev) =>
+                                                    prev[idx] === portrait ? prev : { ...prev, [idx]: portrait }
+                                                )
+                                            }
+                                            wrapperClassName="w-full h-full flex items-center justify-center"
+                                            className={isItemPortrait ? "max-w-full max-h-full w-auto h-full object-contain" : "w-full h-full"}
+                                        />
+                                    </div>
+                                );
+                            })}
+                        </div>
+                    )}
 
                     {/* Description & Techs + Links */}
-                    <div className="pt-2 space-y-4">
+                    <div className={`${images.length > 0 ? "pt-5 sm:pt-6" : ""} space-y-4`}>
                         {projectDesc && (
                             <p className="text-stone-300 text-sm sm:text-base leading-relaxed">
                                 {projectDesc}
@@ -179,6 +195,8 @@ const ProjectGalleryModal = ({ project, onClose }) => {
                                 </ul>
                             </div>
                         )}
+
+                        <ProjectFeedbackList project={renderedProject} />
 
                         <div className="flex flex-wrap items-center justify-between gap-4 pt-3 border-t border-white/5">
                             <div className="flex flex-wrap items-center gap-2">

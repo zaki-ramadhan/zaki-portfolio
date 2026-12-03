@@ -1,31 +1,93 @@
 /* eslint-disable react/prop-types */
-import { useRef } from "react";
+import { useRef, useState } from "react";
 import { Icon } from "@iconify-icon/react";
 import ProtectedImage from "../../ui/ProtectedImage";
 
-const MediaTab = ({ 
-    errors, 
-    fileInputRef, 
-    setImageFile, 
-    previewUrl, 
-    formData, 
+const MediaTab = ({
+    previewUrl,
+    setImageFile,
+    errors,
+    formData,
     imageFile,
-    extraImageFiles = [],
-    extraPreviewUrls = [],
+    galleryItems = [],
     addExtraImages,
-    removeNewScreenshot,
-    removeExistingScreenshot
+    removeGalleryItem,
+    reorderGalleryItems,
 }) => {
+    const fileInputRef = useRef(null);
     const extraInputRef = useRef(null);
-    const existingScreenshots = formData.screenshots || [];
+    const [dragIndex, setDragIndex] = useState(null);
+    const [dragOverIndex, setDragOverIndex] = useState(null);
+
+    const handleDrop = (targetIdx) => {
+        if (dragIndex === null || dragIndex === targetIdx) {
+            setDragIndex(null);
+            setDragOverIndex(null);
+            return;
+        }
+        reorderGalleryItems?.(dragIndex, targetIdx);
+        setDragIndex(null);
+        setDragOverIndex(null);
+    };
+
+    const renderGalleryItem = (item, idx) => {
+        const url = item.kind === "existing" ? item.url : item.previewUrl;
+        const isNew = item.kind === "new";
+        const isDragging = dragIndex === idx;
+        const isDragOver = dragOverIndex === idx && !isDragging;
+
+        return (
+            <div
+                key={item.id}
+                draggable
+                onDragStart={() => setDragIndex(idx)}
+                onDragOver={(e) => {
+                    e.preventDefault();
+                    if (dragIndex !== null) setDragOverIndex(idx);
+                }}
+                onDragLeave={() => setDragOverIndex((prev) => (prev === idx ? null : prev))}
+                onDrop={(e) => {
+                    e.preventDefault();
+                    handleDrop(idx);
+                }}
+                onDragEnd={() => {
+                    setDragIndex(null);
+                    setDragOverIndex(null);
+                }}
+                className={`relative aspect-video rounded-2xl overflow-hidden border bg-stone-900 group cursor-grab active:cursor-grabbing transition-all ${
+                    isDragging
+                        ? "opacity-45 scale-[0.97] border-additional/60"
+                        : isDragOver
+                            ? "border-additional ring-2 ring-additional/40 scale-[1.02]"
+                            : isNew
+                                ? "border-additional/40"
+                                : "border-white/10"
+                }`}
+            >
+                <ProtectedImage src={url} autoFit alt="" wrapperClassName="w-full h-full pointer-events-none" className="w-full h-full" />
+                <button
+                    type="button"
+                    onClick={(e) => {
+                        e.stopPropagation();
+                        removeGalleryItem?.(idx);
+                    }}
+                    className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded-full bg-red-500/90 hover:bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
+                    aria-label="Remove image"
+                >
+                    <Icon icon="lucide:x" width="16" className="pointer-events-none" />
+                </button>
+            </div>
+        );
+    };
+
     return (
         <div className="space-y-6 animate-in slide-in-from-right duration-300">
             <div className={`space-y-2 p-1 rounded-2xl transition-all ${errors.image ? 'bg-red-500/10 ring-4 ring-red-500/5 animate-shake' : ''}`}>
                 <label className="block text-sm text-stone-400 font-medium ml-1">
-                    Hero Image<span className="text-red-500">*</span>
+                    Card Preview Image<span className="text-red-500">*</span>
                 </label>
 
-                <div 
+                <div
                     onClick={() => fileInputRef.current?.click()}
                     className="relative group cursor-pointer"
                 >
@@ -46,8 +108,8 @@ const MediaTab = ({
                     )}
 
                     {(previewUrl || imageFile) && (
-                        <button 
-                            type="button" 
+                        <button
+                            type="button"
                             onClick={(e) => {
                                 e.stopPropagation();
                                 setImageFile(null);
@@ -59,14 +121,14 @@ const MediaTab = ({
                     )}
                 </div>
             </div>
-            {/* Additional Screenshots */}
+
             <div className="space-y-3 pt-4 border-t border-white/5">
                 <div className="flex items-center justify-between px-1">
                     <label className="text-sm text-stone-400 font-medium">
-                        Additional Screenshots
+                        Project Gallery
                     </label>
                     <span className="text-sm text-stone-400">
-                        {existingScreenshots.length + extraImageFiles.length} total
+                        {galleryItems.length} total
                     </span>
                 </div>
 
@@ -83,33 +145,7 @@ const MediaTab = ({
                 />
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                    {existingScreenshots.map((url, idx) => (
-                        <div key={`existing-${idx}`} className="relative aspect-video rounded-2xl overflow-hidden border border-white/10 bg-stone-900 group">
-                            <ProtectedImage src={url} autoFit alt="" wrapperClassName="w-full h-full" className="w-full h-full" />
-                            <button
-                                type="button"
-                                onClick={() => removeExistingScreenshot?.(idx)}
-                                className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded-full bg-red-500/90 hover:bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                                aria-label="Remove screenshot"
-                            >
-                                <Icon icon="lucide:x" width="16" className="pointer-events-none" />
-                            </button>
-                        </div>
-                    ))}
-
-                    {extraPreviewUrls.map((url, idx) => (
-                        <div key={`new-${idx}`} className="relative aspect-video rounded-2xl overflow-hidden border border-additional/40 bg-stone-900 group">
-                            <ProtectedImage src={url} autoFit alt="" wrapperClassName="w-full h-full" className="w-full h-full" />
-                            <button
-                                type="button"
-                                onClick={() => removeNewScreenshot?.(idx)}
-                                className="absolute top-1.5 right-1.5 z-20 w-7 h-7 rounded-full bg-red-500/90 hover:bg-red-500 text-white flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity cursor-pointer"
-                                aria-label="Remove screenshot"
-                            >
-                                <Icon icon="lucide:x" width="16" className="pointer-events-none" />
-                            </button>
-                        </div>
-                    ))}
+                    {galleryItems.map((item, idx) => renderGalleryItem(item, idx))}
 
                     <button
                         type="button"
@@ -128,12 +164,12 @@ const MediaTab = ({
                     Images will be automatically optimized and hosted on Cloudinary for maximum loading speed.
                 </p>
             </div>
-            <input 
-                type="file" 
+            <input
+                type="file"
                 ref={fileInputRef}
                 accept="image/*"
-                onChange={(e) => setImageFile(e.target.files[0])} 
-                className="hidden" 
+                onChange={(e) => setImageFile(e.target.files[0])}
+                className="hidden"
             />
         </div>
     );

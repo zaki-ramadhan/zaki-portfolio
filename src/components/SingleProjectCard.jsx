@@ -1,10 +1,10 @@
 /* eslint-disable react/prop-types */
 import { useTranslation } from "react-i18next";
-import { useNavigate } from "react-router-dom";
 import { Icon } from "@iconify-icon/react";
 import TechIcons from "./TechIcon";
 import ProjectPreviewStage from "./ui/ProjectPreviewStage";
 import { getProjectTitle } from "../utils/strings";
+import { useIsPortraitImage } from "../hooks/useIsPortraitImage";
 
 const isLightHexColor = (hex = "") => {
 	const clean = hex.replace("#", "");
@@ -31,7 +31,6 @@ export const SingleProjectCard = ({
 	cardDelay = 0,
 }) => {
 	const { i18n } = useTranslation();
-	const navigate = useNavigate();
 	const {
 		titleColor,
 		bgColor,
@@ -74,11 +73,10 @@ export const SingleProjectCard = ({
 			? ""
 			: project.desc);
 
+	const isPreviewPortrait = useIsPortraitImage(project.preview);
 	const totalImages =
-		1 +
-		(project.screenshots
-			?.length ||
-			0);
+		(isPreviewPortrait && project.preview ? 1 : 0) +
+		(project.screenshots?.length || 0);
 
   return (
     <div
@@ -219,98 +217,6 @@ export const SingleProjectCard = ({
 						}
 					</p>
 				</div>
-
-				{project.testimonialPreview && (
-					<div
-						onClick={() =>
-							navigate(
-								`/project/${project.id}`,
-							)
-						}
-						className="absolute bottom-0 left-0 right-0 mx-3 mb-3 bg-black/60 backdrop-blur-md border border-white/10 rounded-2xl px-4 py-3 cursor-pointer hover:border-white/20 hover:bg-black/70 transition-all duration-300 z-20"
-					>
-						<div className="flex items-center gap-3">
-							<div
-								className="w-8 h-8 rounded-xl flex items-center justify-center text-white text-sm font-medium shrink-0"
-								style={{
-									backgroundColor: project
-										.testimonialPreview
-										.avatarColor,
-								}}
-							>
-								{
-									project
-										.testimonialPreview
-										.initials
-								}
-							</div>
-							<div className="flex-1 min-w-0">
-								<div className="flex items-center justify-between gap-2">
-									<p className="text-sm font-medium text-white truncate">
-										{
-											project
-												.testimonialPreview
-												.name
-										}
-									</p>
-									<div className="flex items-center gap-0.5 shrink-0">
-										{[
-											1,
-											2,
-											3,
-											4,
-											5,
-										].map(
-											(
-												s,
-											) => (
-												<Icon
-													key={
-														s
-													}
-													icon={
-														s <=
-														project
-															.testimonialPreview
-															.rating
-															? "solar:star-bold"
-															: "solar:star-linear"
-													}
-													width="11"
-													className={
-														s <=
-														project
-															.testimonialPreview
-															.rating
-															? "text-amber-400"
-															: "text-stone-500"
-													}
-												/>
-											),
-										)}
-										{project.testimonialCount >
-											1 && (
-											<span className="text-sm text-stone-400 font-medium ml-1">
-												+
-												{project.testimonialCount -
-													1}
-											</span>
-										)}
-									</div>
-								</div>
-								<p className="text-sm text-stone-400 truncate mt-0.5">
-									&ldquo;
-									{
-										project
-											.testimonialPreview
-											.message
-									}
-									&rdquo;
-								</p>
-							</div>
-						</div>
-					</div>
-				)}
 			</div>
 
 			<TechIcons

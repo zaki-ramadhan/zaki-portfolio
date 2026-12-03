@@ -1,7 +1,7 @@
 /* eslint-disable react/prop-types */
 import { SingleProjectCard } from "../../ProjectCard";
 
-const ProjectDesignPreview = ({ formData, previewUrl, extraPreviewUrls = [] }) => {
+const ProjectDesignPreview = ({ formData, previewUrl, galleryPreviewUrls = [] }) => {
     const fallbackName = formData.name_en?.trim() || formData.name_id?.trim() || formData.name?.trim() || "Project Preview";
     const previewProject = {
         ...formData,
@@ -19,7 +19,7 @@ const ProjectDesignPreview = ({ formData, previewUrl, extraPreviewUrls = [] }) =
             ...(formData.colors || {}),
         },
         techs: formData.techs || [],
-        screenshots: [...(formData.screenshots || []), ...extraPreviewUrls],
+        screenshots: galleryPreviewUrls,
     };
 
     return (

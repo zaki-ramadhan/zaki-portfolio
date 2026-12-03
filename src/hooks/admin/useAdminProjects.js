@@ -1,7 +1,7 @@
 import { useState, useCallback, useMemo } from 'react';
 import { db } from '../../utils/firebase';
 import { collection, addDoc, getDocs, doc, query, orderBy, updateDoc } from "firebase/firestore";
-import { uploadToCloudinary } from '../../utils/cloudinaryUpload';
+import { deleteCloudinaryAssets, uploadToCloudinary } from '../../utils/cloudinaryUpload';
 import { getProjectCategories, normalizeProjectCategories } from '../../utils/projectCategories';
 import { syncMissingTechStacksToFirestore } from '../../utils/techStackSync';
 import { getTodayDateInput, sortProjectsByDate, toDateInputValue } from '../../utils/projectDates';
@@ -41,7 +41,7 @@ export const useAdminProjects = (showNotify) => {
         techs: []
     });
     const [imageFile, setImageFile] = useState(null);
-    const [extraImageFiles, setExtraImageFiles] = useState([]);
+    const [galleryItems, setGalleryItems] = useState([]);
     const [techInput, setTechInput] = useState("");
     const [techColor, setTechColor] = useState("#61DAFB");
 
@@ -57,6 +57,14 @@ export const useAdminProjects = (showNotify) => {
         }
     }, [showNotify]);
 
+    const revokeNewGalleryUrls = (items = []) => {
+        items.forEach((item) => {
+            if (item.kind === "new" && item.previewUrl) {
+                URL.revokeObjectURL(item.previewUrl);
+            }
+        });
+    };
+
     const resetForm = useCallback(() => {
         setFormData({
             name: "", name_en: "", name_id: "", desc_en: "", desc_id: "", features_en: [], features_id: [], link: "", liveUrl: "", projectDate: getTodayDateInput(), dateSynced: false, dateSyncedLink: "", dateSyncedDate: "", 
@@ -70,7 +78,10 @@ export const useAdminProjects = (showNotify) => {
             techs: []
         });
         setImageFile(null);
-        setExtraImageFiles([]);
+        setGalleryItems((prev) => {
+            revokeNewGalleryUrls(prev);
+            return [];
+        });
     }, []);
 
     const handleInputChange = useCallback((e) => {
@@ -98,7 +109,7 @@ export const useAdminProjects = (showNotify) => {
                 ...prev, 
                 techs: [...prev.techs, { icon, color }] 
             }));
-            setTechInput(""); // Reset after add
+            setTechInput("");
         }
     }, []);
 
@@ -106,20 +117,53 @@ export const useAdminProjects = (showNotify) => {
         setFormData(prev => ({ ...prev, techs: prev.techs.filter((_, i) => i !== index) }));
     }, []);
 
+    const setInitialGalleryUrls = useCallback((urls = []) => {
+        const next = (urls || []).filter(Boolean).map((url, idx) => ({
+            id: `existing-${idx}-${Date.now()}`,
+            kind: "existing",
+            url,
+        }));
+        setGalleryItems((prev) => {
+            revokeNewGalleryUrls(prev);
+            return next;
+        });
+    }, []);
+
     const addExtraImages = useCallback((files) => {
         const list = Array.from(files || []).filter(f => f.type?.startsWith("image/"));
-        if (list.length > 0) setExtraImageFiles(prev => [...prev, ...list]);
-    }, []);
-
-    const removeNewScreenshot = useCallback((index) => {
-        setExtraImageFiles(prev => prev.filter((_, i) => i !== index));
-    }, []);
-
-    const removeExistingScreenshot = useCallback((index) => {
-        setFormData(prev => ({
-            ...prev,
-            screenshots: (prev.screenshots || []).filter((_, i) => i !== index)
+        if (list.length === 0) return;
+        const now = Date.now();
+        const newItems = list.map((file, idx) => ({
+            id: `new-${now}-${idx}-${Math.random().toString(36).slice(2, 7)}`,
+            kind: "new",
+            file,
+            previewUrl: URL.createObjectURL(file),
         }));
+        setGalleryItems(prev => [...prev, ...newItems]);
+    }, []);
+
+    const removeGalleryItem = useCallback((index) => {
+        setGalleryItems(prev => {
+            const target = prev[index];
+            if (target?.kind === "new" && target.previewUrl) {
+                URL.revokeObjectURL(target.previewUrl);
+            }
+            return prev.filter((_, i) => i !== index);
+        });
+    }, []);
+
+    const reorderList = (list, fromIndex, toIndex) => {
+        if (fromIndex === toIndex || fromIndex < 0 || toIndex < 0 || fromIndex >= list.length || toIndex >= list.length) {
+            return list;
+        }
+        const next = [...list];
+        const [moved] = next.splice(fromIndex, 1);
+        next.splice(toIndex, 0, moved);
+        return next;
+    };
+
+    const reorderGalleryItems = useCallback((fromIndex, toIndex) => {
+        setGalleryItems(prev => reorderList(prev, fromIndex, toIndex));
     }, []);
 
     const uploadImage = async (file) => {
@@ -150,7 +194,6 @@ export const useAdminProjects = (showNotify) => {
             return false;
         }
 
-        // Bilingual Sync
         const finalDescEn = formData.desc_en?.trim() || formData.desc_id?.trim();
         const finalDescId = formData.desc_id?.trim() || formData.desc_en?.trim();
         const cleanFeatures = (list) => (Array.isArray(list) ? list.map((s) => String(s || "").trim()).filter(Boolean) : []);
@@ -169,10 +212,16 @@ export const useAdminProjects = (showNotify) => {
                 imageUrl = await uploadImage(imageFile);
             }
 
-            const uploadedExtras = extraImageFiles.length > 0
-                ? await Promise.all(extraImageFiles.map(uploadImage))
+            const newGalleryItems = galleryItems.filter(item => item.kind === "new");
+            const uploadedPairs = newGalleryItems.length > 0
+                ? await Promise.all(
+                      newGalleryItems.map(async (item) => [item.id, await uploadImage(item.file)])
+                  )
                 : [];
-            const finalScreenshots = [...(formData.screenshots || []), ...uploadedExtras];
+            const uploadedById = new Map(uploadedPairs);
+            const finalScreenshots = galleryItems
+                .map(item => (item.kind === "existing" ? item.url : uploadedById.get(item.id)))
+                .filter(Boolean);
 
             const normalizedCategories = normalizeProjectCategories(getProjectCategories(formData));
             if (normalizedCategories.length === 0) {
@@ -201,8 +250,18 @@ export const useAdminProjects = (showNotify) => {
             };
 
             if (formData.id) {
+                const prevProject = projects.find((p) => p.id === formData.id);
                 const { id, ...dataToUpdate } = projectToSave;
                 await updateDoc(doc(db, "projects", id), dataToUpdate);
+
+                if (prevProject) {
+                    const prevUrls = [prevProject.preview, ...(prevProject.screenshots || [])].filter(Boolean);
+                    const nextSet = new Set([imageUrl, ...finalScreenshots].filter(Boolean));
+                    const removedUrls = prevUrls.filter((u) => !nextSet.has(u));
+                    if (removedUrls.length > 0) {
+                        deleteCloudinaryAssets(removedUrls);
+                    }
+                }
             } else {
                 await addDoc(collection(db, "projects"), {
                     ...projectToSave,
@@ -266,11 +325,11 @@ export const useAdminProjects = (showNotify) => {
         setFormData,
         imageFile,
         setImageFile,
-        extraImageFiles,
-        setExtraImageFiles,
+        galleryItems,
+        setInitialGalleryUrls,
         addExtraImages,
-        removeNewScreenshot,
-        removeExistingScreenshot,
+        removeGalleryItem,
+        reorderGalleryItems,
         uploading,
         fetchProjects,
         handleInputChange,

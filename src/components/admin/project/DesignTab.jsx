@@ -34,7 +34,7 @@ const DEFAULT_PRESETS = [
 const DesignTab = ({
     formData,
     previewUrl,
-    extraPreviewUrls = [],
+    galleryPreviewUrls = [],
     onInputChange,
     localHandleChange,
     suggestions,
@@ -58,7 +58,7 @@ const DesignTab = ({
 
     return (
         <div className="space-y-6 animate-in slide-in-from-right duration-300">
-            <ProjectDesignPreview formData={formData} previewUrl={previewUrl} extraPreviewUrls={extraPreviewUrls} />
+            <ProjectDesignPreview formData={formData} previewUrl={previewUrl} galleryPreviewUrls={galleryPreviewUrls} />
 
             <ProjectColorPicker
                 colors={resolvedColors}

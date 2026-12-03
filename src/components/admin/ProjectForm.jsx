@@ -25,10 +25,10 @@ const ProjectForm = ({
     removeTech,
     setImageFile,
     imageFile,
-    extraImageFiles = [],
+    galleryItems = [],
     addExtraImages,
-    removeNewScreenshot,
-    removeExistingScreenshot,
+    removeGalleryItem,
+    reorderGalleryItems,
     suggestions,
     errors = {},
     showNotify,
@@ -36,7 +36,6 @@ const ProjectForm = ({
     const { t } = useTranslation();
     const fileInputRef = useRef(null);
     const [previewUrl, setPreviewUrl] = useState(null);
-    const [extraPreviewUrls, setExtraPreviewUrls] = useState([]);
     const [formLang, setFormLang] = useState("en");
     const [activeTab, setActiveTab] = useState("content");
 
@@ -46,7 +45,6 @@ const ProjectForm = ({
         setActiveTab("content");
     }, [isDrawerOpen, formData.id]);
 
-    // Handle Image Preview
     useEffect(() => {
         if (!imageFile) { setPreviewUrl(null); return; }
         const url = URL.createObjectURL(imageFile);
@@ -54,18 +52,10 @@ const ProjectForm = ({
         return () => URL.revokeObjectURL(url);
     }, [imageFile]);
 
-    // Handle Additional Screenshots Preview
-    useEffect(() => {
-        if (!extraImageFiles || extraImageFiles.length === 0) {
-            setExtraPreviewUrls([]);
-            return;
-        }
-        const urls = extraImageFiles.map((file) => URL.createObjectURL(file));
-        setExtraPreviewUrls(urls);
-        return () => urls.forEach((url) => URL.revokeObjectURL(url));
-    }, [extraImageFiles]);
+    const galleryPreviewUrls = galleryItems.map((item) =>
+        item.kind === "existing" ? item.url : item.previewUrl
+    );
 
-    // Simple URL Validation
     const isUrl = (string) => {
         try {
             new URL(string);
@@ -86,7 +76,6 @@ const ProjectForm = ({
 
     return (
         <form onSubmit={handleSubmit} onKeyDown={handleEnterNavigation} className="w-full min-w-0 max-w-full min-h-full flex flex-col">
-            {/* Tabs */}
             <div className="px-6 py-4 border-b border-white/5 bg-stone-900/30">
                 <div className="flex p-1 bg-black/40 rounded-2xl w-full gap-0.5">
                     {[
@@ -139,11 +128,10 @@ const ProjectForm = ({
                         previewUrl={previewUrl}
                         formData={formData}
                         imageFile={imageFile}
-                        extraImageFiles={extraImageFiles}
-                        extraPreviewUrls={extraPreviewUrls}
+                        galleryItems={galleryItems}
                         addExtraImages={addExtraImages}
-                        removeNewScreenshot={removeNewScreenshot}
-                        removeExistingScreenshot={removeExistingScreenshot}
+                        removeGalleryItem={removeGalleryItem}
+                        reorderGalleryItems={reorderGalleryItems}
                     />
                 )}
 
@@ -151,7 +139,7 @@ const ProjectForm = ({
                     <DesignTab 
                         formData={formData}
                         previewUrl={previewUrl}
-                        extraPreviewUrls={extraPreviewUrls}
+                        galleryPreviewUrls={galleryPreviewUrls}
                         onInputChange={onInputChange}
                         localHandleChange={localHandleChange}
                         suggestions={suggestions}
@@ -166,7 +154,11 @@ const ProjectForm = ({
                 )}
 
                 {activeTab === 'testimonials' && (
-                    <TestimonialsTab projectId={formData.id} showNotify={showNotify} />
+                    <TestimonialsTab
+                        projectId={formData.id}
+                        projectTitle={formData.name_en || formData.name_id || formData.name || ""}
+                        showNotify={showNotify}
+                    />
                 )}
             </div>
 
