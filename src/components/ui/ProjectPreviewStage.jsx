@@ -76,8 +76,8 @@ const ProjectPreviewStage = ({
             onDragStart={(e) => e.preventDefault()}
             className={`web-preview__wrp relative overflow-hidden select-none ${className}`}
             style={{
-                WebkitMaskImage: "linear-gradient(to bottom, #000 55%, transparent 100%)",
-                maskImage: "linear-gradient(to bottom, #000 55%, transparent 100%)",
+                WebkitMaskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
+                maskImage: "linear-gradient(to bottom, #000 78%, transparent 100%)",
             }}
         >
             {isPortrait && extraShots[0] && !failedExtras[0] && (
@@ -93,7 +93,7 @@ const ProjectPreviewStage = ({
                         draggable={false}
                         onError={() => setFailedExtras((p) => ({ ...p, 0: true }))}
                         style={sideShadow}
-                        className="absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top pointer-events-none select-none scale-[0.83] -translate-x-[72%] sm:-translate-x-[82%] translate-y-7 sm:translate-y-9 -rotate-3 opacity-75 brightness-85"
+                        className="absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top pointer-events-none select-none scale-[0.83] -translate-x-[72%] sm:-translate-x-[82%] translate-y-7 sm:translate-y-9 -rotate-3 brightness-90"
                     />
                 </motion.div>
             )}
@@ -110,7 +110,7 @@ const ProjectPreviewStage = ({
                         draggable={false}
                         onError={() => setFailedExtras((p) => ({ ...p, 1: true }))}
                         style={sideShadow}
-                        className="absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top pointer-events-none select-none scale-[0.83] translate-x-[72%] sm:translate-x-[82%] translate-y-7 sm:translate-y-9 rotate-3 opacity-75 brightness-85"
+                        className="absolute inset-x-0 top-0 mx-auto h-[132%] w-auto max-w-[52%] object-contain object-top origin-top pointer-events-none select-none scale-[0.83] translate-x-[72%] sm:translate-x-[82%] translate-y-7 sm:translate-y-9 rotate-3 brightness-90"
                     />
                 </motion.div>
             )}

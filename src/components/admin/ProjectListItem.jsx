@@ -50,7 +50,6 @@ const ProjectListItem = ({ project, isLastUpdated = false, onDelete, onEdit, onT
                     shadowHex={project.colors?.customBgFrom}
                     animateEntrance={false}
                     className="w-full h-full"
-                    imageClassName="opacity-80 group-hover:opacity-100 transition-opacity duration-500"
                 />
             </div>
 
