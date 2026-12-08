@@ -1,43 +1,62 @@
-import { useState } from "react";
+import { useState, useRef } from "react";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { db } from "../utils/firebase";
-import { sanitizeText } from "../utils/experienceValidation";
-import { validateEmailKey } from "../utils/testimonialValidation";
+import {
+    CONTACT_COOLDOWN_MS,
+    validateContactFieldKey,
+    validateContactFormKeys,
+} from "../utils/contactValidation";
 
 export const useContactForm = () => {
     const [formData, setFormData] = useState({ name: "", email: "", message: "" });
+    const [honeypot, setHoneypot] = useState("");
     const [isSubmitting, setIsSubmitting] = useState(false);
     const [status, setStatus] = useState(null);
     const [errors, setErrors] = useState({});
-
-    const validate = () => {
-        const newErrors = {};
-        if (!sanitizeText(formData.name) || sanitizeText(formData.name).length < 3) newErrors.name = true;
-        const emailErr = validateEmailKey(formData.email, { required: true });
-        if (emailErr) newErrors.email = emailErr;
-        if (!sanitizeText(formData.message)) newErrors.message = true;
-        setErrors(newErrors);
-        return Object.keys(newErrors).length === 0;
-    };
+    const lastSubmittedAtRef = useRef(0);
 
     const handleFieldChange = (field, value) => {
         setFormData((prev) => ({ ...prev, [field]: value }));
-        if (errors[field]) setErrors((prev) => ({ ...prev, [field]: false }));
+        if (errors[field]) setErrors((prev) => ({ ...prev, [field]: "" }));
+        if (status === "cooldown" || status === "error") setStatus(null);
+    };
+
+    const handleFieldBlur = (field) => {
+        const key = validateContactFieldKey(field, formData[field]);
+        setErrors((prev) => ({ ...prev, [field]: key }));
     };
 
     const handleSubmit = async (e) => {
         e.preventDefault();
-        if (!validate()) return;
+
+        // Silently drop automated bot submissions that fill the hidden honeypot
+        if (honeypot.trim()) {
+            setStatus("success");
+            setFormData({ name: "", email: "", message: "" });
+            setHoneypot("");
+            setErrors({});
+            return;
+        }
+
+        if (Date.now() - lastSubmittedAtRef.current < CONTACT_COOLDOWN_MS) {
+            setStatus("cooldown");
+            return;
+        }
+
+        const { errorKeys, sanitized } = validateContactFormKeys(formData);
+        if (Object.keys(errorKeys).length > 0) {
+            setErrors(errorKeys);
+            return;
+        }
 
         setIsSubmitting(true);
         setStatus(null);
         try {
             await addDoc(collection(db, "messages"), {
-                name: sanitizeText(formData.name),
-                email: String(formData.email || "").trim(),
-                message: sanitizeText(formData.message),
+                ...sanitized,
                 createdAt: serverTimestamp(),
             });
+            lastSubmittedAtRef.current = Date.now();
             setStatus("success");
             setFormData({ name: "", email: "", message: "" });
             setErrors({});
@@ -52,10 +71,13 @@ export const useContactForm = () => {
 
     return {
         formData,
+        honeypot,
+        setHoneypot,
         isSubmitting,
         status,
         errors,
         handleFieldChange,
+        handleFieldBlur,
         handleSubmit,
     };
 };

@@ -9,17 +9,26 @@ import { useContactForm } from "../hooks/useContactForm";
 import AutoResizeTextarea from "../components/ui/AutoResizeTextarea";
 import FormField from "../components/ui/FormField";
 import { publicFieldClass } from "../utils/formStyles";
+import {
+    MAX_CONTACT_EMAIL_LEN,
+    MAX_CONTACT_MESSAGE_LEN,
+    MAX_CONTACT_NAME_LEN,
+} from "../utils/contactValidation";
 
 export default function ContactSection() {
     const { t } = useTranslation();
     const {
         formData,
+        honeypot,
+        setHoneypot,
         isSubmitting,
         status,
         errors,
         handleFieldChange,
+        handleFieldBlur,
         handleSubmit,
     } = useContactForm();
+    const resolveError = (key) => (key ? t(`contactSection.errors.${key}`) : "");
 
     return (
         <section id="contact" className="container mx-auto pt-4 pb-16">
@@ -39,7 +48,7 @@ export default function ContactSection() {
 
                 {/* Form (above social links on mobile, right column on desktop) */}
                 <FadeContent delay={0.1} className="lg:col-span-8 lg:row-span-2 lg:col-start-5 lg:row-start-1">
-                    <form onSubmit={handleSubmit} onKeyDown={handleEnterNavigation} onMouseMove={handleSpotlightMove} className="bg-stone-900/40 backdrop-blur-xl border border-white/5 rounded-3xl p-8 md:p-10 space-y-6 relative overflow-hidden group">
+                    <form onSubmit={handleSubmit} onKeyDown={handleEnterNavigation} onMouseMove={handleSpotlightMove} noValidate className="bg-stone-900/40 backdrop-blur-xl border border-white/5 rounded-3xl p-8 md:p-10 space-y-6 relative overflow-hidden group">
                         {/* Cursor Spotlight Glow */}
                         <div
                             className="pointer-events-none absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
@@ -51,36 +60,48 @@ export default function ContactSection() {
                         <div className="absolute -top-32 -right-32 w-80 h-80 bg-additional/10 blur-[100px] rounded-full group-hover:bg-additional/20 transition-all duration-1000 pointer-events-none" />
                         <div className="absolute -bottom-40 -left-40 w-96 h-96 bg-additional/5 blur-[120px] rounded-full group-hover:bg-additional/15 transition-all duration-1000 pointer-events-none" />
                         
+                        <div className="sr-only" aria-hidden="true">
+                            <label htmlFor="contact-website">Website</label>
+                            <input
+                                id="contact-website"
+                                type="text"
+                                tabIndex={-1}
+                                autoComplete="off"
+                                value={honeypot}
+                                onChange={(e) => setHoneypot(e.target.value)}
+                            />
+                        </div>
+
                         <div className="grid md:grid-cols-2 gap-6">
                             <FormField
                                 label={t("contactSection.nameLabel")}
                                 required
-                                error={errors.name ? t("contactSection.nameError") : ""}
+                                error={resolveError(errors.name)}
                             >
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="text"
                                     value={formData.name}
+                                    maxLength={MAX_CONTACT_NAME_LEN}
+                                    aria-invalid={Boolean(errors.name)}
                                     placeholder={t("contactSection.namePlaceholder")}
                                     onChange={(e) => handleFieldChange("name", e.target.value)}
+                                    onBlur={() => handleFieldBlur("name")}
                                     className={publicFieldClass(Boolean(errors.name))}
                                 />
                             </FormField>
                             <FormField
                                 label={t("contactSection.emailLabel")}
                                 required
-                                error={
-                                    errors.email === "emailDisposable" || errors.email === "emailTypo"
-                                        ? t(`clientFeedback.errors.${errors.email}`)
-                                        : errors.email
-                                            ? t("contactSection.emailError")
-                                            : ""
-                                }
+                                error={resolveError(errors.email)}
                             >
-                                <input 
-                                    type="text" 
+                                <input
+                                    type="email"
                                     value={formData.email}
+                                    maxLength={MAX_CONTACT_EMAIL_LEN}
+                                    aria-invalid={Boolean(errors.email)}
                                     placeholder={t("contactSection.emailPlaceholder")}
                                     onChange={(e) => handleFieldChange("email", e.target.value)}
+                                    onBlur={() => handleFieldBlur("email")}
                                     className={publicFieldClass(Boolean(errors.email))}
                                 />
                             </FormField>
@@ -89,14 +110,17 @@ export default function ContactSection() {
                         <FormField
                             label={t("contactSection.messageLabel")}
                             required
-                            error={errors.message ? t("contactSection.messageError") : ""}
+                            error={resolveError(errors.message)}
+                            counter={`${formData.message.length}/${MAX_CONTACT_MESSAGE_LEN}`}
                         >
-                            <AutoResizeTextarea 
+                            <AutoResizeTextarea
                                 rows={5}
-                                maxLength={1000}
+                                maxLength={MAX_CONTACT_MESSAGE_LEN}
+                                aria-invalid={Boolean(errors.message)}
                                 value={formData.message}
                                 placeholder={t("contactSection.messagePlaceholder")}
                                 onChange={(e) => handleFieldChange("message", e.target.value)}
+                                onBlur={() => handleFieldBlur("message")}
                                 className={publicFieldClass(Boolean(errors.message), "py-4 px-4")}
                             />
                         </FormField>
@@ -128,10 +152,12 @@ export default function ContactSection() {
                                 <span className="text-sm font-Archivo">{t("contactSection.success")}</span>
                             </div>
                         )}
-                        {status === 'error' && (
+                        {(status === "error" || status === "cooldown") && (
                             <div className="flex items-center gap-2 text-red-400 bg-red-400/10 p-4 rounded-xl animate-in slide-in-from-bottom-2 duration-300">
                                 <Icon icon="solar:danger-broken" width="20" />
-                                <span className="text-sm font-Archivo">{t("contactSection.error")}</span>
+                                <span className="text-sm font-Archivo">
+                                    {status === "cooldown" ? t("contactSection.errors.cooldown") : t("contactSection.error")}
+                                </span>
                             </div>
                         )}
                     </form>
