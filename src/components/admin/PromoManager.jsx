@@ -17,7 +17,7 @@ const PromoManager = ({ promo, showNotify }) => {
     const {
         config, loading, fetchError, saving, uploadingTarget, errors,
         fetchPromo, updateConfigField, updateStepField, addStep,
-        removeStep, uploadPromoImage, savePromo,
+        removeStep, uploadPromoImage, savePromo, togglePromoEnabled,
     } = promo;
 
     const imageModeOptions = [
@@ -74,8 +74,9 @@ const PromoManager = ({ promo, showNotify }) => {
                     <div className="flex flex-wrap items-center gap-2.5">
                         <button
                             type="button"
-                            onClick={() => updateConfigField("enabled", !config.enabled)}
-                            className={`px-4 py-3.5 rounded-xl border text-sm font-medium transition-all active:scale-95 cursor-pointer flex items-center gap-2 ${
+                            disabled={saving}
+                            onClick={togglePromoEnabled}
+                            className={`px-4 py-3.5 rounded-xl border text-sm font-medium transition-all active:scale-95 disabled:opacity-50 cursor-pointer flex items-center gap-2 ${
                                 config.enabled
                                     ? "bg-emerald-500/15 border-emerald-500/30 text-emerald-400"
                                     : "bg-stone-800/40 border-stone-600/75 text-stone-300"

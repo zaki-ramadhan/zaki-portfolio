@@ -126,6 +126,50 @@ export const useAdminPromo = (showNotify) => {
         }
     }, [config, showNotify]);
 
+    const togglePromoEnabled = useCallback(async () => {
+        if (saving) return false;
+        const nextEnabled = !config.enabled;
+
+        if (nextEnabled) {
+            const { hasErrors, errors: nextErrors, sanitized } = validatePromoConfig({
+                ...config,
+                enabled: true,
+            });
+            if (hasErrors) {
+                setErrors(nextErrors);
+                showNotify("Please fix the highlighted promo fields.", "error");
+                return false;
+            }
+            setSaving(true);
+            try {
+                const saved = await savePromoConfig(sanitized);
+                setConfig(saved);
+                setErrors({ steps: {} });
+                showNotify("Promo enabled!");
+                return true;
+            } catch (err) {
+                showNotify(err.message || "Failed to enable promo", "error");
+                return false;
+            } finally {
+                setSaving(false);
+            }
+        }
+
+        // Allow disabling immediately without blocking on draft step validation
+        setSaving(true);
+        try {
+            const saved = await savePromoConfig({ enabled: false, version: config.version });
+            setConfig((prev) => ({ ...prev, enabled: false, updatedAt: saved.updatedAt }));
+            showNotify("Promo disabled!");
+            return true;
+        } catch (err) {
+            showNotify(err.message || "Failed to disable promo", "error");
+            return false;
+        } finally {
+            setSaving(false);
+        }
+    }, [config, saving, showNotify]);
+
     return {
         config,
         loading,
@@ -140,6 +184,7 @@ export const useAdminPromo = (showNotify) => {
         removeStep,
         uploadPromoImage,
         savePromo,
+        togglePromoEnabled,
     };
 };
 
