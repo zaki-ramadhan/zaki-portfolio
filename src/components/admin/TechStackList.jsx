@@ -162,9 +162,9 @@ const TechStackList = ({
                     {visibleItems.length > 0 ? (
                         <TechStackTable items={visibleItems} latestUpdatedId={latestUpdatedId} onEdit={onEdit} onDelete={onDelete} />
                     ) : (
-                        <div className="flex flex-col items-center justify-center py-20 text-stone-500 opacity-40">
+                        <div className="flex flex-col items-center justify-center py-20 text-stone-400">
                             <Icon icon={search ? "solar:magnifer-broken" : "solar:code-circle-broken"} width="48" />
-                            <p className="mt-3">
+                            <p className="mt-3 text-base text-stone-300">
                                 {search ? `No tech stack matches "${search}"` : "No technologies defined in catalog."}
                             </p>
                         </div>

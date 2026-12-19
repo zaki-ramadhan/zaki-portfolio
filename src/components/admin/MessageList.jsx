@@ -69,10 +69,10 @@ const MessageList = ({ messages, onDelete, fetching }) => {
                         <Icon icon={search ? "solar:magnifer-zoom-out-broken" : "solar:letter-opened-bold"} width="40" className="text-stone-500" />
                     </div>
                     <div className="text-center">
-                        <p className="text-lg font-medium text-stone-400">
+                        <p className="text-lg font-medium text-stone-200">
                             {search ? "No Match Found" : "No Messages Yet"}
                         </p>
-                        <p className="text-sm">
+                        <p className="mt-1 text-base text-stone-300">
                             {search ? "Try searching with different keywords." : "Your inbox is currently empty. Incoming inquiries will appear here."}
                         </p>
                     </div>

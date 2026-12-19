@@ -128,7 +128,7 @@ const ProjectList = ({
                         <Icon icon={search ? "solar:magnifer-broken" : "solar:folder-open-bold"} width="40" className="text-stone-500" />
                     </div>
                     <div className="text-center">
-                        <p className="text-lg font-medium text-stone-400">
+                        <p className="text-lg font-medium text-stone-200">
                             {search ? t("admin.projects.noMatch", { query: search }) : t("admin.projects.empty")}
                         </p>
                     </div>

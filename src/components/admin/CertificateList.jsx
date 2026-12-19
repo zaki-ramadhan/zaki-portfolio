@@ -120,8 +120,8 @@ const CertificateList = ({
                         <Icon icon={search ? "solar:magnifer-broken" : "solar:folder-error-bold"} width="40" />
                     </div>
                     <div className="text-center">
-                        <p className="text-lg font-medium text-stone-400">{search ? "No Results" : "No Certificates Found"}</p>
-                        <p className="text-sm">{search ? `No certificate matches "${search}"` : "Start adding your achievements to show them off."}</p>
+                        <p className="text-lg font-medium text-stone-200">{search ? "No Results" : "No Certificates Found"}</p>
+                        <p className="mt-1 text-base text-stone-300">{search ? `No certificate matches "${search}"` : "Start adding your achievements to show them off."}</p>
                     </div>
                 </div>
             ) : (
