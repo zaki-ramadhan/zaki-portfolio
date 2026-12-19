@@ -1,3 +1,4 @@
+import { useCallback, useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { Icon } from "@iconify-icon/react";
 import { handleSpotlightMove } from "../utils/spotlight";
@@ -8,6 +9,7 @@ import { socialMediaData } from "../utils/socialMediaData";
 import { useContactForm } from "../hooks/useContactForm";
 import AutoResizeTextarea from "../components/ui/AutoResizeTextarea";
 import FormField from "../components/ui/FormField";
+import AdminToasts from "../components/admin/ui/AdminToasts";
 import { publicFieldClass } from "../utils/formStyles";
 import {
     MAX_CONTACT_EMAIL_LEN,
@@ -28,10 +30,31 @@ export default function ContactSection() {
         handleFieldBlur,
         handleSubmit,
     } = useContactForm();
+    const [notifications, setNotifications] = useState([]);
     const resolveError = (key) => (key ? t(`contactSection.errors.${key}`) : "");
+
+    const dismissNotify = useCallback((id) => {
+        setNotifications((prev) => prev.filter((item) => item.id !== id));
+    }, []);
+
+    useEffect(() => {
+        if (!status) return;
+        const message =
+            status === "success"
+                ? t("contactSection.success")
+                : status === "cooldown"
+                    ? t("contactSection.errors.cooldown")
+                    : t("contactSection.error");
+        const type = status === "success" ? "success" : "error";
+        setNotifications((prev) => [
+            ...prev.slice(-2),
+            { id: `${Date.now()}-${Math.random().toString(36).slice(2, 6)}`, type, message },
+        ]);
+    }, [status, t]);
 
     return (
         <section id="contact" className="container mx-auto pt-4 pb-16">
+            <AdminToasts notifications={notifications} onDismiss={dismissNotify} />
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-x-12 lg:gap-y-6 items-start">
                 {/* Heading & Subtitle */}
                 <AnimatedContent direction="horizontal" reverse distance={24} className="lg:col-span-4 flex flex-col space-y-4">
@@ -145,21 +168,6 @@ export default function ContactSection() {
                                 )}
                             </div>
                         </button>
-
-                        {status === 'success' && (
-                            <div className="flex items-center gap-2 text-green-400 bg-green-400/10 p-4 rounded-xl animate-in slide-in-from-bottom-2 duration-300">
-                                <Icon icon="solar:check-circle-broken" width="20" />
-                                <span className="text-sm font-Archivo">{t("contactSection.success")}</span>
-                            </div>
-                        )}
-                        {(status === "error" || status === "cooldown") && (
-                            <div className="flex items-center gap-2 text-red-400 bg-red-400/10 p-4 rounded-xl animate-in slide-in-from-bottom-2 duration-300">
-                                <Icon icon="solar:danger-broken" width="20" />
-                                <span className="text-sm font-Archivo">
-                                    {status === "cooldown" ? t("contactSection.errors.cooldown") : t("contactSection.error")}
-                                </span>
-                            </div>
-                        )}
                     </form>
                 </FadeContent>
 

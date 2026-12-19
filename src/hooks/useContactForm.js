@@ -56,6 +56,16 @@ export const useContactForm = () => {
                 ...sanitized,
                 createdAt: serverTimestamp(),
             });
+
+            const notifyUrl = String(import.meta.env.VITE_CONTACT_NOTIFY_URL || "").trim();
+            if (/^https?:\/\//i.test(notifyUrl)) {
+                fetch(notifyUrl, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(sanitized),
+                }).catch(() => {});
+            }
+
             lastSubmittedAtRef.current = Date.now();
             setStatus("success");
             setFormData({ name: "", email: "", message: "" });
