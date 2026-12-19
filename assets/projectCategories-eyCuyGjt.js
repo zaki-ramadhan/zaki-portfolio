@@ -1,0 +1,2 @@
+const i=4,o=e=>Array.isArray(e==null?void 0:e.categories)&&e.categories.length>0?e.categories.filter(Boolean):e!=null&&e.category?[e.category]:[],g=(e=[])=>{const a=new Set,n=[];for(const r of e){const s=String(r||"").trim();if(!s)continue;const t=s.toLowerCase();if(!a.has(t)&&(a.add(t),n.push(s),n.length>=4))break}return n};export{i as M,o as g,g as n};
+//# sourceMappingURL=projectCategories-eyCuyGjt.js.map
