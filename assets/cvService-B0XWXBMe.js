@@ -1,2 +1,0 @@
-import{g as c,d as e,s as r}from"./vendor-firebase-DdjuilbI.js";import{d as a}from"./firebase-BnnMQDp_.js";const n="site_config",o="cv_settings",l=async()=>{const s=await c(e(a,n,o));if(!s.exists())return{cvEnabled:!0};const t=s.data();return{cvEnabled:(t==null?void 0:t.cvEnabled)!==!1}},v=async s=>{const t={cvEnabled:!!s,updatedAt:new Date().toISOString()};return await r(e(a,n,o),t,{merge:!0}),t};export{l as f,v as s};
-//# sourceMappingURL=cvService-B0XWXBMe.js.map
