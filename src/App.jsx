@@ -4,6 +4,7 @@ import { I18nextProvider } from "react-i18next";
 import i18n from "./i18n";
 import Home from "./pages/Home";
 import ScrollToTop from "./components/ScrollToTop";
+import ErrorBoundary from "./components/ui/ErrorBoundary";
 
 const Admin = lazy(() => import("./pages/Admin"));
 const Login = lazy(() => import("./pages/Login"));
@@ -21,21 +22,23 @@ const App = () => {
     const routerBase = import.meta.env.BASE_URL;
 
     return (
-        <I18nextProvider i18n={i18n}>
-            <Router basename={routerBase}>
-                <Suspense fallback={<RouteFallback />}>
-                    <Routes>
-                        <Route path="/" element={<Home />} />
-                        <Route path="/certificate/:id" element={<CertificateDetail />} />
-                        <Route path="/feedback/:token" element={<ClientFeedback />} />
-                        <Route path="/0/admin" element={<Admin />} />
-                        <Route path="/login" element={<Login />} />
-                        <Route path="*" element={<ErrorPage code="404" />} />
-                    </Routes>
-                </Suspense>
-                <ScrollToTop />
-            </Router>
-        </I18nextProvider>
+        <ErrorBoundary>
+            <I18nextProvider i18n={i18n}>
+                <Router basename={routerBase}>
+                    <Suspense fallback={<RouteFallback />}>
+                        <Routes>
+                            <Route path="/" element={<Home />} />
+                            <Route path="/certificate/:id" element={<CertificateDetail />} />
+                            <Route path="/feedback/:token" element={<ClientFeedback />} />
+                            <Route path="/0/admin" element={<Admin />} />
+                            <Route path="/login" element={<Login />} />
+                            <Route path="*" element={<ErrorPage code="404" />} />
+                        </Routes>
+                    </Suspense>
+                    <ScrollToTop />
+                </Router>
+            </I18nextProvider>
+        </ErrorBoundary>
     );
 };
 

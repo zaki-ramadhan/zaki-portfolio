@@ -1,18 +1,26 @@
 /* eslint-disable react/prop-types */
+import { lazy, Suspense } from "react";
 import { useTranslation } from "react-i18next";
 import AdminDrawer from "./ui/AdminDrawer";
-import ProjectForm from "./ProjectForm";
-import ProjectList from "./ProjectList";
-import MessageList from "./MessageList";
-import CertificateForm from "./CertificateForm";
-import CertificateList from "./CertificateList";
-import TechStackForm from "./TechStackForm";
-import TechStackList from "./TechStackList";
-import ExperienceForm from "./ExperienceForm";
-import ExperienceList from "./ExperienceList";
-import PromoManager from "./PromoManager";
 
-const AdminViewPanel = ({
+const ProjectForm = lazy(() => import("./ProjectForm"));
+const ProjectList = lazy(() => import("./ProjectList"));
+const MessageList = lazy(() => import("./MessageList"));
+const CertificateForm = lazy(() => import("./CertificateForm"));
+const CertificateList = lazy(() => import("./CertificateList"));
+const TechStackForm = lazy(() => import("./TechStackForm"));
+const TechStackList = lazy(() => import("./TechStackList"));
+const ExperienceForm = lazy(() => import("./ExperienceForm"));
+const ExperienceList = lazy(() => import("./ExperienceList"));
+const PromoManager = lazy(() => import("./PromoManager"));
+
+const AdminViewFallback = () => (
+    <div className="flex justify-center py-20">
+        <div className="w-8 h-8 border-4 border-additional/25 border-t-additional rounded-full animate-spin" />
+    </div>
+);
+
+const AdminViewContent = ({
     activeView,
     isDrawerOpen,
     setIsDrawerOpen,
@@ -148,6 +156,7 @@ const AdminViewPanel = ({
                     onEdit={(item) => { exp.setFormData(item); setIsDrawerOpen(true); }}
                     onDelete={(id) => handleDelete(id, "experience")}
                     onAddNew={() => openAddDrawer("experiences")}
+                    showNotify={showNotify}
                 />
                 <AdminDrawer isOpen={isDrawerOpen} onClose={() => setIsDrawerOpen(false)} title={exp.formData.id ? t("admin.experiences.editDrawer") : t("admin.experiences.addDrawer")}>
                     <ExperienceForm
@@ -179,6 +188,12 @@ const AdminViewPanel = ({
         </div>
     );
 };
+
+const AdminViewPanel = (props) => (
+    <Suspense fallback={<AdminViewFallback />}>
+        <AdminViewContent {...props} />
+    </Suspense>
+);
 
 export default AdminViewPanel;
 

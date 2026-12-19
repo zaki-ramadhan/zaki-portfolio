@@ -65,8 +65,11 @@ const splitSharedAffixes = (roles) => {
 const RollingRole = ({ className = "text-secondary text-base" }) => {
 	const { t } = useTranslation();
 	const roles = t("header.roles", { returnObjects: true });
-	const roleList = Array.isArray(roles) && roles.length > 0 ? roles : [t("header.specialty")];
-	const { prefix, items, suffix } = useMemo(() => splitSharedAffixes(roleList), [roleList]);
+	const specialty = t("header.specialty");
+	const { prefix, items, suffix } = useMemo(() => {
+		const list = Array.isArray(roles) && roles.length > 0 ? roles : [specialty];
+		return splitSharedAffixes(list);
+	}, [roles, specialty]);
 
 	const currentTick = useSyncExternalStore(subscribe, getSnapshot);
 	const count = items.length;

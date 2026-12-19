@@ -14,6 +14,30 @@ const MainHeader = ({ children }) => {
 	const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
 	const [isScrolled, setIsScrolled] = useState(false);
 	const [isVisible, setIsVisible] = useState(true);
+	const [activeSection, setActiveSection] = useState("");
+
+	useEffect(() => {
+		const sectionIds = navigationData.map((item) => item.href.replace(/^#/, ""));
+		const elements = sectionIds
+			.map((id) => document.getElementById(id))
+			.filter(Boolean);
+		if (elements.length === 0 || typeof IntersectionObserver === "undefined") return;
+
+		const observer = new IntersectionObserver(
+			(entries) => {
+				const visible = entries
+					.filter((entry) => entry.isIntersecting)
+					.sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+				if (visible?.target?.id) {
+					setActiveSection(visible.target.id);
+				}
+			},
+			{ rootMargin: "-30% 0px -55% 0px", threshold: [0.1, 0.35, 0.6] }
+		);
+
+		elements.forEach((el) => observer.observe(el));
+		return () => observer.disconnect();
+	}, []);
 
 	useEffect(() => {
 		let lastY = window.scrollY;
@@ -61,18 +85,27 @@ const MainHeader = ({ children }) => {
 
 	const navLinks = (isMobile = false) => (
 		<ul className={`${isMobile ? 'divide-y divide-white/10' : 'hidden md:flex md:gap-7 lg:gap-12 text-secondary text-lg *:hover:text-white *:active:text-white *:duration-100 lg:text-base'}`}>
-			{navigationData.map((navItem, index) => (
-				<li key={index}>
-					<a 
-						href={`${import.meta.env.BASE_URL}${navItem.href}`} 
-						onClick={isMobile ? handleMobileNavClick : undefined}
-						className={isMobile ? "group flex items-center justify-between py-3.5 px-2 rounded-xl hover:bg-white/5 transition-all text-2xl font-medium text-white" : ""}
-					>
-						{t(navItem.labelKey)}
-						{isMobile && <Icon icon="solar:arrow-right-up-linear" width="22" className="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
-					</a>
-				</li>
-			))}
+			{navigationData.map((navItem, index) => {
+				const sectionId = navItem.href.replace(/^#/, "");
+				const isActive = activeSection === sectionId;
+				return (
+					<li key={index}>
+						<a 
+							href={`${import.meta.env.BASE_URL}${navItem.href}`} 
+							onClick={isMobile ? handleMobileNavClick : undefined}
+							aria-current={isActive ? "location" : undefined}
+							className={
+								isMobile
+									? `group flex items-center justify-between py-3.5 px-2 rounded-xl hover:bg-white/5 transition-all text-2xl font-medium ${isActive ? "text-additional bg-white/5" : "text-white"}`
+									: `transition-colors ${isActive ? "text-white font-medium" : ""}`
+							}
+						>
+							{t(navItem.labelKey)}
+							{isMobile && <Icon icon="solar:arrow-right-up-linear" width="22" className="opacity-50 group-hover:opacity-100 group-hover:translate-x-1 group-hover:-translate-y-1 transition-all duration-300" />}
+						</a>
+					</li>
+				);
+			})}
 			{user && (
 				<li>
 					<Link 
@@ -90,6 +123,12 @@ const MainHeader = ({ children }) => {
 
 	return (
 		<>
+			<a
+				href="#about"
+				className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[120] focus:px-4 focus:py-2 focus:rounded-xl focus:bg-additional focus:text-stone-950 focus:text-sm focus:font-medium"
+			>
+				Skip to content
+			</a>
 			<header
 				id="main-header"
 				className={`sticky top-0 z-[60] w-full border-b py-4 md:py-5 transition-all duration-300 ease-in-out ${
