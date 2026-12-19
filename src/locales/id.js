@@ -17,6 +17,9 @@ const id = {
 		searchPlaceholder: "Cari nama proyek...",
 		showMore: "Tampilkan Semua ({{count}})",
 		showLess: "Tampilkan Lebih Sedikit",
+		fetchError: "Gagal memuat proyek. Periksa koneksi Anda.",
+		retry: "Coba Lagi",
+		empty: "Belum ada proyek di kategori ini.",
 		privacyTitleStart: "Dibangun untuk hasil nyata dengan",
 		privacyTitleHighlight: "privasi klien",
 		privacyTitleEnd: "terjaga",
@@ -158,6 +161,7 @@ const id = {
 	aboutSection: {
 		title: "Tentang & Pengalaman",
 		viewCertificate: "Lihat Sertifikat",
+		viewCv: "Lihat / Unduh CV",
 		bioLabel: "Profil",
 		bioText: "Saya seorang Full-Stack Web dan Android Developer yang berdomisili di Cirebon, Jawa Barat, Indonesia, lulusan Teknik Informatika dari Politeknik Negeri Indramayu dengan fokus membangun aplikasi web dan mobile yang andal dari sisi antarmuka hingga sistem.",
 		education: {
@@ -346,6 +350,8 @@ const id = {
 			title: "Pengalaman",
 			searchPlaceholder: "Cari peran, perusahaan, atau tipe…",
 			addBtn: "Tambah Pengalaman",
+			cvVisible: "CV: Tampil",
+			cvHidden: "CV: Sembunyi",
 			empty: "Belum ada pengalaman yang ditambahkan.",
 			noMatch: "Tidak ada pengalaman yang cocok dengan \"{{query}}\"",
 			editDrawer: "Edit Pengalaman",

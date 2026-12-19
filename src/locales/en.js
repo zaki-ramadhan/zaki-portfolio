@@ -17,6 +17,9 @@ const en = {
 		searchPlaceholder: "Search project name...",
 		showMore: "Show All ({{count}})",
 		showLess: "Show Less",
+		fetchError: "Failed to load projects. Please check your connection.",
+		retry: "Retry",
+		empty: "No projects found in this category.",
 		privacyTitleStart: "Built for real impact with",
 		privacyTitleHighlight: "client privacy",
 		privacyTitleEnd: "protected",
@@ -158,6 +161,7 @@ const en = {
 	aboutSection: {
 		title: "About & Experience",
 		viewCertificate: "View Certificate",
+		viewCv: "View / Download CV",
 		bioLabel: "Profile",
 		bioText: "I'm a Full-Stack Web and Android Developer based in Cirebon, West Java, Indonesia, an Informatics Engineering graduate from Politeknik Negeri Indramayu, focused on building reliable web and mobile applications from thoughtful interfaces to dependable systems.",
 		education: {
@@ -346,6 +350,8 @@ const en = {
 			title: "Experiences",
 			searchPlaceholder: "Search role, company, or type…",
 			addBtn: "Add Experience",
+			cvVisible: "CV: Shown",
+			cvHidden: "CV: Hidden",
 			empty: "No experiences added yet.",
 			noMatch: "No experience matches \"{{query}}\"",
 			editDrawer: "Edit Experience",

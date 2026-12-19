@@ -3,6 +3,7 @@ import { Link } from "react-router-dom";
 import { Icon } from "@iconify-icon/react";
 import { useTranslation } from "react-i18next";
 import { fetchExperiences, fetchCertificates } from "@utils/portfolioService";
+import { fetchCvSettings } from "@utils/cvService";
 import { experienceList } from "@utils/aboutData";
 import { formatExperiencePeriod } from "@utils/experienceValidation";
 import { handleSpotlightMove } from "@utils/spotlight";
@@ -22,7 +23,16 @@ const AboutSection = () => {
     const [hasInteracted, setHasInteracted] = useState(false);
     const [dbExperiences, setDbExperiences] = useState([]);
     const [validCertIds, setValidCertIds] = useState(() => new Set());
+    const [cvEnabled, setCvEnabled] = useState(false);
     const lang = i18n.language?.startsWith("id") ? "id" : "en";
+    const rawCvUrl = String(import.meta.env.VITE_CV_URL || "").trim();
+    const cvUrl = (() => {
+        if (!rawCvUrl) return "";
+        if (/^https?:\/\//i.test(rawCvUrl) || rawCvUrl.startsWith("/")) return rawCvUrl;
+        if (/^[a-z][a-z0-9+.-]*:/i.test(rawCvUrl)) return "";
+        const normalized = rawCvUrl.replace(/^public[/\\]/i, "").replace(/\\/g, "/");
+        return `${import.meta.env.BASE_URL}${normalized.replace(/^\/+/, "")}`;
+    })();
 
     useEffect(() => {
         let cancelled = false;
@@ -40,6 +50,13 @@ const AboutSection = () => {
                 }
             })
             .catch(() => {});
+        fetchCvSettings()
+            .then((res) => {
+                if (!cancelled) setCvEnabled(res.cvEnabled);
+            })
+            .catch(() => {
+                if (!cancelled) setCvEnabled(true);
+            });
         return () => {
             cancelled = true;
         };
@@ -92,6 +109,19 @@ const AboutSection = () => {
                                 <p className="text-sm sm:text-base text-stone-300 leading-relaxed font-light">
                                     {t("aboutSection.bioText")}
                                 </p>
+                                {cvUrl && cvEnabled && (
+                                    <div className="pt-2">
+                                        <a
+                                            href={cvUrl}
+                                            target="_blank"
+                                            rel="noopener noreferrer"
+                                            className="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 hover:border-additional/40 text-sm text-stone-200 hover:text-white transition-all"
+                                        >
+                                            <Icon icon="solar:document-text-linear" width="17" className="text-additional" />
+                                            <span>{t("aboutSection.viewCv")}</span>
+                                        </a>
+                                    </div>
+                                )}
                             </div>
 
                             {/* Full-Bleed Bottom Photo (4:3 Landscape, Pixel Swap on Hover/Tap) + Floating Education Card */}

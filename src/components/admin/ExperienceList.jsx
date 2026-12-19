@@ -6,6 +6,7 @@ import ListControls from "./ui/ListControls";
 import BorderHighlight from "../ui/BorderHighlight";
 import LastUpdatedBadge from "./ui/LastUpdatedBadge";
 import ViewOnHomeLink from "./ui/ViewOnHomeLink";
+import CvVisibilityToggle from "./CvVisibilityToggle";
 import { handleSpotlightMove } from "../../utils/spotlight";
 import { getLatestUpdatedId } from "../../utils/adminDates";
 import { formatExperiencePeriod, sortExperiencesNewest } from "../../utils/experienceValidation";
@@ -16,6 +17,7 @@ const ExperienceList = ({
     onEdit,
     onDelete,
     onAddNew,
+    showNotify,
 }) => {
     const { t, i18n } = useTranslation();
     const currentLang = i18n.language === "id" ? "id" : "en";
@@ -74,15 +76,20 @@ const ExperienceList = ({
                         onSort={setSort}
                         sortOptions={sortOptions}
                         placeholder={t("admin.experiences.searchPlaceholder")}
-                        actions={onAddNew && (
-                            <button
-                                type="button"
-                                onClick={onAddNew}
-                                className="px-4 py-3.5 rounded-xl bg-additional text-stone-950 text-sm font-medium flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition-all shrink-0 cursor-pointer"
-                            >
-                                <Icon icon="lucide:plus" width="18" />
-                                <span>{t("admin.experiences.addBtn")}</span>
-                            </button>
+                        actions={(
+                            <div className="flex flex-wrap items-center gap-2">
+                                <CvVisibilityToggle showNotify={showNotify} />
+                                {onAddNew && (
+                                    <button
+                                        type="button"
+                                        onClick={onAddNew}
+                                        className="px-4 py-3.5 rounded-xl bg-additional text-stone-950 text-sm font-medium flex items-center gap-1.5 hover:opacity-90 active:scale-95 transition-all shrink-0 cursor-pointer"
+                                    >
+                                        <Icon icon="lucide:plus" width="18" />
+                                        <span>{t("admin.experiences.addBtn")}</span>
+                                    </button>
+                                )}
+                            </div>
                         )}
                     />
                 </div>
@@ -94,9 +101,9 @@ const ExperienceList = ({
                         ))}
                     </div>
                 ) : processed.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center py-20 text-stone-500 opacity-40">
+                    <div className="flex flex-col items-center justify-center py-20 text-stone-400">
                         <Icon icon={search ? "solar:magnifer-broken" : "solar:case-minimalistic-broken"} width="48" />
-                        <p className="mt-3 text-sm">
+                        <p className="mt-3 text-base text-stone-300">
                             {search ? t("admin.experiences.noMatch", { query: search }) : t("admin.experiences.empty")}
                         </p>
                     </div>
